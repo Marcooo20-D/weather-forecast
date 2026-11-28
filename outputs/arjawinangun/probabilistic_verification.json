@@ -1,6 +1,6 @@
 {
   "schema": "langit-probabilistic-verification-1",
-  "generated_at": "2026-11-28T01:10:44.277052+07:00",
+  "generated_at": "2026-11-29T01:11:07.908088+07:00",
   "status": "insufficient_matching_observations",
   "nominal_interval_coverage": 0.8,
   "calibration_status": "NOT_CERTIFIED",
@@ -13,10 +13,9 @@
     "rh_pct": 10,
     "wind_kmh": 5
   },
-  "location_rule": "per-variable station distance or explicit target/station coordinates; unknown excluded",
   "rejected": {
-    "not_pre_event": 2190,
-    "missing_qc_observation": 7458,
+    "not_pre_event": 2193,
+    "missing_qc_observation": 7527,
     "rain_interval_mismatch": 0,
     "unknown_observation_location": 0,
     "observation_outside_local_radius": 0

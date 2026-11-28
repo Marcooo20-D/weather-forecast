@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T01:10:10.758467+07:00",
+  "generated_at": "2026-11-29T01:11:07.642803+07:00",
   "location_slug": "arjawinangun",
   "location_name": "Arjawinangun, Cirebon",
   "matched_cases": 0,
@@ -90,7 +90,7 @@
   ],
   "probabilistic_verification": {
     "schema": "langit-probabilistic-verification-1",
-    "generated_at": "2026-11-28T01:10:44.277052+07:00",
+    "generated_at": "2026-11-29T01:11:07.908088+07:00",
     "status": "insufficient_matching_observations",
     "nominal_interval_coverage": 0.8,
     "calibration_status": "NOT_CERTIFIED",
@@ -103,10 +103,9 @@
       "rh_pct": 10,
       "wind_kmh": 5
     },
-    "location_rule": "per-variable station distance or explicit target/station coordinates; unknown excluded",
     "rejected": {
-      "not_pre_event": 2190,
-      "missing_qc_observation": 7458,
+      "not_pre_event": 2193,
+      "missing_qc_observation": 7527,
       "rain_interval_mismatch": 0,
       "unknown_observation_location": 0,
       "observation_outside_local_radius": 0
@@ -116,17 +115,17 @@
   "activity_verification": {
     "activities": {
       "motor": {
-        "recommended_windows": 73,
+        "recommended_windows": 75,
         "evaluated_windows": 0,
         "disrupted_windows": 0,
-        "unknown_windows": 73,
+        "unknown_windows": 75,
         "disruption_rate": null
       },
       "walking": {
-        "recommended_windows": 41,
+        "recommended_windows": 42,
         "evaluated_windows": 0,
         "disrupted_windows": 0,
-        "unknown_windows": 41,
+        "unknown_windows": 42,
         "disruption_rate": null
       },
       "sport": {

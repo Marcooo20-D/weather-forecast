@@ -6,6 +6,11 @@
       "detail": "/home/runner/work/weather-forecast/weather-forecast/outputs/jatinangor"
     },
     {
+      "check": "timezone_valid",
+      "ok": "yes",
+      "detail": "Asia/Jakarta"
+    },
+    {
       "check": "sqlite_sentinel_ledger",
       "ok": "yes",
       "detail": "/home/runner/work/weather-forecast/weather-forecast/outputs/jatinangor/sentinel_x_ledger.sqlite"
@@ -18,34 +23,19 @@
     {
       "check": "public_disclaimer_configured",
       "ok": "yes",
-      "detail": "Bukan peringatan resmi. Untuk cuaca ekstrem, ikuti informasi BMKG dan kondisi setempat."
+      "detail": "Bukan informasi resmi BMKG. Untuk cuaca ekstrem, pantau peringatan dini BMKG dan kondisi setempat."
     },
     {
       "check": "dashboard_exists",
       "ok": "yes",
-      "detail": "/home/runner/work/weather-forecast/weather-forecast/outputs/jatinangor/command_center_sentinel_x.html"
+      "detail": "/home/runner/work/weather-forecast/weather-forecast/outputs/jatinangor/langit_app.html"
     },
     {
       "check": "verification_summary_exists",
       "ok": "yes",
       "detail": "/home/runner/work/weather-forecast/weather-forecast/outputs/jatinangor/sentinel_x_verification_summary.json"
-    },
-    {
-      "check": "accuracy_public_page_exists",
-      "ok": "yes",
-      "detail": "/home/runner/work/weather-forecast/weather-forecast/outputs/jatinangor/sentinel_x_accuracy_public.html"
-    },
-    {
-      "check": "grid_status_exists",
-      "ok": "yes",
-      "detail": "/home/runner/work/weather-forecast/weather-forecast/outputs/jatinangor/sentinel_x_grid_status.json"
-    },
-    {
-      "check": "no_public_sqlite_recommended",
-      "ok": "yes",
-      "detail": "*.sqlite should be kept internal; see sentinel_x_publish_manifest.json"
     }
   ],
-  "generated_at": "2026-11-28T00:50:40.362207+07:00",
-  "public_version": "sentinel-x-public-operational-v2"
+  "generated_at": "2026-11-29T01:04:48.087853+07:00",
+  "version": "LANGIT v61.1"
 }

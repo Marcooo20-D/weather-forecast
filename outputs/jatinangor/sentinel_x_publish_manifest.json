@@ -1,21 +1,27 @@
 {
-  "generated_at": "2026-11-28T01:04:57.654941+07:00",
-  "public_version": "langit-v60-brutal-hyperlocal-decision-os",
+  "generated_at": "2026-11-29T01:10:04.299502+07:00",
+  "public_version": "langit-v61.1-clean-public-ui",
   "location": "Jatinangor, Sumedang",
   "public_files": [
+    "langit_app.html",
+    "langit_3day.html",
+    "langit_activity.html",
+    "langit_map_room.html",
+    "keandalan_data.html",
+    "akurasi_data.html",
+    "langit_api_v1.json",
+    "langit_location.geojson",
     "command_center_sentinel_x.html",
-    "sentinel_x.csv",
-    "sentinel_x.json",
     "sentinel_x_report.html",
     "sentinel_x_report.md",
+    "sentinel_x.csv",
+    "sentinel_x.json",
     "sentinel_x_forecast_contract.json",
+    "sentinel_x_variables.csv",
     "sentinel_x_accuracy_public.html",
     "sentinel_x_verification_summary.json",
     "sentinel_x_reliability.csv",
-    "sentinel_constitution.md",
-    "sentinel_x_public_links.md",
-    "forecast_autopsy_latest.html",
-    "sentinel_x_red_team_public.html"
+    "sentinel_constitution.md"
   ],
   "internal_or_do_not_publish": [
     "*.sqlite",
@@ -23,7 +29,7 @@
     "raw_payloads/",
     "logs/",
     "source_health.json",
-    "command_center_manifest_sentinel_x.json"
+    "forecast_archive/"
   ],
-  "public_disclaimer": "Bukan peringatan resmi. Untuk cuaca ekstrem, ikuti informasi BMKG dan kondisi setempat."
+  "public_disclaimer": "Bukan informasi resmi BMKG. Untuk cuaca ekstrem, pantau peringatan dini BMKG dan kondisi setempat."
 }
