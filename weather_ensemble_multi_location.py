@@ -2317,8 +2317,7 @@ def fetch_source(target_date: date, config: dict, args) -> SourceResult:
             return result
 
 
-def collect_all_sources(target_date: date, args) -> list[SourceResult]:
-    global _V61_ENSEMBLES, _V61_SOURCE_DIAGNOSTICS
+def _V61_BASE_COLLECT_SOURCES(target_date: date, args) -> list[SourceResult]:
     results: list[SourceResult] = []
     workers = min(int(args.max_workers), len(ACTIVE_SOURCE_CONFIGS), MAX_WORKERS or 8)
     with ThreadPoolExecutor(max_workers=max(1, workers)) as executor:
@@ -2326,6 +2325,12 @@ def collect_all_sources(target_date: date, args) -> list[SourceResult]:
         for future in as_completed(future_map):
             results.append(future.result())
     results.sort(key=lambda item: item.source_id)
+    return results
+
+
+def collect_all_sources(target_date: date, args) -> list[SourceResult]:
+    global _V61_ENSEMBLES, _V61_SOURCE_DIAGNOSTICS
+    results = list(_V61_BASE_COLLECT_SOURCES(target_date, args))
 
     minimum = getattr(args, "min_success_sources", None) or len(ACTIVE_SOURCE_CONFIGS)
     configured = {c.get("models") for c in ACTIVE_SOURCE_CONFIGS}
@@ -5135,6 +5140,12 @@ def aether_get_weighted_attr(bucket, attr: str):
     return [(v, point_variable_weight(p, attr)) for p in bucket if (v := safe_float(getattr(p, attr, None))) is not None]
 
 
+def aether_analog_probability(target_date, jam, args, temp_p50, rh_p50, model_prob_rain):
+    # Calibrators are trained from immutable pre-event predictions, not from
+    # observations selected using realised temperature/RH after the event.
+    return None, 0
+
+
 def aether_build_rows(points: list[ForecastPoint], ensemble_rows: list, target_date: date, args) -> list[dict]:
     _quality_set_families(points)
     grouped: dict[str, list[ForecastPoint]] = {jam: [] for jam in TARGET_TIMES}
@@ -5197,6 +5208,9 @@ def aether_build_rows(points: list[ForecastPoint], ensemble_rows: list, target_d
         visibility_p10 = aether_weighted_quantile(visibility_pairs, 0.10)
         cloud_p50 = aether_weighted_quantile(cloud_pairs, 0.50)
 
+        analog_prob, _analog_n = aether_analog_probability(target_date, jam, args, temp_p50, rh_p50, prob_rain)
+        if analog_prob is not None:
+            prob_rain = analog_prob
         prob_rain_raw = prob_rain
         prob_rain = _quality_apply_probability(prob_rain, valid_dt)
         prob_rain_heuristic = prob_rain
@@ -7391,6 +7405,16 @@ def loop_daily(base_args, locations: list[LocationConfig]):
             batch_warning("ERROR loop_daily:", exc)
             traceback.print_exc()
             time.sleep(60)
+
+
+def aether_self_test() -> bool:
+    assert aether_weighted_quantile([(1, 1), (10, 1), (20, 2)], 0.5) in {10, 20}
+    assert aether_risk_label(85) == "very_high"
+    assert aether_lead_bucket(2) == "lead_0_3h"
+    assert sentinel_threat_level(85) == "VERY_HIGH"
+    assert abs(sum(sentinel_multi_reality(60, 20, 70, 65, 10).values()) - 100.0) < 0.2
+    assert "Do not" in SENTINEL_CONSTITUTION[0]
+    return True
 
 
 def run_self_tests(args):
