@@ -19,11 +19,13 @@ Key capabilities:
 """
 
 import argparse
+import atexit
 import copy
 import csv
 import gzip
 import hashlib
 import html
+import http.client
 import json
 import logging
 import math
@@ -44,11 +46,13 @@ import uuid
 import zlib
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from datetime import date, datetime, timedelta
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any, Optional
 from zoneinfo import ZoneInfo
+
+_ORIG_URLOPEN = urllib.request.urlopen
 
 try:
     import certifi
@@ -150,7 +154,7 @@ DEFAULT_HTTP_HEADERS = {
     "Accept": "application/json,text/plain,*/*",
     "Accept-Language": "id-ID,id;q=0.9,en-US;q=0.8,en;q=0.7",
     "Accept-Encoding": "gzip,deflate",
-    "Connection": "close",
+    "Connection": "keep-alive",
 }
 BMKG_HTTP_HEADERS = {
     "User-Agent": (
@@ -165,7 +169,7 @@ BMKG_HTTP_HEADERS = {
     "Origin": "https://data.bmkg.go.id",
     "Cache-Control": "no-cache",
     "Pragma": "no-cache",
-    "Connection": "close",
+    "Connection": "keep-alive",
 }
 
 SOURCE_BASE_WEIGHTS = {
@@ -452,6 +456,36 @@ class SourceResult:
     model_identifier: str = ""
 
 
+@dataclass
+class RuntimeContext:
+    """Encapsulates shared mutable runtime state (caches, locks, circuit breakers, pools)."""
+    transport_cache: dict[tuple, dict[str, Any]] = field(default_factory=dict)
+    transport_lock: threading.Lock = field(default_factory=threading.Lock)
+    fetch_originals: dict[str, datetime] = field(default_factory=dict)
+    host_semaphores: dict[str, threading.Semaphore] = field(default_factory=dict)
+    host_semaphores_lock: threading.Lock = field(default_factory=threading.Lock)
+    host_circuit: dict[str, dict[str, Any]] = field(default_factory=dict)
+    host_circuit_lock: threading.Lock = field(default_factory=threading.Lock)
+    http_pool: dict[tuple[str, str, int], list[tuple[float, Any]]] = field(default_factory=dict)
+    http_pool_lock: threading.Lock = field(default_factory=threading.Lock)
+    conditional_meta: dict[str, dict[str, Any]] = field(default_factory=dict)
+    log_json: bool = False
+    webhook_url: str = ""
+    enable_sqlite_http_cache: bool = True
+
+    def close_http_pool(self):
+        with self.http_pool_lock:
+            for entries in self.http_pool.values():
+                for _, conn in entries:
+                    try:
+                        conn.close()
+                    except OSError:
+                        pass
+            self.http_pool.clear()
+
+
+RUNTIME_CTX = RuntimeContext()
+
 LOGGER = logging.getLogger("langit_weather_ensemble")
 ACTIVE_SOURCE_WEIGHTS = dict(SOURCE_BASE_WEIGHTS)
 ACTIVE_HOUR_BUCKET_WEIGHTS: dict[str, float] = {}
@@ -466,14 +500,17 @@ _QUALITY_FAMILY_COUNTS: dict[str, int] = {}
 _V61_ENSEMBLES: dict[str, Any] = {}
 _V61_SOURCE_DIAGNOSTICS: list[dict[str, Any]] = []
 _V61_ENSEMBLE_RUNTIME_CACHE: dict[tuple, dict[str, Any]] = {}
-_V61_TRANSPORT_CACHE: dict[tuple, dict[str, Any]] = {}
-_V61_TRANSPORT_LOCK = threading.Lock()
-_V61_FETCH_ORIGINALS: dict[str, datetime] = {}
 
-_HOST_SEMAPHORES_LOCK = threading.Lock()
-_HOST_SEMAPHORES: dict[str, threading.Semaphore] = {}
-_HOST_CIRCUIT_LOCK = threading.Lock()
-_HOST_CIRCUIT: dict[str, dict[str, Any]] = {}
+# Compatibility aliases pointing to RUNTIME_CTX fields
+_V61_TRANSPORT_CACHE = RUNTIME_CTX.transport_cache
+_V61_TRANSPORT_LOCK = RUNTIME_CTX.transport_lock
+_V61_FETCH_ORIGINALS = RUNTIME_CTX.fetch_originals
+_HOST_SEMAPHORES_LOCK = RUNTIME_CTX.host_semaphores_lock
+_HOST_SEMAPHORES = RUNTIME_CTX.host_semaphores
+_HOST_CIRCUIT_LOCK = RUNTIME_CTX.host_circuit_lock
+_HOST_CIRCUIT = RUNTIME_CTX.host_circuit
+
+atexit.register(RUNTIME_CTX.close_http_pool)
 
 
 # =============================================================================
@@ -732,7 +769,7 @@ def read_json(path: str, default=None):
         except json.JSONDecodeError as exc:
             log_warning(f"Invalid JSON {path}: {exc}")
             return default
-        except Exception as exc:
+        except (OSError, UnicodeDecodeError) as exc:
             log_warning(f"Failed reading JSON {path}: {exc}")
             return default
     return default
@@ -764,7 +801,7 @@ def read_dict_csv(path: str) -> list[dict[str, Any]]:
             delimiter = _detect_csv_delimiter(first_line, CSV_DELIMITER)
             f.seek(0)
             return list(csv.DictReader(f, delimiter=delimiter))
-    except Exception as exc:
+    except (OSError, csv.Error, UnicodeDecodeError) as exc:
         log_warning(f"Failed reading CSV {path}: {exc}")
         return []
 
@@ -834,6 +871,30 @@ def refresh_location_presets(locations_file=None):
     LOCATION_PRESETS, ACTIVE_DEFAULT_MULTI_LOCATION_SLUGS, ACTIVE_LOCATIONS_FILE = load_location_presets(locations_file)
 
 
+class _JsonLogFormatter(logging.Formatter):
+    def format(self, record: logging.LogRecord) -> str:
+        payload = {
+            "ts": self.formatTime(record, "%Y-%m-%dT%H:%M:%S%z"),
+            "level": record.levelname,
+            "logger": record.name,
+            "msg": record.getMessage(),
+        }
+        return json.dumps(payload, ensure_ascii=False)
+
+
+def close_logger_handlers():
+    for handler in list(LOGGER.handlers):
+        try:
+            handler.flush()
+            handler.close()
+        except OSError:
+            pass
+        LOGGER.removeHandler(handler)
+
+
+atexit.register(close_logger_handlers)
+
+
 def setup_logging(args) -> str:
     log_dir = path_output(LOG_DIRNAME)
     ensure_directory(log_dir)
@@ -841,13 +902,12 @@ def setup_logging(args) -> str:
     mode_stub = sanitize_filename(args.mode)
     log_path = os.path.join(log_dir, f"{mode_stub}_{timestamp}.log")
 
-    for handler in list(LOGGER.handlers):
-        handler.close()
-        LOGGER.removeHandler(handler)
+    close_logger_handlers()
     LOGGER.setLevel(logging.DEBUG if args.debug else logging.INFO)
     LOGGER.propagate = False
 
-    formatter = logging.Formatter("%(asctime)s %(levelname)s %(message)s")
+    use_json = bool(getattr(args, "log_json", False) or RUNTIME_CTX.log_json)
+    formatter = _JsonLogFormatter() if use_json else logging.Formatter("%(asctime)s %(levelname)s %(message)s")
     handler = logging.FileHandler(log_path, encoding="utf-8")
     handler.setLevel(logging.DEBUG if args.debug else logging.INFO)
     handler.setFormatter(formatter)
@@ -939,7 +999,7 @@ def sentinel_obs_date_to_iso(text: str) -> str:
         if len(text) == 10 and text[4] == "-":
             return parse_iso_date(text).isoformat()
         return parse_display_date(text).isoformat()
-    except Exception:
+    except (ValueError, TypeError):
         return text
 
 
@@ -998,7 +1058,7 @@ def _v6_format_date_id(date_obj: date) -> str:
     ]
     try:
         return f"{days[date_obj.weekday()]}, {date_obj.day} {months[date_obj.month - 1]} {date_obj.year}"
-    except Exception:
+    except (AttributeError, IndexError, TypeError, ValueError):
         return str(date_obj)
 
 
@@ -1064,7 +1124,7 @@ def _lg_hour(x, default: str = "—") -> str:
 def _lg_hour_int(hour, default: int = 0) -> int:
     try:
         return int(clamp(int(_lg_hour(hour, "00:00")[:2]), 0, 23))
-    except Exception:
+    except (ValueError, TypeError):
         return default
 
 
@@ -1132,46 +1192,222 @@ def _decode_http_bytes(raw_bytes: bytes, encoding_header: str) -> bytes:
     return raw_bytes
 
 
+HTTP_POOL_IDLE_TTL_SECONDS = 55.0
+HTTP_POOL_MAX_PER_HOST = 4
+
+
+def _http_pool_acquire(scheme: str, host: str, port: int, timeout: int):
+    pool_key = (scheme, host, port)
+    now_mono = time.monotonic()
+    with RUNTIME_CTX.http_pool_lock:
+        bucket = RUNTIME_CTX.http_pool.get(pool_key)
+        while bucket:
+            ts, conn = bucket.pop()
+            if now_mono - ts <= HTTP_POOL_IDLE_TTL_SECONDS and getattr(conn, "sock", None) is not None:
+                conn.timeout = timeout
+                return conn
+            try:
+                conn.close()
+            except OSError:
+                pass
+    if scheme == "https":
+        return http.client.HTTPSConnection(host, port, timeout=timeout, context=build_ssl_context())
+    return http.client.HTTPConnection(host, port, timeout=timeout)
+
+
+def _http_pool_release(scheme: str, host: str, port: int, conn, keep_alive: bool):
+    if not keep_alive or getattr(conn, "sock", None) is None:
+        try:
+            conn.close()
+        except OSError:
+            pass
+        return
+    pool_key = (scheme, host, port)
+    with RUNTIME_CTX.http_pool_lock:
+        bucket = RUNTIME_CTX.http_pool.setdefault(pool_key, [])
+        if len(bucket) < HTTP_POOL_MAX_PER_HOST:
+            bucket.append((time.monotonic(), conn))
+            return
+    try:
+        conn.close()
+    except OSError:
+        pass
+
+
+def _sqlite_http_cache_get(cache_key: str) -> Optional[dict]:
+    if not RUNTIME_CTX.enable_sqlite_http_cache:
+        return None
+    db_file = aether_db_path()
+    if not os.path.exists(db_file):
+        return None
+    try:
+        conn = aether_connect_db()
+        try:
+            row = conn.execute(
+                "SELECT etag, last_modified, status, payload_json, fetched_at FROM http_cache WHERE cache_key = ?",
+                (cache_key,),
+            ).fetchone()
+            return dict(row) if row else None
+        finally:
+            conn.close()
+    except sqlite3.Error:
+        return None
+
+
+def _sqlite_http_cache_put(cache_key: str, url: str, etag: str, last_modified: str, status: int, payload_obj: Any, fetched_at: str):
+    if not RUNTIME_CTX.enable_sqlite_http_cache:
+        return
+    try:
+        conn = aether_connect_db()
+        try:
+            aether_init_db(conn)
+            conn.execute(
+                """
+                INSERT INTO http_cache(cache_key, url, etag, last_modified, status, payload_json, fetched_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(cache_key) DO UPDATE SET
+                    etag=excluded.etag,
+                    last_modified=excluded.last_modified,
+                    status=excluded.status,
+                    payload_json=excluded.payload_json,
+                    fetched_at=excluded.fetched_at
+                """,
+                (cache_key, url, etag or "", last_modified or "", int(status or 200), json.dumps(payload_obj, ensure_ascii=False), fetched_at),
+            )
+            conn.commit()
+        finally:
+            conn.close()
+    except (sqlite3.Error, OSError, TypeError, ValueError):
+        pass
+
+
+def _parse_json_http_body(raw_bytes: bytes, status: int, content_type: str, encoding: str, charset: str):
+    raw = _decode_http_bytes(raw_bytes, encoding)
+    payload = raw.decode(charset or "utf-8", errors="replace")
+    if not payload.strip():
+        raise HttpPayloadError(
+            f"Empty response body (status={status}, content_type={content_type})",
+            status=status,
+            content_type=content_type,
+        )
+    if "json" not in content_type.lower() and _looks_like_html(payload):
+        snippet = payload.strip().replace("\n", " ")[:200]
+        raise HttpPayloadError(
+            f"Non-JSON HTML response (status={status}, content_type={content_type}): {snippet}",
+            status=status,
+            content_type=content_type,
+            snippet=snippet,
+        )
+    try:
+        return json.loads(payload)
+    except json.JSONDecodeError as exc:
+        snippet = payload.strip().replace("\n", " ")[:200]
+        raise HttpPayloadError(
+            f"JSON decode failed (status={status}, content_type={content_type}): {snippet}",
+            status=status,
+            content_type=content_type,
+            snippet=snippet,
+        ) from exc
+
+
 def http_get_json(url: str, headers=None, timeout: int = HTTP_TIMEOUT_SECONDS):
     effective_headers = dict(DEFAULT_HTTP_HEADERS)
     if headers:
         effective_headers.update(headers)
-    request = urllib.request.Request(url, headers=effective_headers)
-    ssl_context = build_ssl_context() if url.lower().startswith("https://") else None
+
+    # Preserve compatibility when tests monkey-patch urllib.request.urlopen
+    if urllib.request.urlopen is not _ORIG_URLOPEN:
+        request = urllib.request.Request(url, headers=effective_headers)
+        ssl_context = build_ssl_context() if url.lower().startswith("https://") else None
+        started = time.time()
+        with urllib.request.urlopen(request, timeout=timeout, context=ssl_context) as response:
+            status = getattr(response, "status", None) or response.getcode()
+            charset = response.headers.get_content_charset() or "utf-8"
+            encoding = response.headers.get("Content-Encoding") or ""
+            content_type = response.headers.get("Content-Type") or ""
+            data = _parse_json_http_body(response.read(), status, content_type, encoding, charset)
+            return data, status, int((time.time() - started) * 1000)
+
+    parsed = urllib.parse.urlsplit(url)
+    scheme = (parsed.scheme or "https").lower()
+    if scheme not in {"http", "https"} or not parsed.hostname:
+        raise urllib.error.URLError(f"Unsupported URL scheme: {url}")
+    host = parsed.hostname
+    port = parsed.port or (443 if scheme == "https" else 80)
+    target_path = parsed.path or "/"
+    if parsed.query:
+        target_path = f"{target_path}?{parsed.query}"
+
+    cache_key = hashlib.sha256(url.encode("utf-8")).hexdigest()
+    cond_meta = RUNTIME_CTX.conditional_meta.get(cache_key)
+    if cond_meta is None:
+        disk_meta = _sqlite_http_cache_get(cache_key)
+        if disk_meta and disk_meta.get("payload_json"):
+            cond_meta = {
+                "etag": disk_meta.get("etag") or "",
+                "last_modified": disk_meta.get("last_modified") or "",
+                "payload_json": disk_meta.get("payload_json"),
+            }
+            RUNTIME_CTX.conditional_meta[cache_key] = cond_meta
+    if cond_meta:
+        if cond_meta.get("etag") and "If-None-Match" not in effective_headers:
+            effective_headers["If-None-Match"] = cond_meta["etag"]
+        if cond_meta.get("last_modified") and "If-Modified-Since" not in effective_headers:
+            effective_headers["If-Modified-Since"] = cond_meta["last_modified"]
 
     started = time.time()
-    with urllib.request.urlopen(request, timeout=timeout, context=ssl_context) as response:
-        status = getattr(response, "status", None) or response.getcode()
-        charset = response.headers.get_content_charset() or "utf-8"
-        encoding = response.headers.get("Content-Encoding") or ""
-        content_type = response.headers.get("Content-Type") or ""
-        raw = _decode_http_bytes(response.read(), encoding)
-        payload = raw.decode(charset, errors="replace")
-        duration_ms = int((time.time() - started) * 1000)
-        if not payload.strip():
-            raise HttpPayloadError(
-                f"Empty response body (status={status}, content_type={content_type})",
-                status=status,
-                content_type=content_type,
-            )
-        if "json" not in content_type.lower() and _looks_like_html(payload):
-            snippet = payload.strip().replace("\n", " ")[:200]
-            raise HttpPayloadError(
-                f"Non-JSON HTML response (status={status}, content_type={content_type}): {snippet}",
-                status=status,
-                content_type=content_type,
-                snippet=snippet,
-            )
+    last_conn_err = None
+    for conn_attempt in range(2):
+        conn = _http_pool_acquire(scheme, host, port, timeout)
+        keep_alive = False
         try:
-            return json.loads(payload), status, duration_ms
-        except json.JSONDecodeError as exc:
-            snippet = payload.strip().replace("\n", " ")[:200]
-            raise HttpPayloadError(
-                f"JSON decode failed (status={status}, content_type={content_type}): {snippet}",
-                status=status,
-                content_type=content_type,
-                snippet=snippet,
-            ) from exc
+            conn.request("GET", target_path, headers=effective_headers)
+            response = conn.getresponse()
+            raw_body = response.read()
+            status = response.status
+            resp_headers = response.headers
+            conn_hdr = (resp_headers.get("Connection") or "").lower()
+            keep_alive = ("close" not in conn_hdr) and (not response.will_close)
+            _http_pool_release(scheme, host, port, conn, keep_alive)
+            duration_ms = int((time.time() - started) * 1000)
+
+            if status == 304 and cond_meta and cond_meta.get("payload_json"):
+                return json.loads(cond_meta["payload_json"]), 304, duration_ms
+            if status >= 400:
+                raise urllib.error.HTTPError(url, status, response.reason, resp_headers, None)
+
+            charset = resp_headers.get_content_charset() or "utf-8"
+            encoding = resp_headers.get("Content-Encoding") or ""
+            content_type = resp_headers.get("Content-Type") or ""
+            data = _parse_json_http_body(raw_body, status, content_type, encoding, charset)
+
+            etag = resp_headers.get("ETag") or ""
+            last_mod = resp_headers.get("Last-Modified") or ""
+            if etag or last_mod:
+                payload_str = json.dumps(data, ensure_ascii=False)
+                RUNTIME_CTX.conditional_meta[cache_key] = {
+                    "etag": etag,
+                    "last_modified": last_mod,
+                    "payload_json": payload_str,
+                }
+                _sqlite_http_cache_put(cache_key, url, etag, last_mod, status, data, now_local(DEFAULT_TIMEZONE).isoformat())
+            return data, status, duration_ms
+        except (http.client.RemoteDisconnected, http.client.BadStatusLine, ConnectionResetError, BrokenPipeError) as exc:
+            last_conn_err = exc
+            try:
+                conn.close()
+            except OSError:
+                pass
+            if conn_attempt == 0:
+                continue
+            raise urllib.error.URLError(exc) from exc
+        except (http.client.HTTPException, OSError) as exc:
+            try:
+                conn.close()
+            except OSError:
+                pass
+            raise urllib.error.URLError(exc) from exc
+    raise urllib.error.URLError(last_conn_err)
 
 
 def _parse_retry_after_seconds(exc) -> Optional[int]:
@@ -1179,7 +1415,7 @@ def _parse_retry_after_seconds(exc) -> Optional[int]:
         headers = getattr(exc, "headers", None) or {}
         value = (headers.get("Retry-After") or "").strip()
         return int(value) if value.isdigit() else None
-    except Exception:
+    except (AttributeError, TypeError, ValueError):
         return None
 
 
@@ -1501,7 +1737,7 @@ def source_active_weight(source_id: str) -> float:
 def hour_bucket_for_time(jam_text: str) -> str:
     try:
         hh = int(str(jam_text).split(":")[0])
-    except Exception:
+    except (ValueError, TypeError):
         return ""
     if 0 <= hh <= 5:
         return "00-05"
@@ -3174,126 +3410,118 @@ def _v61_convert_observation(raw: dict, field: str, station: dict):
     return parsed, [f"unknown_unit:{field}"]
 
 
-def v61_quality_control_observations(rows: list[dict], args):
-    registry = _v61_station_registry(args)
-    normalized, rejected, record_issues = [], [], []
-    now_stamp = now_local(getattr(args, "timezone", DEFAULT_TIMEZONE)).isoformat()
-    max_distance = safe_float(getattr(args, "station_max_distance_km", 30.0))
-    max_distance = 30.0 if max_distance is None else max_distance
-    if max_distance <= 0:
-        raise ValueError("--station-max-distance-km harus positif")
+def _qc_normalize_observation_row(index: int, item: dict, registry: dict, now_stamp: str, max_distance: float, args):
+    raw = dict(item or {})
+    station, metadata_flags = _v61_station_metadata(raw, registry)
+    observed, timestamp_flag = _v61_observation_datetime(raw, station, args)
+    if observed is None:
+        return None, {"input_row": index + 1, "reason": timestamp_flag, "raw": raw}
+    kind = raw.get("observation_type") or ("station_observation" if station.get("station_id") else "external_observation")
+    row = {
+        **raw,
+        "input_row": index + 1,
+        "station_id": station.get("station_id", ""),
+        "station_latitude": safe_float(station.get("latitude")),
+        "station_longitude": safe_float(station.get("longitude")),
+        "station_elevation_m": safe_float(station.get("elevation_m")),
+        "station_timezone": station.get("timezone") or "",
+        "expected_interval_minutes": safe_float(_quality_first(raw, "expected_interval_minutes", default=station.get("expected_interval_minutes"))) or 60.0,
+        "observed_datetime": observed.isoformat(),
+        "target_date": observed.date().isoformat(),
+        "tanggal": observed.strftime("%d-%m-%Y"),
+        "jam": observed.strftime("%H:%M"),
+        "observation_type": kind,
+        "source_id": raw.get("source_id") or station.get("station_id") or kind,
+        "available_at": raw.get("available_at") or now_stamp,
+        "qc_policy": "station_series",
+        "qc_computed_at": now_stamp,
+        "qc_checks_json": json.dumps(["station_metadata", "timezone", "finite_numeric", "explicit_units", "physical_range", "rain_interval", "duplicate", "temporal_jump", "stuck_sensor", "missing_hours", "location_distance"]),
+        "claimed_qc": raw.get("qc", ""),
+        "claimed_qc_flags": raw.get("qc_flags", ""),
+        "raw_row_json": json.dumps(raw, ensure_ascii=False),
+        "record_qc_flags": "[]",
+    }
+    lat, lon, elevation = row["station_latitude"], row["station_longitude"], row["station_elevation_m"]
+    if not row["station_id"]:
+        metadata_flags.append("missing_station_id")
+    if lat is None or lon is None or not -90 <= lat <= 90 or not -180 <= lon <= 180:
+        metadata_flags.append("invalid_or_missing_coordinates")
+    if elevation is None or not -500 <= elevation <= 9000:
+        metadata_flags.append("invalid_or_missing_elevation")
+    try:
+        ZoneInfo(row["station_timezone"])
+    except (ValueError, KeyError, TypeError):
+        metadata_flags.append("missing_or_invalid_station_timezone")
+    row["station_distance_km"] = (
+        _v61_distance_km(lat, lon, getattr(args, "latitude", None), getattr(args, "longitude", None))
+        if "invalid_or_missing_coordinates" not in metadata_flags
+        else None
+    )
+    if row["station_distance_km"] is None:
+        metadata_flags.append("target_location_not_associated")
+    elif row["station_distance_km"] > max_distance:
+        metadata_flags.append("station_outside_location_radius")
+    available = _quality_datetime(row["available_at"])
+    if available is None:
+        metadata_flags.append("invalid_available_at")
+    elif available < observed:
+        metadata_flags.append("available_at_before_observation")
 
-    for index, item in enumerate(rows):
-        raw = dict(item or {})
-        station, metadata_flags = _v61_station_metadata(raw, registry)
-        observed, timestamp_flag = _v61_observation_datetime(raw, station, args)
-        if observed is None:
-            rejected.append({"input_row": index + 1, "reason": timestamp_flag, "raw": raw})
-            continue
-        kind = raw.get("observation_type") or ("station_observation" if station.get("station_id") else "external_observation")
-        row = {
-            **raw,
-            "input_row": index + 1,
-            "station_id": station.get("station_id", ""),
-            "station_latitude": safe_float(station.get("latitude")),
-            "station_longitude": safe_float(station.get("longitude")),
-            "station_elevation_m": safe_float(station.get("elevation_m")),
-            "station_timezone": station.get("timezone") or "",
-            "expected_interval_minutes": safe_float(_quality_first(raw, "expected_interval_minutes", default=station.get("expected_interval_minutes"))) or 60.0,
-            "observed_datetime": observed.isoformat(),
-            "target_date": observed.date().isoformat(),
-            "tanggal": observed.strftime("%d-%m-%Y"),
-            "jam": observed.strftime("%H:%M"),
-            "observation_type": kind,
-            "source_id": raw.get("source_id") or station.get("station_id") or kind,
-            "available_at": raw.get("available_at") or now_stamp,
-            "qc_policy": "station_series",
-            "qc_computed_at": now_stamp,
-            "qc_checks_json": json.dumps(["station_metadata", "timezone", "finite_numeric", "explicit_units", "physical_range", "rain_interval", "duplicate", "temporal_jump", "stuck_sensor", "missing_hours", "location_distance"]),
-            "claimed_qc": raw.get("qc", ""),
-            "claimed_qc_flags": raw.get("qc_flags", ""),
-            "raw_row_json": json.dumps(raw, ensure_ascii=False),
-            "record_qc_flags": "[]",
-        }
-        lat, lon, elevation = row["station_latitude"], row["station_longitude"], row["station_elevation_m"]
-        if not row["station_id"]:
-            metadata_flags.append("missing_station_id")
-        if lat is None or lon is None or not -90 <= lat <= 90 or not -180 <= lon <= 180:
-            metadata_flags.append("invalid_or_missing_coordinates")
-        if elevation is None or not -500 <= elevation <= 9000:
-            metadata_flags.append("invalid_or_missing_elevation")
-        try:
-            ZoneInfo(row["station_timezone"])
-        except (ValueError, KeyError, TypeError):
-            metadata_flags.append("missing_or_invalid_station_timezone")
-        row["station_distance_km"] = (
-            _v61_distance_km(lat, lon, getattr(args, "latitude", None), getattr(args, "longitude", None))
-            if "invalid_or_missing_coordinates" not in metadata_flags
-            else None
-        )
-        if row["station_distance_km"] is None:
-            metadata_flags.append("target_location_not_associated")
-        elif row["station_distance_km"] > max_distance:
-            metadata_flags.append("station_outside_location_radius")
-        available = _quality_datetime(row["available_at"])
-        if available is None:
-            metadata_flags.append("invalid_available_at")
-        elif available < observed:
-            metadata_flags.append("available_at_before_observation")
+    for field in _V61_OBSERVATION_NUMERIC:
+        value, flags = _v61_convert_observation(raw, field, station)
+        source_label = str(_quality_first(raw, f"{field}_source", "source_id", default="")).lower()
+        if source_label in {"metno_forecast", "dwd_mosmix", "open_meteo_archive", "era5", "era5_land", "cmorph", "cmorph_icdr"}:
+            flags.append(f"not_a_station_measurement:{source_label}")
+        row[field] = value
+        if value not in (None, ""):
+            numeric = safe_float(value)
+            if numeric is not None:
+                low, high = _V61_OBSERVATION_LIMITS[field]
+                if not low <= numeric <= high:
+                    flags.append(f"range:{field}")
+            row[f"{field}_qc_flags"] = json.dumps(sorted(set(flags + metadata_flags)))
 
-        for field in _V61_OBSERVATION_NUMERIC:
-            value, flags = _v61_convert_observation(raw, field, station)
-            source_label = str(_quality_first(raw, f"{field}_source", "source_id", default="")).lower()
-            if source_label in {"metno_forecast", "dwd_mosmix", "open_meteo_archive", "era5", "era5_land", "cmorph", "cmorph_icdr"}:
-                flags.append(f"not_a_station_measurement:{source_label}")
-            row[field] = value
-            if value not in (None, ""):
-                numeric = safe_float(value)
-                if numeric is not None:
-                    low, high = _V61_OBSERVATION_LIMITS[field]
-                    if not low <= numeric <= high:
-                        flags.append(f"range:{field}")
-                row[f"{field}_qc_flags"] = json.dumps(sorted(set(flags + metadata_flags)))
+    row["category"] = _quality_first(raw, "category", "observed_category", default="")
+    if row["category"]:
+        row["category_qc_flags"] = json.dumps(sorted(set(metadata_flags)))
+    for field in _OBS_FIELDS:
+        if row.get(field) not in (None, ""):
+            row[f"{field}_type"] = kind
+            row[f"{field}_source"] = _quality_first(raw, f"{field}_source", default=row["source_id"])
+            row[f"{field}_available_at"] = row["available_at"]
+            row[f"{field}_qc_computed_at"] = now_stamp
+            row[f"{field}_station_id"] = row["station_id"]
+            for suffix in ("latitude", "longitude", "elevation_m", "distance_km"):
+                row[f"{field}_station_{suffix}"] = row.get(f"station_{suffix}")
 
-        row["category"] = _quality_first(raw, "category", "observed_category", default="")
-        if row["category"]:
-            row["category_qc_flags"] = json.dumps(sorted(set(metadata_flags)))
+    if row.get("rain_mm") not in (None, ""):
+        start = _quality_datetime(raw.get("rain_interval_start"))
+        end = _quality_datetime(raw.get("rain_interval_end"))
+        minutes = safe_float(_quality_first(raw, "rain_interval_minutes", default=station.get("rain_interval_minutes")))
+        if end is None and minutes is not None and minutes > 0:
+            end = observed
+        if start is None and end is not None and minutes is not None and minutes > 0:
+            start = end - timedelta(minutes=minutes)
+        if start is None or end is None:
+            _v61_observation_add_flag(row, "rain_mm", "unknown_rain_interval")
+        elif end <= start or abs((end - observed).total_seconds()) > 1:
+            _v61_observation_add_flag(row, "rain_mm", "invalid_interval:rain_mm")
+        else:
+            row["rain_interval_start"], row["rain_interval_end"] = start.isoformat(), end.isoformat()
+            row["rain_interval_minutes"] = (end - start).total_seconds() / 60.0
+            row["rain_mm_interval_start"], row["rain_mm_interval_end"] = start.isoformat(), end.isoformat()
+            row["rain_mm_interval_minutes"] = row["rain_interval_minutes"]
+            if abs(row["rain_interval_minutes"] - 60) > 1e-6:
+                _v61_observation_add_flag(row, "rain_mm", "rain_interval_not_hourly")
+
+    if observed.minute or observed.second or observed.microsecond:
         for field in _OBS_FIELDS:
             if row.get(field) not in (None, ""):
-                row[f"{field}_type"] = kind
-                row[f"{field}_source"] = _quality_first(raw, f"{field}_source", default=row["source_id"])
-                row[f"{field}_available_at"] = row["available_at"]
-                row[f"{field}_qc_computed_at"] = now_stamp
-                row[f"{field}_station_id"] = row["station_id"]
-                for suffix in ("latitude", "longitude", "elevation_m", "distance_km"):
-                    row[f"{field}_station_{suffix}"] = row.get(f"station_{suffix}")
+                _v61_observation_add_flag(row, field, "timestamp_not_on_hour")
+    return row, None
 
-        if row.get("rain_mm") not in (None, ""):
-            start = _quality_datetime(raw.get("rain_interval_start"))
-            end = _quality_datetime(raw.get("rain_interval_end"))
-            minutes = safe_float(_quality_first(raw, "rain_interval_minutes", default=station.get("rain_interval_minutes")))
-            if end is None and minutes is not None and minutes > 0:
-                end = observed
-            if start is None and end is not None and minutes is not None and minutes > 0:
-                start = end - timedelta(minutes=minutes)
-            if start is None or end is None:
-                _v61_observation_add_flag(row, "rain_mm", "unknown_rain_interval")
-            elif end <= start or abs((end - observed).total_seconds()) > 1:
-                _v61_observation_add_flag(row, "rain_mm", "invalid_interval:rain_mm")
-            else:
-                row["rain_interval_start"], row["rain_interval_end"] = start.isoformat(), end.isoformat()
-                row["rain_interval_minutes"] = (end - start).total_seconds() / 60.0
-                row["rain_mm_interval_start"], row["rain_mm_interval_end"] = start.isoformat(), end.isoformat()
-                row["rain_mm_interval_minutes"] = row["rain_interval_minutes"]
-                if abs(row["rain_interval_minutes"] - 60) > 1e-6:
-                    _v61_observation_add_flag(row, "rain_mm", "rain_interval_not_hourly")
 
-        if observed.minute or observed.second or observed.microsecond:
-            for field in _OBS_FIELDS:
-                if row.get(field) not in (None, ""):
-                    _v61_observation_add_flag(row, field, "timestamp_not_on_hour")
-        normalized.append(row)
-
+def _qc_resolve_duplicates(normalized: list[dict], record_issues: list[dict]):
     groups = defaultdict(list)
     for row in normalized:
         groups[(row["station_id"] or row["source_id"], row["observed_datetime"])].append(row)
@@ -3321,19 +3549,14 @@ def v61_quality_control_observations(rows: list[dict], args):
                 excluded_ids.add(id(duplicate))
             first["record_qc_flags"] = json.dumps(["exact_or_complementary_duplicate_collapsed"])
         record_issues.append({"station_id": key[0], "observed_datetime": key[1], "kind": "duplicate_conflict" if conflicts else "duplicate_collapsed", "fields": conflicts, "input_rows": [r["input_row"] for r in duplicates]})
-    normalized = [row for row in normalized if id(row) not in excluded_ids]
+    return [row for row in normalized if id(row) not in excluded_ids], duplicate_rows, conflict_rows
 
+
+def _qc_detect_temporal_and_stuck(normalized: list[dict], jump_temp: float, stuck_hours: float):
     series = defaultdict(list)
     for row in normalized:
         series[row["station_id"] or row["source_id"]].append(row)
     gap_rows = []
-    jump_temp = safe_float(getattr(args, "observation_jump_temp_c", 8.0))
-    stuck_hours = safe_float(getattr(args, "observation_stuck_hours", 8.0))
-    jump_temp = 8.0 if jump_temp is None else jump_temp
-    stuck_hours = 8.0 if stuck_hours is None else stuck_hours
-    if jump_temp <= 0 or stuck_hours <= 0:
-        raise ValueError("Ambang lonjakan dan durasi sensor macet harus positif")
-
     for station_id, values in sorted(series.items()):
         values.sort(key=lambda r: (r["observed_datetime"], r["input_row"]))
         for left, right in zip(values, values[1:]):
@@ -3374,15 +3597,10 @@ def v61_quality_control_observations(rows: list[dict], args):
                     chain = []
                 chain.append(row)
             mark_stuck(chain)
+    return series, gap_rows
 
-    for row in normalized:
-        _v61_observation_finalize(row)
-        if row.get("observation_type") not in _OBS_TYPES:
-            row["qc"] = "reference_only" if row.get("observation_type") == "model_reference" else "unverified"
-            for field in _OBS_FIELDS:
-                if row.get(field) not in (None, ""):
-                    row[f"{field}_qc"] = row["qc"]
 
+def _qc_cross_station_disagreement(normalized: list[dict]) -> list[dict]:
     cross_station = []
     simultaneous = defaultdict(list)
     for row in normalized:
@@ -3402,7 +3620,45 @@ def v61_quality_control_observations(rows: list[dict], args):
                         "stations": [{"station_id": r.get("station_id"), "value": r[field], "distance_km": r.get("station_distance_km")} for r in comparable],
                         "policy": "Record disagreement; select nearest passed station per field without averaging.",
                     })
+    return cross_station
 
+
+def v61_quality_control_observations(rows: list[dict], args):
+    registry = _v61_station_registry(args)
+    normalized, rejected, record_issues = [], [], []
+    now_stamp = now_local(getattr(args, "timezone", DEFAULT_TIMEZONE)).isoformat()
+    max_distance = safe_float(getattr(args, "station_max_distance_km", 30.0))
+    max_distance = 30.0 if max_distance is None else max_distance
+    if max_distance <= 0:
+        raise ValueError("--station-max-distance-km harus positif")
+
+    for index, item in enumerate(rows):
+        row, reject_info = _qc_normalize_observation_row(index, item, registry, now_stamp, max_distance, args)
+        if reject_info is not None:
+            rejected.append(reject_info)
+        else:
+            normalized.append(row)
+
+    normalized, duplicate_rows, conflict_rows = _qc_resolve_duplicates(normalized, record_issues)
+
+    jump_temp = safe_float(getattr(args, "observation_jump_temp_c", 8.0))
+    stuck_hours = safe_float(getattr(args, "observation_stuck_hours", 8.0))
+    jump_temp = 8.0 if jump_temp is None else jump_temp
+    stuck_hours = 8.0 if stuck_hours is None else stuck_hours
+    if jump_temp <= 0 or stuck_hours <= 0:
+        raise ValueError("Ambang lonjakan dan durasi sensor macet harus positif")
+
+    series, gap_rows = _qc_detect_temporal_and_stuck(normalized, jump_temp, stuck_hours)
+
+    for row in normalized:
+        _v61_observation_finalize(row)
+        if row.get("observation_type") not in _OBS_TYPES:
+            row["qc"] = "reference_only" if row.get("observation_type") == "model_reference" else "unverified"
+            for field in _OBS_FIELDS:
+                if row.get(field) not in (None, ""):
+                    row[f"{field}_qc"] = row["qc"]
+
+    cross_station = _qc_cross_station_disagreement(normalized)
     counts = {status: sum(row.get("qc") == status for row in normalized) for status in ("passed", "unverified", "failed", "reference_only")}
     field_counts = {field: {status: sum(row.get(field) not in (None, "") and row.get(f"{field}_qc") == status for row in normalized) for status in ("passed", "unverified", "failed")} for field in _OBS_FIELDS}
     report = {
@@ -3700,7 +3956,7 @@ def aether_feedback_for_location(args) -> dict:
             conn.commit()
         finally:
             conn.close()
-    except Exception as exc:
+    except (sqlite3.Error, OSError) as exc:
         log_warning("Gagal mencatat feedback ke SQLite:", exc)
     return row
 
@@ -3741,6 +3997,15 @@ def aether_init_db(conn: sqlite3.Connection):
             observed_rain_mm REAL,
             observed_temp_c REAL,
             note TEXT
+        );
+        CREATE TABLE IF NOT EXISTS http_cache (
+            cache_key TEXT PRIMARY KEY,
+            url TEXT NOT NULL,
+            etag TEXT DEFAULT '',
+            last_modified TEXT DEFAULT '',
+            status INTEGER DEFAULT 200,
+            payload_json TEXT NOT NULL,
+            fetched_at TEXT NOT NULL
         );
         """
     )
@@ -4229,11 +4494,115 @@ def _quality_map_probability(probability: float, mapping: list) -> float:
     return probability
 
 
+def fit_isotonic_rain_calibrator(pairs: list[tuple[float, int]], min_samples: int = 25) -> Optional[dict]:
+    """Fit a monotonic Pool-Adjacent-Violators (PAVA) calibrator on pre-event (prob_pct, rain_01) pairs."""
+    clean = [
+        (clamp(float(p), 0.0, 100.0), 1.0 if int(y) > 0 else 0.0)
+        for p, y in (pairs or [])
+        if safe_float(p) is not None and y in (0, 1, True, False)
+    ]
+    if len(clean) < min_samples:
+        return None
+    clean.sort(key=lambda item: item[0])
+
+    # Pool-Adjacent-Violators Algorithm (isotonic regression on y in [0, 1])
+    blocks: list[dict[str, float]] = []
+    for x, y in clean:
+        blocks.append({"x_sum": x, "y_sum": y, "count": 1.0, "x_min": x, "x_max": x})
+        while len(blocks) >= 2 and (blocks[-2]["y_sum"] / blocks[-2]["count"]) > (blocks[-1]["y_sum"] / blocks[-1]["count"]):
+            right = blocks.pop()
+            left = blocks[-1]
+            left["x_sum"] += right["x_sum"]
+            left["y_sum"] += right["y_sum"]
+            left["count"] += right["count"]
+            left["x_max"] = right["x_max"]
+
+    knots: list[list[float]] = []
+    for blk in blocks:
+        x_mid = round(blk["x_sum"] / blk["count"], 3)
+        y_pct = round(clamp((blk["y_sum"] / blk["count"]) * 100.0, 0.0, 100.0), 3)
+        if knots and x_mid <= knots[-1][0]:
+            x_mid = round(knots[-1][0] + 0.001, 3)
+        knots.append([x_mid, y_pct])
+
+    if not knots:
+        return None
+    if knots[0][0] > 0.0:
+        knots.insert(0, [0.0, knots[0][1]])
+    if knots[-1][0] < 100.0:
+        knots.append([100.0, knots[-1][1]])
+
+    brier_raw = sum(((p / 100.0) - y) ** 2 for p, y in clean) / len(clean)
+    brier_cal = sum(((_quality_map_probability(p, knots) / 100.0) - y) ** 2 for p, y in clean) / len(clean)
+    return {
+        "method": "isotonic_pava",
+        "samples": len(clean),
+        "mapping": knots,
+        "brier_raw": round(brier_raw, 5),
+        "brier_calibrated": round(brier_cal, 5),
+        "improved": brier_cal < brier_raw,
+    }
+
+
+def compute_diurnal_ewma_bias(
+    cases: list[dict],
+    variable: str,
+    *,
+    half_life_days: float = 14.0,
+    min_samples: int = 8,
+) -> dict[str, dict[str, Any]]:
+    """Compute per-hour-of-day (00..23) EWMA bias (obs - pred) from verified pre-event cases."""
+    pred_key = "temp_p50" if variable == "temp_c" else "rh_p50" if variable == "rh_pct" else None
+    if pred_key is None or not cases:
+        return {}
+    max_abs = 2.5 if variable == "temp_c" else 8.0
+    decay = math.log(2.0) / max(half_life_days, 1.0)
+
+    dated_items: list[tuple[datetime, int, float]] = []
+    for case in cases:
+        valid = case.get("valid")
+        if not isinstance(valid, datetime):
+            continue
+        obs_val = _quality_observed_value(case.get("obs") or {}, variable)
+        pred_val = safe_float((case.get("row") or {}).get(pred_key))
+        if obs_val is None or pred_val is None:
+            continue
+        dated_items.append((valid, valid.hour, obs_val - pred_val))
+    if not dated_items:
+        return {}
+
+    latest = max(item[0] for item in dated_items)
+    by_hour: dict[int, list[tuple[float, float]]] = defaultdict(list)
+    for valid, hour, err in dated_items:
+        age_days = max(0.0, (latest - valid).total_seconds() / 86400.0)
+        weight = math.exp(-decay * age_days)
+        by_hour[hour].append((err, weight))
+
+    result: dict[str, dict[str, Any]] = {}
+    for hour, samples in sorted(by_hour.items()):
+        if len(samples) < min_samples:
+            continue
+        w_sum = sum(w for _, w in samples)
+        if w_sum <= 0:
+            continue
+        bias = clamp(sum(e * w for e, w in samples) / w_sum, -max_abs, max_abs)
+        result[f"{hour:02d}"] = {
+            "bias": round(bias, 3),
+            "samples": len(samples),
+            "effective_weight": round(w_sum, 3),
+        }
+    return result
+
+
 def _quality_apply_probability(probability, valid_time: datetime) -> Optional[float]:
     probability = _lg_prob(probability)
     if probability is None:
         return None
     mapping = _quality_skill_section("prob_rain", valid_time, _RUN_ISSUED_AT).get("mapping") or []
+    if not mapping:
+        iso = (_QUALITY_SKILL.get("isotonic_rain_calibrator") or {})
+        if iso.get("improved") and iso.get("mapping"):
+            mapping = iso["mapping"]
     return round(_quality_map_probability(probability, mapping), 3) if mapping else probability
 
 
@@ -4778,6 +5147,57 @@ def _v61_fit_rolling_rain(development: list[dict], cohort: dict, previous: dict,
     return candidate, evidence
 
 
+def _eval_load_or_freeze_cohort_snapshot(cohort: dict, cases: list[dict], previous: dict, ledger: dict, plan_path: str, args):
+    snapshot_path = path_output(f"quality_evaluation_cohort_{cohort['cohort_id']}.json")
+    if not any(e["cohort_id"] == cohort["cohort_id"] for e in ledger["cohorts"]):
+        ledger["cohorts"].append(cohort)
+        snapshot_cases = [c for c in cases if c["date"] in cohort["development_dates"] or c["date"] in cohort["final_test_dates"]]
+        cohort["case_snapshot_digest"] = hashlib.sha256(json.dumps(_quality_jsonable(snapshot_cases), sort_keys=True).encode()).hexdigest()
+        write_json(snapshot_path, {"cohort_id": cohort["cohort_id"], "case_snapshot_digest": cohort["case_snapshot_digest"], "incumbent_configuration": previous, "cases": snapshot_cases})
+        write_json(plan_path, ledger)
+        return cases, previous
+
+    snapshot = read_json(snapshot_path, {}) or {}
+    restored = []
+    for raw in snapshot.get("cases", []):
+        case = dict(raw)
+        case["valid"] = _quality_datetime(case.get("valid"), args.timezone)
+        case["issued"] = _quality_datetime(case.get("issued"), args.timezone)
+        if case["valid"] is not None and case["issued"] is not None:
+            restored.append(case)
+    if not restored:
+        raise ValueError("Reserved evaluation cohort has no immutable case snapshot.")
+    digest = hashlib.sha256(json.dumps(_quality_jsonable(snapshot.get("cases", [])), sort_keys=True).encode()).hexdigest()
+    if snapshot.get("case_snapshot_digest") and digest != snapshot["case_snapshot_digest"]:
+        raise ValueError("Reserved evaluation snapshot digest changed.")
+    return restored, snapshot.get("incumbent_configuration") or {}
+
+
+def _eval_write_final_test_report(cohort: dict, final_test: list[dict], previous: dict, config: dict, decision_digest: str, args):
+    test_report = {
+        "status": "retrospective_untouched_final_test",
+        "cohort_id": cohort["cohort_id"],
+        "configuration_digest": decision_digest,
+        "test_dates": cohort["final_test_dates"],
+        "samples": len(final_test),
+        "days": len({c["date"] for c in final_test}),
+        "selection_excluded_test": True,
+        "baseline_metrics": _v61_configuration_metrics(final_test, previous, args),
+        "candidate_metrics": _v61_configuration_metrics(final_test, config, args),
+        "by_lead": _v61_per_lead_metrics(final_test, config, args),
+        "limitations": "final-test results are reported without retuning; prospective accuracy still requires forecasts issued after fit",
+    }
+    test_path = os.path.join(report_dir(), f"quality_final_test_{cohort['cohort_id']}.json")
+    existing_test = read_json(test_path, {}) or {}
+    if existing_test:
+        if existing_test.get("configuration_digest") != decision_digest:
+            raise ValueError("Completed final test is immutable and its selection digest differs.")
+        test_report = existing_test
+    else:
+        write_json(test_path, test_report)
+    return test_report, test_path
+
+
 def evaluate_historical_performance(args) -> dict:
     cases = _quality_training_cases(args)
     if getattr(args, "start_date", None):
@@ -4815,30 +5235,7 @@ def evaluate_historical_performance(args) -> dict:
         write_json(summary_path, summary)
         return {"source_score_rows": [], "detail_rows": cases, "summary_path": summary_path, "weights_path": config_path, "learning_status": summary["status"]}
 
-    snapshot_path = path_output(f"quality_evaluation_cohort_{cohort['cohort_id']}.json")
-    if not any(e["cohort_id"] == cohort["cohort_id"] for e in ledger["cohorts"]):
-        ledger["cohorts"].append(cohort)
-        snapshot_cases = [c for c in cases if c["date"] in cohort["development_dates"] or c["date"] in cohort["final_test_dates"]]
-        cohort["case_snapshot_digest"] = hashlib.sha256(json.dumps(_quality_jsonable(snapshot_cases), sort_keys=True).encode()).hexdigest()
-        write_json(snapshot_path, {"cohort_id": cohort["cohort_id"], "case_snapshot_digest": cohort["case_snapshot_digest"], "incumbent_configuration": previous, "cases": snapshot_cases})
-        write_json(plan_path, ledger)
-    else:
-        snapshot = read_json(snapshot_path, {}) or {}
-        restored = []
-        for raw in snapshot.get("cases", []):
-            case = dict(raw)
-            case["valid"] = _quality_datetime(case.get("valid"), args.timezone)
-            case["issued"] = _quality_datetime(case.get("issued"), args.timezone)
-            if case["valid"] is not None and case["issued"] is not None:
-                restored.append(case)
-        if not restored:
-            raise ValueError("Reserved evaluation cohort has no immutable case snapshot.")
-        digest = hashlib.sha256(json.dumps(_quality_jsonable(snapshot.get("cases", [])), sort_keys=True).encode()).hexdigest()
-        if snapshot.get("case_snapshot_digest") and digest != snapshot["case_snapshot_digest"]:
-            raise ValueError("Reserved evaluation snapshot digest changed.")
-        previous = snapshot.get("incumbent_configuration") or {}
-        cases = restored
-
+    cases, previous = _eval_load_or_freeze_cohort_snapshot(cohort, cases, previous, ledger, plan_path, args)
     development = [c for c in cases if c["date"] in cohort["development_dates"]]
     final_test = [c for c in cases if c["date"] in cohort["final_test_dates"]]
     variables = json.loads(json.dumps(previous.get("variables") or {}))
@@ -4869,6 +5266,21 @@ def evaluate_historical_performance(args) -> dict:
         config["variables"].setdefault("rain_two_stage", {})["all"] = rain_candidate
         accepted += 1
 
+    diurnal_temp = compute_diurnal_ewma_bias(development, "temp_c")
+    diurnal_rh = compute_diurnal_ewma_bias(development, "rh_pct")
+    if diurnal_temp or diurnal_rh:
+        config["diurnal_ewma_bias"] = {"temp_c": diurnal_temp, "rh_pct": diurnal_rh}
+    iso_pairs = []
+    for case in development:
+        obs_rain = sentinel_observed_rain_event(case.get("obs") or {})
+        row = case.get("row") or {}
+        raw_p = safe_float(row.get("prob_rain_raw") if row.get("prob_rain_raw") not in (None, "") else row.get("prob_rain"))
+        if obs_rain is not None and raw_p is not None:
+            iso_pairs.append((raw_p, 1 if obs_rain else 0))
+    iso_cal = fit_isotonic_rain_calibrator(iso_pairs)
+    if iso_cal and iso_cal.get("improved"):
+        config["isotonic_rain_calibrator"] = iso_cal
+
     decision_digest = hashlib.sha256(json.dumps(_quality_jsonable(config), sort_keys=True).encode()).hexdigest()
     candidate_path = path_output(f"quality_evaluation_candidate_{cohort['cohort_id']}.json")
     candidate_artifact = read_json(candidate_path, {}) or {}
@@ -4878,28 +5290,7 @@ def evaluate_historical_performance(args) -> dict:
     else:
         write_json(candidate_path, {"configuration_digest": decision_digest, "cohort_id": cohort["cohort_id"], "configuration": config, "selection_excluded_test": True})
 
-    test_report = {
-        "status": "retrospective_untouched_final_test",
-        "cohort_id": cohort["cohort_id"],
-        "configuration_digest": decision_digest,
-        "test_dates": cohort["final_test_dates"],
-        "samples": len(final_test),
-        "days": len({c["date"] for c in final_test}),
-        "selection_excluded_test": True,
-        "baseline_metrics": _v61_configuration_metrics(final_test, previous, args),
-        "candidate_metrics": _v61_configuration_metrics(final_test, config, args),
-        "by_lead": _v61_per_lead_metrics(final_test, config, args),
-        "limitations": "final-test results are reported without retuning; prospective accuracy still requires forecasts issued after fit",
-    }
-    test_path = os.path.join(report_dir(), f"quality_final_test_{cohort['cohort_id']}.json")
-    existing_test = read_json(test_path, {}) or {}
-    if existing_test:
-        if existing_test.get("configuration_digest") != decision_digest:
-            raise ValueError("Completed final test is immutable and its selection digest differs.")
-        test_report = existing_test
-    else:
-        write_json(test_path, test_report)
-
+    test_report, test_path = _eval_write_final_test_report(cohort, final_test, previous, config, decision_digest, args)
     deployed = bool(accepted and not getattr(args, "freeze_weights", False))
     if deployed:
         write_json(config_path, config)
@@ -5097,8 +5488,12 @@ def aether_operational_status(trust, rain_risk, uncertainty, sources_used) -> st
 def aether_microclimate_adjustment(valid_time: Optional[datetime], temp_c, rh_pct):
     temp_bias = rh_bias = 0.0
     if valid_time is not None:
-        temp_bias = safe_float(_quality_skill_section("temp_bias", valid_time, _RUN_ISSUED_AT).get("bias")) or 0.0
-        rh_bias = safe_float(_quality_skill_section("rh_bias", valid_time, _RUN_ISSUED_AT).get("bias")) or 0.0
+        hour_key = f"{valid_time.hour:02d}"
+        diurnal = _QUALITY_SKILL.get("diurnal_ewma_bias") or {}
+        temp_diurnal = safe_float(((diurnal.get("temp_c") or {}).get(hour_key) or {}).get("bias"))
+        rh_diurnal = safe_float(((diurnal.get("rh_pct") or {}).get(hour_key) or {}).get("bias"))
+        temp_bias = temp_diurnal if temp_diurnal is not None else (safe_float(_quality_skill_section("temp_bias", valid_time, _RUN_ISSUED_AT).get("bias")) or 0.0)
+        rh_bias = rh_diurnal if rh_diurnal is not None else (safe_float(_quality_skill_section("rh_bias", valid_time, _RUN_ISSUED_AT).get("bias")) or 0.0)
     return (
         temp_c + temp_bias if temp_c is not None else None,
         clamp(rh_pct + rh_bias, 0.0, 100.0) if rh_pct is not None else None,
@@ -5141,9 +5536,241 @@ def aether_get_weighted_attr(bucket, attr: str):
 
 
 def aether_analog_probability(target_date, jam, args, temp_p50, rh_p50, model_prob_rain):
-    # Calibrators are trained from immutable pre-event predictions, not from
-    # observations selected using realised temperature/RH after the event.
-    return None, 0
+    """
+    Leak-free Pre-Event Analog Ensemble (AnEn) rain probability calibrator.
+    Matches current pre-event forecast (hour, temp_p50, rh_p50, model_prob_rain) strictly
+    against immutable pre-event archived forecasts whose verified station observation is
+    already available before the current issue time. Never uses realised temp/RH.
+    Returns (None, 0) when insufficient verified pre-event history exists (< 25 analogs).
+    """
+    if not getattr(args, "enable_analog_calibration", True):
+        return None, 0
+    if model_prob_rain is None or temp_p50 is None or rh_p50 is None:
+        return None, 0
+    try:
+        issued = _quality_issued(args)
+        cases = _quality_training_cases(args)
+    except (OSError, ValueError, KeyError, TypeError):
+        return None, 0
+    if len(cases) < 25:
+        return None, 0
+
+    target_hour = _lg_hour_int(jam)
+    candidates: list[tuple[float, float]] = []
+    for case in cases:
+        valid = case.get("valid")
+        if not isinstance(valid, datetime) or valid >= issued:
+            continue
+        obs_rain = sentinel_observed_rain_event(case.get("obs") or {})
+        if obs_rain is None:
+            continue
+        hour_diff = min(abs(valid.hour - target_hour), 24 - abs(valid.hour - target_hour))
+        if hour_diff > 2:
+            continue
+        row = case.get("row") or {}
+        hist_temp = safe_float(row.get("temp_p50"))
+        hist_rh = safe_float(row.get("rh_p50"))
+        hist_prob = safe_float(row.get("prob_rain_raw") if row.get("prob_rain_raw") not in (None, "") else row.get("prob_rain"))
+        if hist_temp is None or hist_rh is None or hist_prob is None:
+            continue
+        dist = math.sqrt(
+            ((hist_temp - float(temp_p50)) / 3.0) ** 2
+            + ((hist_rh - float(rh_p50)) / 12.0) ** 2
+            + ((hist_prob - float(model_prob_rain)) / 25.0) ** 2
+            + (hour_diff / 2.0) ** 2
+        )
+        candidates.append((dist, 100.0 if obs_rain else 0.0))
+
+    if len(candidates) < 25:
+        return None, 0
+    candidates.sort(key=lambda item: item[0])
+    top_k = candidates[:15]
+    weights = [1.0 / (d + 0.25) for d, _ in top_k]
+    w_total = sum(weights)
+    if w_total <= 0:
+        return None, 0
+    analog_pct = sum(w * outcome for w, (_, outcome) in zip(weights, top_k)) / w_total
+    blended = clamp(0.65 * float(model_prob_rain) + 0.35 * analog_pct, 0.0, 100.0)
+    return round(blended, 2), len(top_k)
+
+
+def _aether_build_single_hour_row(jam: str, bucket: list[ForecastPoint], ens, target_date: date, personality: dict, args) -> dict:
+    valid_dt = parse_local_hour_string(target_date, jam, args.timezone)
+    hour = _lg_hour_int(jam)
+    source_ids = sorted({p.source_id for p in bucket})
+    sources_used = len(bucket)
+    weights = [(p, point_weight(p)) for p in bucket]
+    weight_total = sum(w for _, w in weights)
+    expected_sources = max(len(ACTIVE_SOURCE_CONFIGS), 1)
+    coverage_fraction = round(clamp(sources_used / expected_sources, 0.0, 1.0), 4)
+
+    temp_pairs = [(p.temp_c, point_variable_weight(p, "temp_c")) for p, _ in weights if p.temp_c is not None]
+    rh_pairs = [(p.rh_pct, point_variable_weight(p, "rh_pct")) for p, _ in weights if p.rh_pct is not None]
+    rain_pairs = [(p.rain_mm, point_variable_weight(p, "rain_mm")) for p, _ in weights if p.rain_mm is not None]
+    wind_pairs = [(p.wind_kmh, point_variable_weight(p, "wind_kmh")) for p, _ in weights if p.wind_kmh is not None]
+    gust_pairs = aether_get_weighted_attr(bucket, "wind_gusts_kmh")
+    hi_pairs = [(hi, w) for p, w in weights if (hi := heat_index(p.temp_c, p.rh_pct)) is not None]
+    cloud_pairs = aether_get_weighted_attr(bucket, "cloud_cover_pct")
+    precip_prob_pairs = aether_get_weighted_attr(bucket, "precip_prob_pct")
+    cape_pairs = aether_get_weighted_attr(bucket, "cape_jkg")
+    visibility_pairs = aether_get_weighted_attr(bucket, "visibility_m")
+
+    category_weights: dict[str, float] = {}
+    for p, w in weights:
+        if p.category in CUACA_ORDER:
+            category_weights[p.category] = category_weights.get(p.category, 0.0) + w
+    category_total = sum(category_weights.values())
+    category_probs = {cat: (category_weights.get(cat, 0.0) / category_total * 100.0 if category_total else 0.0) for cat in CUACA_ORDER}
+    dominant = max(category_weights, key=category_weights.get) if category_weights else ""
+    dominant_prob = category_probs.get(dominant, 0.0) if dominant else 0.0
+    category_disagreement = round(100.0 - dominant_prob, 2) if bucket else 100.0
+
+    prob_rain_cat = sum(category_probs.get(cat, 0.0) for cat in ("Hujan Ringan", "Hujan Sedang", "Hujan Lebat"))
+    prob_heavy_cat = category_probs.get("Hujan Lebat", 0.0)
+    prob_mod_heavy_cat = sum(category_probs.get(cat, 0.0) for cat in ("Hujan Sedang", "Hujan Lebat"))
+    precip_prob_mean = aether_weighted_mean(precip_prob_pairs)
+    prob_rain = (prob_rain_cat if category_total else None) if precip_prob_mean is None else (0.62 * prob_rain_cat + 0.38 * precip_prob_mean if category_total else precip_prob_mean)
+    rain_heavy_signal = (sum(w for p, w in weights if p.rain_mm is not None and p.rain_mm >= 10.0) / weight_total * 100.0) if weight_total else 0.0
+    rain_mod_signal = (sum(w for p, w in weights if p.rain_mm is not None and p.rain_mm >= 5.0) / weight_total * 100.0) if weight_total else 0.0
+    prob_heavy = max(prob_heavy_cat, 0.55 * prob_heavy_cat + 0.45 * rain_heavy_signal)
+    prob_mod_heavy = max(prob_mod_heavy_cat, 0.55 * prob_mod_heavy_cat + 0.45 * rain_mod_signal)
+
+    temp_p05, temp_p10, temp_p25, temp_p50, temp_p75, temp_p90, temp_p95 = [aether_weighted_quantile(temp_pairs, x) for x in (0.05, 0.10, 0.25, 0.50, 0.75, 0.90, 0.95)]
+    rh_p10, rh_p50, rh_p90 = [aether_weighted_quantile(rh_pairs, x) for x in (0.10, 0.50, 0.90)]
+    rain_p05, rain_p10, rain_p25, rain_p50, rain_p75, rain_p90, rain_p95 = [aether_weighted_quantile(rain_pairs, x) for x in (0.05, 0.10, 0.25, 0.50, 0.75, 0.90, 0.95)]
+    wind_p50, wind_p90 = [aether_weighted_quantile(wind_pairs, x) for x in (0.50, 0.90)]
+    gust_p90 = aether_weighted_quantile(gust_pairs, 0.90)
+    hi_p50, hi_p90 = [aether_weighted_quantile(hi_pairs, x) for x in (0.50, 0.90)]
+    cape_p50 = aether_weighted_quantile(cape_pairs, 0.50)
+    visibility_p10 = aether_weighted_quantile(visibility_pairs, 0.10)
+    cloud_p50 = aether_weighted_quantile(cloud_pairs, 0.50)
+
+    analog_prob, _analog_n = aether_analog_probability(target_date, jam, args, temp_p50, rh_p50, prob_rain)
+    if analog_prob is not None:
+        prob_rain = analog_prob
+    prob_rain_raw = prob_rain
+    prob_rain = _quality_apply_probability(prob_rain, valid_dt)
+    prob_rain_heuristic = prob_rain
+
+    member_signal = {"target_datetime": valid_dt.isoformat(), "prob_rain": prob_rain, "prob_rain_raw": prob_rain_raw, "prob_rain_heuristic": prob_rain_heuristic}
+    v61_enrich_probabilistic_rows([member_signal], _V61_ENSEMBLES, args)
+    if member_signal.get("rain_two_stage", {}).get("available"):
+        prob_rain = member_signal["prob_rain"]
+        prob_rain_raw = member_signal["prob_rain_raw"]
+        prob_heavy = member_signal["prob_heavy_rain"]
+        prob_mod_heavy = member_signal["prob_moderate_heavy_rain"]
+        rain_p05, rain_p10, rain_p25, rain_p50, rain_p75, rain_p90, rain_p95 = [safe_float(member_signal.get(f"rain_{q}")) for q in ("p05", "p10", "p25", "p50", "p75", "p90", "p95")]
+
+    temp_micro, rh_micro, fog_bonus, temp_adj, rh_adj = aether_microclimate_adjustment(valid_dt, temp_p50, rh_p50)
+    temp_micro, local_temp_metadata = v61_local_adjustment(temp_micro, "temp_c", valid_dt, args, points=bucket)
+    rh_micro, local_rh_metadata = v61_local_adjustment(rh_micro, "rh_pct", valid_dt, args, points=bucket)
+    hi_p50 = heat_index(temp_micro, rh_micro)
+    hi_p90 = max((v for v in (hi_p90, hi_p50) if v is not None), default=None)
+
+    confidence_score = safe_float(ens[6]) if ens else None
+    source_health_values = [source_health_factor(p.source_id) for p in bucket]
+    source_health_mean = round(sum(source_health_values) / len(source_health_values), 4) if source_health_values else None
+    gap_values = [p.gap_minutes for p in bucket if p.gap_minutes is not None]
+    gap_mean = round(sum(gap_values) / len(gap_values), 2) if gap_values else None
+    freshness_uncertainty = clamp((gap_mean or 0.0) / 180.0 * 100.0, 0.0, 100.0)
+    health_uncertainty = 100.0 - (source_health_mean * 100.0 if source_health_mean is not None else 60.0)
+    lead_hours = aether_lead_hours(target_date, jam, args)
+    lead_uncertainty = clamp((lead_hours or 24.0) / 72.0 * 100.0, 5.0, 100.0)
+    rain_spread_uncertainty = clamp(((rain_p90 or 0.0) - (rain_p10 or 0.0)) / 15.0 * 100.0, 0.0, 100.0)
+    rain_displacement_risk = round(clamp(0.32 * category_disagreement + 0.25 * rain_spread_uncertainty + 0.20 * 50.0 + 0.15 * (prob_rain or 0.0) + 0.08 * lead_uncertainty, 0, 100), 1)
+    spatial_uncertainty = round(clamp(0.62 * rain_displacement_risk + 0.38 * category_disagreement, 0, 100), 1)
+    uncertainty_score = round(clamp(0.28 * category_disagreement + 0.22 * rain_spread_uncertainty + 0.18 * freshness_uncertainty + 0.14 * health_uncertainty + 0.10 * lead_uncertainty + 0.08 * spatial_uncertainty, 0, 100), 1)
+    mode = sentinel_atmospheric_mode(hour, prob_rain, prob_heavy, rh_p50, cloud_p50, uncertainty_score, cape_p50)
+
+    rain_threat_score = round(clamp(0.50 * (prob_rain or 0.0) + 0.22 * min((rain_p90 or 0.0) / 12.0 * 100.0, 100.0) + 0.18 * (rh_p50 or 0.0) + 0.10 * spatial_uncertainty, 0, 100), 1)
+    heavy_rain_threat_score = round(clamp(0.42 * (prob_heavy or 0.0) + 0.38 * min((rain_p95 or rain_p90 or 0.0) / 18.0 * 100.0, 100.0) + 0.10 * uncertainty_score + 0.10 * (cape_p50 or 0.0) / 1500.0 * 100.0, 0, 100), 1)
+    wind_threat_score = round(clamp(max((wind_p90 or 0.0), (gust_p90 or 0.0)) / 45.0 * 100.0, 0, 100), 1)
+    heat_discomfort_score = round(clamp(((hi_p90 or hi_p50 or temp_p90 or temp_p50 or 26.0) - 27.0) / 9.0 * 100.0 + max((rh_p50 or 70.0) - 75.0, 0.0), 0, 100), 1)
+    low_visibility_score = round(clamp((10000.0 - (visibility_p10 if visibility_p10 is not None else 10000.0)) / 10000.0 * 100.0 + fog_bonus, 0, 100), 1)
+    thunderstorm_proxy_score = round(clamp(0.42 * (prob_heavy or 0.0) + 0.28 * (cape_p50 or 0.0) / 1500.0 * 100.0 + 0.20 * (rh_p50 or 0.0) + 0.10 * (cloud_p50 or 0.0), 0, 100), 1)
+    direct_hit_risk = round(clamp(rain_threat_score * (1 - rain_displacement_risk / 165.0), 0, 100), 1)
+    nearby_rain_risk = round(clamp(0.70 * rain_threat_score + 0.45 * rain_displacement_risk, 0, 100), 1)
+    forecast_stress_index = round(clamp(0.30 * uncertainty_score + 0.25 * rain_displacement_risk + 0.18 * rain_spread_uncertainty + 0.12 * lead_uncertainty + 0.10 * category_disagreement + 0.05 * (100 - coverage_fraction * 100), 0, 100), 1)
+    forecast_failure_risk = round(clamp(0.35 * forecast_stress_index + 0.25 * uncertainty_score + 0.20 * rain_displacement_risk + 0.10 * (prob_rain or 0.0) + 0.10 * (100 - coverage_fraction * 100), 0, 100), 1)
+    self_doubt_score = round(clamp(0.50 * forecast_failure_risk + 0.30 * uncertainty_score + 0.20 * category_disagreement, 0, 100), 1)
+    failure_mode = sentinel_failure_mode(mode, prob_rain, uncertainty_score, rain_displacement_risk, rain_p90, category_disagreement)
+    predictability = sentinel_predictability(forecast_stress_index, uncertainty_score, rain_displacement_risk)
+    scenarios = sentinel_multi_reality(prob_rain, prob_heavy, rain_displacement_risk, uncertainty_score, rain_p90)
+
+    trust = aether_trust_level(sources_used, confidence_score, uncertainty_score, coverage_fraction, source_health_mean)
+    op_status = aether_operational_status(trust, rain_threat_score, uncertainty_score, sources_used)
+    if forecast_failure_risk >= 82 and op_status != "BLACK":
+        op_status = "RED"
+    elif (forecast_failure_risk >= 62 or mode == "HEAVY_RAIN_WATCH") and op_status == "GREEN":
+        op_status = "YELLOW"
+
+    direction = _weighted_wind_direction(bucket)
+    apparent_c = aether_round(aether_weighted_mean([(v, point_weight(p)) for p in bucket if (v := safe_float(p.apparent_temp_c)) is not None]), 1)
+    if apparent_c == "":
+        apparent_c = aether_round(hi_p50, 1)
+
+    row = {
+        **{k: member_signal[k] for k in ("ensemble_distribution", "ensemble_status", "ensemble_models", "ensemble_quantile_status", "ensemble_member_count", "ensemble_family_count", "probability_basis", "rain_two_stage", "rain_two_stage_raw", "rain_mm_expected", "rain_mm_est") if k in member_signal},
+        **{k: v for k, v in member_signal.items() if k.startswith("ensemble_")},
+        "local_temp_correction": local_temp_metadata,
+        "local_rh_correction": local_rh_metadata,
+        "prob_rain_heuristic": aether_round(prob_rain_heuristic, 1),
+        "prob_rain_raw": aether_round(prob_rain_raw, 1),
+        "target_date": target_date.isoformat(),
+        "jam": jam,
+        "target_datetime": valid_dt.isoformat(),
+        "lead_hours": aether_round(lead_hours),
+        "lead_bucket": aether_lead_bucket(lead_hours),
+        "mission": getattr(args, "mission", "safety_first"),
+        "location_personality": personality.get("personality"),
+        "atmospheric_mode": mode,
+        "predictability": predictability,
+        "dominant_category": dominant,
+        "dominant_category_probability": aether_round(dominant_prob, 1),
+        "category_disagreement": aether_round(category_disagreement, 1),
+        "sources_used": sources_used,
+        "source_ids": "+".join(source_ids),
+        "coverage_fraction": aether_round(coverage_fraction, 3),
+        "temp_p05": aether_round(temp_p05), "temp_p10": aether_round(temp_p10), "temp_p25": aether_round(temp_p25), "temp_p50": aether_round(temp_p50), "temp_p75": aether_round(temp_p75), "temp_p90": aether_round(temp_p90), "temp_p95": aether_round(temp_p95),
+        "temp_micro_p50": aether_round(temp_micro), "temp_micro_adjustment": aether_round(temp_adj),
+        "rh_p10": aether_round(rh_p10), "rh_p50": aether_round(rh_p50), "rh_p90": aether_round(rh_p90), "rh_micro_p50": aether_round(rh_micro), "rh_micro_adjustment": aether_round(rh_adj),
+        "rain_p05": aether_round(rain_p05), "rain_p10": aether_round(rain_p10), "rain_p25": aether_round(rain_p25), "rain_p50": aether_round(rain_p50), "rain_p75": aether_round(rain_p75), "rain_p90": aether_round(rain_p90), "rain_p95": aether_round(rain_p95),
+        "prob_rain": aether_round(prob_rain, 1), "prob_moderate_heavy_rain": aether_round(prob_mod_heavy, 1), "prob_heavy_rain": aether_round(prob_heavy, 1),
+        "wind_p50": aether_round(wind_p50), "wind_p90": aether_round(wind_p90), "gust_p90": aether_round(gust_p90),
+        "wind_direction_deg": round(direction) % 360 if direction is not None else "",
+        "heat_index_p50": aether_round(hi_p50), "heat_index_p90": aether_round(hi_p90),
+        "apparent_temperature_c": apparent_c,
+        "dew_point_c": aether_round(aether_weighted_mean([(v, point_weight(p)) for p in bucket if (v := safe_float(p.dew_point_c)) is not None]), 1),
+        "pressure_msl_hpa": aether_round(aether_weighted_mean([(v, point_weight(p)) for p in bucket if (v := safe_float(p.pressure_msl_hpa)) is not None]), 1),
+        "surface_pressure_hpa": aether_round(aether_weighted_mean([(v, point_weight(p)) for p in bucket if (v := safe_float(p.surface_pressure_hpa)) is not None]), 1),
+        "uv_index": aether_round(aether_weighted_mean([(v, point_weight(p)) for p in bucket if (v := safe_float(p.uv_index)) is not None]), 1),
+        "cloud_p50": aether_round(cloud_p50), "cape_p50": aether_round(cape_p50), "visibility_p10": aether_round(visibility_p10),
+        "direct_hit_risk": aether_round(direct_hit_risk, 1), "nearby_rain_risk": aether_round(nearby_rain_risk, 1),
+        "rain_displacement_risk": aether_round(rain_displacement_risk, 1), "spatial_uncertainty": aether_round(spatial_uncertainty, 1),
+        "rain_threat_score": aether_round(rain_threat_score, 1), "rain_threat_level": sentinel_threat_level(rain_threat_score),
+        "heavy_rain_threat_score": aether_round(heavy_rain_threat_score, 1), "heavy_rain_threat_level": sentinel_threat_level(heavy_rain_threat_score),
+        "wind_threat_score": aether_round(wind_threat_score, 1), "wind_threat_level": sentinel_threat_level(wind_threat_score),
+        "heat_discomfort_threat_score": aether_round(heat_discomfort_score, 1), "heat_discomfort_threat_level": sentinel_threat_level(heat_discomfort_score),
+        "low_visibility_threat_score": aether_round(low_visibility_score, 1), "low_visibility_threat_level": sentinel_threat_level(low_visibility_score),
+        "thunderstorm_proxy_threat_score": aether_round(thunderstorm_proxy_score, 1), "thunderstorm_proxy_threat_level": sentinel_threat_level(thunderstorm_proxy_score),
+        "uncertainty_score": aether_round(uncertainty_score, 1),
+        "forecast_stress_index": aether_round(forecast_stress_index, 1),
+        "forecast_failure_risk": aether_round(forecast_failure_risk, 1),
+        "self_doubt_score": aether_round(self_doubt_score, 1),
+        "main_failure_mode": failure_mode,
+        "scenario_dry_miss": aether_round(scenarios["dry_miss"], 1),
+        "scenario_nearby_rain_only": aether_round(scenarios["nearby_rain_only"], 1),
+        "scenario_direct_light_rain": aether_round(scenarios["direct_light_rain"], 1),
+        "scenario_direct_moderate_rain": aether_round(scenarios["direct_moderate_rain"], 1),
+        "scenario_convective_burst": aether_round(scenarios["convective_burst"], 1),
+        "trust_level": trust,
+        "operational_status": op_status,
+        "confidence_score_base": aether_round(confidence_score, 1),
+        "source_health_mean": aether_round(source_health_mean, 3),
+        "gap_mean_minutes": aether_round(gap_mean, 1),
+    }
+    row["decision_recommendation"] = sentinel_decision(row, args)
+    return row
 
 
 def aether_build_rows(points: list[ForecastPoint], ensemble_rows: list, target_date: date, args) -> list[dict]:
@@ -5153,188 +5780,10 @@ def aether_build_rows(points: list[ForecastPoint], ensemble_rows: list, target_d
         grouped.setdefault(point.target_time, []).append(point)
     ensemble_by_jam = {row[0]: row for row in ensemble_rows}
     personality = sentinel_location_personality(args)
-    rows = []
-
-    for jam in TARGET_TIMES:
-        valid_dt = parse_local_hour_string(target_date, jam, args.timezone)
-        bucket = grouped.get(jam) or []
-        ens = ensemble_by_jam.get(jam)
-        hour = _lg_hour_int(jam)
-        source_ids = sorted({p.source_id for p in bucket})
-        sources_used = len(bucket)
-        weights = [(p, point_weight(p)) for p in bucket]
-        weight_total = sum(w for _, w in weights)
-        expected_sources = max(len(ACTIVE_SOURCE_CONFIGS), 1)
-        coverage_fraction = round(clamp(sources_used / expected_sources, 0.0, 1.0), 4)
-
-        temp_pairs = [(p.temp_c, point_variable_weight(p, "temp_c")) for p, _ in weights if p.temp_c is not None]
-        rh_pairs = [(p.rh_pct, point_variable_weight(p, "rh_pct")) for p, _ in weights if p.rh_pct is not None]
-        rain_pairs = [(p.rain_mm, point_variable_weight(p, "rain_mm")) for p, _ in weights if p.rain_mm is not None]
-        wind_pairs = [(p.wind_kmh, point_variable_weight(p, "wind_kmh")) for p, _ in weights if p.wind_kmh is not None]
-        gust_pairs = aether_get_weighted_attr(bucket, "wind_gusts_kmh")
-        hi_pairs = [(hi, w) for p, w in weights if (hi := heat_index(p.temp_c, p.rh_pct)) is not None]
-        cloud_pairs = aether_get_weighted_attr(bucket, "cloud_cover_pct")
-        precip_prob_pairs = aether_get_weighted_attr(bucket, "precip_prob_pct")
-        cape_pairs = aether_get_weighted_attr(bucket, "cape_jkg")
-        visibility_pairs = aether_get_weighted_attr(bucket, "visibility_m")
-
-        category_weights: dict[str, float] = {}
-        for p, w in weights:
-            if p.category in CUACA_ORDER:
-                category_weights[p.category] = category_weights.get(p.category, 0.0) + w
-        category_total = sum(category_weights.values())
-        category_probs = {cat: (category_weights.get(cat, 0.0) / category_total * 100.0 if category_total else 0.0) for cat in CUACA_ORDER}
-        dominant = max(category_weights, key=category_weights.get) if category_weights else ""
-        dominant_prob = category_probs.get(dominant, 0.0) if dominant else 0.0
-        category_disagreement = round(100.0 - dominant_prob, 2) if bucket else 100.0
-
-        prob_rain_cat = sum(category_probs.get(cat, 0.0) for cat in ("Hujan Ringan", "Hujan Sedang", "Hujan Lebat"))
-        prob_heavy_cat = category_probs.get("Hujan Lebat", 0.0)
-        prob_mod_heavy_cat = sum(category_probs.get(cat, 0.0) for cat in ("Hujan Sedang", "Hujan Lebat"))
-        precip_prob_mean = aether_weighted_mean(precip_prob_pairs)
-        prob_rain = (prob_rain_cat if category_total else None) if precip_prob_mean is None else (0.62 * prob_rain_cat + 0.38 * precip_prob_mean if category_total else precip_prob_mean)
-        rain_heavy_signal = (sum(w for p, w in weights if p.rain_mm is not None and p.rain_mm >= 10.0) / weight_total * 100.0) if weight_total else 0.0
-        rain_mod_signal = (sum(w for p, w in weights if p.rain_mm is not None and p.rain_mm >= 5.0) / weight_total * 100.0) if weight_total else 0.0
-        prob_heavy = max(prob_heavy_cat, 0.55 * prob_heavy_cat + 0.45 * rain_heavy_signal)
-        prob_mod_heavy = max(prob_mod_heavy_cat, 0.55 * prob_mod_heavy_cat + 0.45 * rain_mod_signal)
-
-        temp_p05, temp_p10, temp_p25, temp_p50, temp_p75, temp_p90, temp_p95 = [aether_weighted_quantile(temp_pairs, x) for x in (0.05, 0.10, 0.25, 0.50, 0.75, 0.90, 0.95)]
-        rh_p10, rh_p50, rh_p90 = [aether_weighted_quantile(rh_pairs, x) for x in (0.10, 0.50, 0.90)]
-        rain_p05, rain_p10, rain_p25, rain_p50, rain_p75, rain_p90, rain_p95 = [aether_weighted_quantile(rain_pairs, x) for x in (0.05, 0.10, 0.25, 0.50, 0.75, 0.90, 0.95)]
-        wind_p50, wind_p90 = [aether_weighted_quantile(wind_pairs, x) for x in (0.50, 0.90)]
-        gust_p90 = aether_weighted_quantile(gust_pairs, 0.90)
-        hi_p50, hi_p90 = [aether_weighted_quantile(hi_pairs, x) for x in (0.50, 0.90)]
-        cape_p50 = aether_weighted_quantile(cape_pairs, 0.50)
-        visibility_p10 = aether_weighted_quantile(visibility_pairs, 0.10)
-        cloud_p50 = aether_weighted_quantile(cloud_pairs, 0.50)
-
-        analog_prob, _analog_n = aether_analog_probability(target_date, jam, args, temp_p50, rh_p50, prob_rain)
-        if analog_prob is not None:
-            prob_rain = analog_prob
-        prob_rain_raw = prob_rain
-        prob_rain = _quality_apply_probability(prob_rain, valid_dt)
-        prob_rain_heuristic = prob_rain
-
-        # Single-pass real ensemble enrichment (no double-call overwrite bug!)
-        member_signal = {"target_datetime": valid_dt.isoformat(), "prob_rain": prob_rain, "prob_rain_raw": prob_rain_raw, "prob_rain_heuristic": prob_rain_heuristic}
-        v61_enrich_probabilistic_rows([member_signal], _V61_ENSEMBLES, args)
-        if member_signal.get("rain_two_stage", {}).get("available"):
-            prob_rain = member_signal["prob_rain"]
-            prob_rain_raw = member_signal["prob_rain_raw"]
-            prob_heavy = member_signal["prob_heavy_rain"]
-            prob_mod_heavy = member_signal["prob_moderate_heavy_rain"]
-            rain_p05, rain_p10, rain_p25, rain_p50, rain_p75, rain_p90, rain_p95 = [safe_float(member_signal.get(f"rain_{q}")) for q in ("p05", "p10", "p25", "p50", "p75", "p90", "p95")]
-
-        temp_micro, rh_micro, fog_bonus, temp_adj, rh_adj = aether_microclimate_adjustment(valid_dt, temp_p50, rh_p50)
-        temp_micro, local_temp_metadata = v61_local_adjustment(temp_micro, "temp_c", valid_dt, args, points=bucket)
-        rh_micro, local_rh_metadata = v61_local_adjustment(rh_micro, "rh_pct", valid_dt, args, points=bucket)
-        hi_p50 = heat_index(temp_micro, rh_micro)
-        hi_p90 = max((v for v in (hi_p90, hi_p50) if v is not None), default=None)
-
-        confidence_score = safe_float(ens[6]) if ens else None
-        source_health_values = [source_health_factor(p.source_id) for p in bucket]
-        source_health_mean = round(sum(source_health_values) / len(source_health_values), 4) if source_health_values else None
-        gap_values = [p.gap_minutes for p in bucket if p.gap_minutes is not None]
-        gap_mean = round(sum(gap_values) / len(gap_values), 2) if gap_values else None
-        freshness_uncertainty = clamp((gap_mean or 0.0) / 180.0 * 100.0, 0.0, 100.0)
-        health_uncertainty = 100.0 - (source_health_mean * 100.0 if source_health_mean is not None else 60.0)
-        lead_hours = aether_lead_hours(target_date, jam, args)
-        lead_uncertainty = clamp((lead_hours or 24.0) / 72.0 * 100.0, 5.0, 100.0)
-        rain_spread_uncertainty = clamp(((rain_p90 or 0.0) - (rain_p10 or 0.0)) / 15.0 * 100.0, 0.0, 100.0)
-        rain_displacement_risk = round(clamp(0.32 * category_disagreement + 0.25 * rain_spread_uncertainty + 0.20 * 50.0 + 0.15 * (prob_rain or 0.0) + 0.08 * lead_uncertainty, 0, 100), 1)
-        spatial_uncertainty = round(clamp(0.62 * rain_displacement_risk + 0.38 * category_disagreement, 0, 100), 1)
-        uncertainty_score = round(clamp(0.28 * category_disagreement + 0.22 * rain_spread_uncertainty + 0.18 * freshness_uncertainty + 0.14 * health_uncertainty + 0.10 * lead_uncertainty + 0.08 * spatial_uncertainty, 0, 100), 1)
-        mode = sentinel_atmospheric_mode(hour, prob_rain, prob_heavy, rh_p50, cloud_p50, uncertainty_score, cape_p50)
-
-        rain_threat_score = round(clamp(0.50 * (prob_rain or 0.0) + 0.22 * min((rain_p90 or 0.0) / 12.0 * 100.0, 100.0) + 0.18 * (rh_p50 or 0.0) + 0.10 * spatial_uncertainty, 0, 100), 1)
-        heavy_rain_threat_score = round(clamp(0.42 * (prob_heavy or 0.0) + 0.38 * min((rain_p95 or rain_p90 or 0.0) / 18.0 * 100.0, 100.0) + 0.10 * uncertainty_score + 0.10 * (cape_p50 or 0.0) / 1500.0 * 100.0, 0, 100), 1)
-        wind_threat_score = round(clamp(max((wind_p90 or 0.0), (gust_p90 or 0.0)) / 45.0 * 100.0, 0, 100), 1)
-        heat_discomfort_score = round(clamp(((hi_p90 or hi_p50 or temp_p90 or temp_p50 or 26.0) - 27.0) / 9.0 * 100.0 + max((rh_p50 or 70.0) - 75.0, 0.0), 0, 100), 1)
-        low_visibility_score = round(clamp((10000.0 - (visibility_p10 if visibility_p10 is not None else 10000.0)) / 10000.0 * 100.0 + fog_bonus, 0, 100), 1)
-        thunderstorm_proxy_score = round(clamp(0.42 * (prob_heavy or 0.0) + 0.28 * (cape_p50 or 0.0) / 1500.0 * 100.0 + 0.20 * (rh_p50 or 0.0) + 0.10 * (cloud_p50 or 0.0), 0, 100), 1)
-        direct_hit_risk = round(clamp(rain_threat_score * (1 - rain_displacement_risk / 165.0), 0, 100), 1)
-        nearby_rain_risk = round(clamp(0.70 * rain_threat_score + 0.45 * rain_displacement_risk, 0, 100), 1)
-        forecast_stress_index = round(clamp(0.30 * uncertainty_score + 0.25 * rain_displacement_risk + 0.18 * rain_spread_uncertainty + 0.12 * lead_uncertainty + 0.10 * category_disagreement + 0.05 * (100 - coverage_fraction * 100), 0, 100), 1)
-        forecast_failure_risk = round(clamp(0.35 * forecast_stress_index + 0.25 * uncertainty_score + 0.20 * rain_displacement_risk + 0.10 * (prob_rain or 0.0) + 0.10 * (100 - coverage_fraction * 100), 0, 100), 1)
-        self_doubt_score = round(clamp(0.50 * forecast_failure_risk + 0.30 * uncertainty_score + 0.20 * category_disagreement, 0, 100), 1)
-        failure_mode = sentinel_failure_mode(mode, prob_rain, uncertainty_score, rain_displacement_risk, rain_p90, category_disagreement)
-        predictability = sentinel_predictability(forecast_stress_index, uncertainty_score, rain_displacement_risk)
-        scenarios = sentinel_multi_reality(prob_rain, prob_heavy, rain_displacement_risk, uncertainty_score, rain_p90)
-
-        trust = aether_trust_level(sources_used, confidence_score, uncertainty_score, coverage_fraction, source_health_mean)
-        op_status = aether_operational_status(trust, rain_threat_score, uncertainty_score, sources_used)
-        if forecast_failure_risk >= 82 and op_status != "BLACK":
-            op_status = "RED"
-        elif (forecast_failure_risk >= 62 or mode == "HEAVY_RAIN_WATCH") and op_status == "GREEN":
-            op_status = "YELLOW"
-
-        direction = _weighted_wind_direction(bucket)
-        apparent_c = aether_round(aether_weighted_mean([(v, point_weight(p)) for p in bucket if (v := safe_float(p.apparent_temp_c)) is not None]), 1)
-        if apparent_c == "":
-            apparent_c = aether_round(hi_p50, 1)
-
-        row = {
-            **{k: member_signal[k] for k in ("ensemble_distribution", "ensemble_status", "ensemble_models", "ensemble_quantile_status", "ensemble_member_count", "ensemble_family_count", "probability_basis", "rain_two_stage", "rain_two_stage_raw", "rain_mm_expected", "rain_mm_est") if k in member_signal},
-            **{k: v for k, v in member_signal.items() if k.startswith("ensemble_")},
-            "local_temp_correction": local_temp_metadata,
-            "local_rh_correction": local_rh_metadata,
-            "prob_rain_heuristic": aether_round(prob_rain_heuristic, 1),
-            "prob_rain_raw": aether_round(prob_rain_raw, 1),
-            "target_date": target_date.isoformat(),
-            "jam": jam,
-            "target_datetime": valid_dt.isoformat(),
-            "lead_hours": aether_round(lead_hours),
-            "lead_bucket": aether_lead_bucket(lead_hours),
-            "mission": getattr(args, "mission", "safety_first"),
-            "location_personality": personality.get("personality"),
-            "atmospheric_mode": mode,
-            "predictability": predictability,
-            "dominant_category": dominant,
-            "dominant_category_probability": aether_round(dominant_prob, 1),
-            "category_disagreement": aether_round(category_disagreement, 1),
-            "sources_used": sources_used,
-            "source_ids": "+".join(source_ids),
-            "coverage_fraction": aether_round(coverage_fraction, 3),
-            "temp_p05": aether_round(temp_p05), "temp_p10": aether_round(temp_p10), "temp_p25": aether_round(temp_p25), "temp_p50": aether_round(temp_p50), "temp_p75": aether_round(temp_p75), "temp_p90": aether_round(temp_p90), "temp_p95": aether_round(temp_p95),
-            "temp_micro_p50": aether_round(temp_micro), "temp_micro_adjustment": aether_round(temp_adj),
-            "rh_p10": aether_round(rh_p10), "rh_p50": aether_round(rh_p50), "rh_p90": aether_round(rh_p90), "rh_micro_p50": aether_round(rh_micro), "rh_micro_adjustment": aether_round(rh_adj),
-            "rain_p05": aether_round(rain_p05), "rain_p10": aether_round(rain_p10), "rain_p25": aether_round(rain_p25), "rain_p50": aether_round(rain_p50), "rain_p75": aether_round(rain_p75), "rain_p90": aether_round(rain_p90), "rain_p95": aether_round(rain_p95),
-            "prob_rain": aether_round(prob_rain, 1), "prob_moderate_heavy_rain": aether_round(prob_mod_heavy, 1), "prob_heavy_rain": aether_round(prob_heavy, 1),
-            "wind_p50": aether_round(wind_p50), "wind_p90": aether_round(wind_p90), "gust_p90": aether_round(gust_p90),
-            "wind_direction_deg": round(direction) % 360 if direction is not None else "",
-            "heat_index_p50": aether_round(hi_p50), "heat_index_p90": aether_round(hi_p90),
-            "apparent_temperature_c": apparent_c,
-            "dew_point_c": aether_round(aether_weighted_mean([(v, point_weight(p)) for p in bucket if (v := safe_float(p.dew_point_c)) is not None]), 1),
-            "pressure_msl_hpa": aether_round(aether_weighted_mean([(v, point_weight(p)) for p in bucket if (v := safe_float(p.pressure_msl_hpa)) is not None]), 1),
-            "surface_pressure_hpa": aether_round(aether_weighted_mean([(v, point_weight(p)) for p in bucket if (v := safe_float(p.surface_pressure_hpa)) is not None]), 1),
-            "uv_index": aether_round(aether_weighted_mean([(v, point_weight(p)) for p in bucket if (v := safe_float(p.uv_index)) is not None]), 1),
-            "cloud_p50": aether_round(cloud_p50), "cape_p50": aether_round(cape_p50), "visibility_p10": aether_round(visibility_p10),
-            "direct_hit_risk": aether_round(direct_hit_risk, 1), "nearby_rain_risk": aether_round(nearby_rain_risk, 1),
-            "rain_displacement_risk": aether_round(rain_displacement_risk, 1), "spatial_uncertainty": aether_round(spatial_uncertainty, 1),
-            "rain_threat_score": aether_round(rain_threat_score, 1), "rain_threat_level": sentinel_threat_level(rain_threat_score),
-            "heavy_rain_threat_score": aether_round(heavy_rain_threat_score, 1), "heavy_rain_threat_level": sentinel_threat_level(heavy_rain_threat_score),
-            "wind_threat_score": aether_round(wind_threat_score, 1), "wind_threat_level": sentinel_threat_level(wind_threat_score),
-            "heat_discomfort_threat_score": aether_round(heat_discomfort_score, 1), "heat_discomfort_threat_level": sentinel_threat_level(heat_discomfort_score),
-            "low_visibility_threat_score": aether_round(low_visibility_score, 1), "low_visibility_threat_level": sentinel_threat_level(low_visibility_score),
-            "thunderstorm_proxy_threat_score": aether_round(thunderstorm_proxy_score, 1), "thunderstorm_proxy_threat_level": sentinel_threat_level(thunderstorm_proxy_score),
-            "uncertainty_score": aether_round(uncertainty_score, 1),
-            "forecast_stress_index": aether_round(forecast_stress_index, 1),
-            "forecast_failure_risk": aether_round(forecast_failure_risk, 1),
-            "self_doubt_score": aether_round(self_doubt_score, 1),
-            "main_failure_mode": failure_mode,
-            "scenario_dry_miss": aether_round(scenarios["dry_miss"], 1),
-            "scenario_nearby_rain_only": aether_round(scenarios["nearby_rain_only"], 1),
-            "scenario_direct_light_rain": aether_round(scenarios["direct_light_rain"], 1),
-            "scenario_direct_moderate_rain": aether_round(scenarios["direct_moderate_rain"], 1),
-            "scenario_convective_burst": aether_round(scenarios["convective_burst"], 1),
-            "trust_level": trust,
-            "operational_status": op_status,
-            "confidence_score_base": aether_round(confidence_score, 1),
-            "source_health_mean": aether_round(source_health_mean, 3),
-            "gap_mean_minutes": aether_round(gap_mean, 1),
-        }
-        row["decision_recommendation"] = sentinel_decision(row, args)
-        rows.append(row)
+    rows = [
+        _aether_build_single_hour_row(jam, grouped.get(jam) or [], ensemble_by_jam.get(jam), target_date, personality, args)
+        for jam in TARGET_TIMES
+    ]
     return _quality_enrich_rows(rows, points, target_date, args)
 
 
@@ -5987,11 +6436,11 @@ def _lg_condition_smart(row: dict, hour, temp, rh, rain, wind) -> str:
     if code is None and "wmo:" in raw_low:
         try:
             code = int(raw_low.split("wmo:", 1)[1].split()[0].strip())
-        except Exception:
+        except (ValueError, IndexError):
             code = None
     try:
         code = int(code) if code is not None and str(code).strip() != "" else None
-    except Exception:
+    except (ValueError, TypeError):
         code = None
     hh = _lg_hour_int(hour, 12)
     cloud = _lg_float(_quality_first(row, "cloud_cover_pct", "cloud_cover", "cloud_p50"))
@@ -6071,7 +6520,7 @@ def _lg_sort_hours(hours: list[dict]) -> list[dict]:
         h_str = _lg_hour(row.get("hour") or row.get("jam") or row.get("target_time"), "99:99")
         try:
             return int(h_str[:2]) * 60 + int(h_str[3:5])
-        except Exception:
+        except (ValueError, TypeError):
             return 9999
 
     return sorted([h for h in hours if isinstance(h, dict)], key=key)
@@ -6840,6 +7289,26 @@ def aether_local_server(args):
 
         def do_GET(self):
             req_path = urllib.parse.unquote(urllib.parse.urlparse(self.path).path)
+            if req_path == "/healthz":
+                summary = read_json(root_output_path("forecast_batch_summary.json"), default={}) or {}
+                with RUNTIME_CTX.host_circuit_lock:
+                    open_circuits = {
+                        h: round(max(0.0, float(s.get("open_until") or 0.0) - time.time()), 1)
+                        for h, s in RUNTIME_CTX.host_circuit.items()
+                        if float(s.get("open_until") or 0.0) > time.time()
+                    }
+                health = {
+                    "status": "ok",
+                    "service": LANGIT_BRAND_NAME,
+                    "version": V61_VERSION,
+                    "schema_version": OUTPUT_SCHEMA_VERSION,
+                    "timestamp": now_local(DEFAULT_TIMEZONE).isoformat(),
+                    "last_batch_generated_at": summary.get("generated_at", ""),
+                    "last_batch_mode": summary.get("mode", ""),
+                    "open_circuits": open_circuits,
+                }
+                self._send(200, json.dumps(health, ensure_ascii=False, indent=2), "application/json; charset=utf-8")
+                return
             if req_path == "/status":
                 payload = read_json(root_output_path("forecast_batch_summary.json"), default={"message": "No batch summary yet"})
                 self._send(200, json.dumps(payload, ensure_ascii=False, indent=2), "application/json; charset=utf-8")
@@ -7061,14 +7530,14 @@ def aether_doctor_for_location(args) -> list[dict]:
     try:
         ZoneInfo(args.timezone)
         add("timezone_valid", True, args.timezone)
-    except Exception as exc:
+    except (KeyError, ValueError, TypeError) as exc:
         add("timezone_valid", False, exc)
     try:
         conn = aether_connect_db()
         aether_init_db(conn)
         conn.close()
         add("sqlite_sentinel_ledger", True, aether_db_path())
-    except Exception as exc:
+    except (sqlite3.Error, OSError) as exc:
         add("sqlite_sentinel_ledger", False, exc)
     add("constitution_rules", len(SENTINEL_CONSTITUTION) >= 10, len(SENTINEL_CONSTITUTION))
     add("public_disclaimer_configured", bool(sentinel_public_disclaimer(args)), sentinel_public_disclaimer(args))
@@ -7255,8 +7724,43 @@ def execute_mode_for_location(base_args, location: LocationConfig, runner):
     location_args = clone_args_for_location(base_args, location)
     validate_location_config(location)
     log_path = prepare_location_context(location_args)
-    result = runner(location_args)
-    return location_args, result, log_path
+    try:
+        result = runner(location_args)
+        return location_args, result, log_path
+    finally:
+        close_logger_handlers()
+
+
+def send_alert_webhook(event_type: str, title: str, details: dict, args=None) -> bool:
+    """Send non-blocking operational or extreme-weather alert to a configured webhook URL."""
+    url = (getattr(args, "webhook_url", "") or RUNTIME_CTX.webhook_url or "").strip()
+    if not url or not url.lower().startswith(("http://", "https://")):
+        return False
+    summary_line = f"[{LANGIT_BRAND_NAME}] {title}"
+    body_obj = {
+        "event": event_type,
+        "service": LANGIT_BRAND_NAME,
+        "version": V61_VERSION,
+        "timestamp": now_local(getattr(args, "timezone", DEFAULT_TIMEZONE)).isoformat(),
+        "title": title,
+        "text": summary_line,
+        "content": summary_line,
+        "details": details,
+    }
+    try:
+        data = json.dumps(body_obj, ensure_ascii=False).encode("utf-8")
+        req = urllib.request.Request(
+            url,
+            data=data,
+            headers={"Content-Type": "application/json; charset=utf-8", "User-Agent": DEFAULT_HTTP_HEADERS["User-Agent"]},
+            method="POST",
+        )
+        ctx = build_ssl_context() if url.lower().startswith("https://") else None
+        with urllib.request.urlopen(req, timeout=8, context=ctx) as resp:
+            return 200 <= (getattr(resp, "status", None) or resp.getcode() or 0) < 300
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError) as exc:
+        log_warning(f"Webhook alert ({event_type}) gagal dikirim:", exc)
+        return False
 
 
 def run_once(args) -> dict:
@@ -7282,6 +7786,19 @@ def run_once(args) -> dict:
         log_info("Selesai:", f"{total_success}/{len(results)} sumber sukses | {sum(len(r.points) for r in results)} points")
         if total_success < MIN_SOURCE_SUCCESS_FOR_RUN:
             log_warning("Jumlah sumber sukses di bawah ambang minimum:", total_success, "<", MIN_SOURCE_SUCCESS_FOR_RUN)
+            send_alert_webhook(
+                "source_degradation",
+                f"Sumber cuaca di bawah ambang ({total_success}/{len(results)}) untuk {args.location_name} ({target_date.isoformat()})",
+                {"location_slug": args.location_slug, "target_date": target_date.isoformat(), "sources_success": total_success, "sources_total": len(results)},
+                args,
+            )
+        if summary.get("operational_status") == "RED":
+            send_alert_webhook(
+                "extreme_weather_watch",
+                f"Status operasional RED terdeteksi untuk {args.location_name} ({target_date.isoformat()})",
+                {"location_slug": args.location_slug, "target_date": target_date.isoformat(), "run_status": summary.get("run_status")},
+                args,
+            )
         return summary
     finally:
         _RUN_ISSUED_AT = None
@@ -7556,22 +8073,24 @@ def build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument("--backup-models", default="jma_seamless,cmc_gem_gdps,bom_access_global")
     parser.add_argument("--min-success-sources", type=int)
     parser.add_argument("--activity-profiles-file")
+    parser.add_argument("--log-json", action="store_true", default=False, help="Tulis file log dalam format structured JSON lines.")
+    parser.add_argument("--webhook-url", default="", help="Webhook URL (Discord/Slack/HTTP JSON) untuk notifikasi outage atau cuaca ekstrem.")
+    parser.add_argument("--disable-analog-calibration", action="store_false", dest="enable_analog_calibration", default=True, help="Nonaktifkan pre-event Analog Ensemble rain calibration.")
+    parser.add_argument("--disable-sqlite-http-cache", action="store_true", default=False, help="Nonaktifkan persistent SQLite WAL cache untuk ETag/Last-Modified.")
     return parser
 
 
-def main():
+def _configure_runtime_from_args(args):
     global DEBUG, CSV_DELIMITER, TARGET_TIMES, ACTIVE_SOURCE_CONFIGS
-    args = build_arg_parser().parse_args()
     DEBUG = args.debug
+    RUNTIME_CTX.log_json = bool(getattr(args, "log_json", False))
+    RUNTIME_CTX.webhook_url = str(getattr(args, "webhook_url", "") or "").strip()
+    RUNTIME_CTX.enable_sqlite_http_cache = not bool(getattr(args, "disable_sqlite_http_cache", False))
     refresh_location_presets(args.locations_file)
 
     CSV_DELIMITER = args.csv_delimiter or ","
     if CSV_DELIMITER not in {",", ";", "\t", "|"}:
         raise ValueError("--csv-delimiter hanya mendukung: ',', ';', '\\t', '|'")
-
-    if args.list_locations:
-        print_available_locations()
-        return
 
     if args.mode == "dry-run":
         args.dry_run = True
@@ -7606,31 +8125,24 @@ def main():
         args.compress_raw_payloads = True
         batch_info("auto-compress aktif: raw payload akan disimpan sebagai .json.gz")
 
-    validate_common_args(args)
-    locations = resolve_requested_locations(args)
+
+def _run_dry_run_preview(args, locations: list[LocationConfig]):
+    batch_info("dry-run aktif | Target hours:", ", ".join(TARGET_TIMES))
+    batch_info("Sumber aktif:", ", ".join(c["source_id"] for c in ACTIVE_SOURCE_CONFIGS))
     for location in locations:
+        batch_info("Lokasi:", location.location_name, f"(slug={location.slug})")
+        loc_args = clone_args_for_location(args, location)
+        for config in ACTIVE_SOURCE_CONFIGS:
+            print("-", config["source_id"], preview_request_url(config, loc_args))
+
+
+def _dispatch_utility_modes(args, locations: list[LocationConfig]):
+    mode_rows = []
+    for location in locations:
+        loc_args = clone_args_for_location(args, location)
         validate_location_config(location)
-
-    if args.dry_run:
-        batch_info("dry-run aktif | Target hours:", ", ".join(TARGET_TIMES))
-        batch_info("Sumber aktif:", ", ".join(c["source_id"] for c in ACTIVE_SOURCE_CONFIGS))
-        for location in locations:
-            batch_info("Lokasi:", location.location_name, f"(slug={location.slug})")
-            loc_args = clone_args_for_location(args, location)
-            for config in ACTIVE_SOURCE_CONFIGS:
-                print("-", config["source_id"], preview_request_url(config, loc_args))
-        return
-
-    if args.mode == "serve":
-        aether_local_server(args)
-        return
-
-    if args.mode in {"doctor", "dashboard", "report", "feedback", "red-team", "autopsy", "skill-league", "constitution", "verify-public", "public-index"}:
-        mode_rows = []
-        for location in locations:
-            loc_args = clone_args_for_location(args, location)
-            validate_location_config(location)
-            prepare_location_context(loc_args)
+        prepare_location_context(loc_args)
+        try:
             if args.mode == "doctor":
                 checks = aether_doctor_for_location(loc_args)
                 mode_rows.append({"location_slug": location.slug, "checks_ok": sum(c["ok"] == "yes" for c in checks), "checks_total": len(checks)})
@@ -7657,9 +8169,36 @@ def main():
             elif args.mode == "public-index":
                 sentinel_write_publish_manifest(loc_args)
                 mode_rows.append({"location_slug": location.slug, "manifest": path_output("sentinel_x_publish_manifest.json")})
-        if args.mode == "public-index":
-            sentinel_write_root_public_index(locations, mode_rows, args)
-        write_batch_summary(args.mode, mode_rows)
+        finally:
+            close_logger_handlers()
+    if args.mode == "public-index":
+        sentinel_write_root_public_index(locations, mode_rows, args)
+    write_batch_summary(args.mode, mode_rows)
+
+
+def main():
+    args = build_arg_parser().parse_args()
+    _configure_runtime_from_args(args)
+
+    if args.list_locations:
+        print_available_locations()
+        return
+
+    validate_common_args(args)
+    locations = resolve_requested_locations(args)
+    for location in locations:
+        validate_location_config(location)
+
+    if args.dry_run:
+        _run_dry_run_preview(args, locations)
+        return
+
+    if args.mode == "serve":
+        aether_local_server(args)
+        return
+
+    if args.mode in {"doctor", "dashboard", "report", "feedback", "red-team", "autopsy", "skill-league", "constitution", "verify-public", "public-index"}:
+        _dispatch_utility_modes(args, locations)
         return
 
     if args.mode == "forecast":
@@ -7674,22 +8213,13 @@ def main():
                     sys.exit(2)
                 batch_warning("Forecast selesai dengan warning coverage/source; exit code tetap 0 (gunakan --strict-exit-code untuk gagal pada warning).")
     elif args.mode == "sync-observations":
-        rows = []
-        for loc in locations:
-            _, res, log_path = execute_mode_for_location(args, loc, sync_observations)
-            rows.append({"location_slug": loc.slug, "records": len(res), "log_file": log_path})
+        rows = [{"location_slug": loc.slug, "records": len(res), "log_file": lp} for loc in locations for _, res, lp in [execute_mode_for_location(args, loc, sync_observations)]]
         write_batch_summary("sync-observations", rows)
     elif args.mode == "sync-references":
-        rows = []
-        for loc in locations:
-            _, res, log_path = execute_mode_for_location(args, loc, sync_model_references)
-            rows.append({"location_slug": loc.slug, "days_processed": len(res), "log_file": log_path})
+        rows = [{"location_slug": loc.slug, "days_processed": len(res), "log_file": lp} for loc in locations for _, res, lp in [execute_mode_for_location(args, loc, sync_model_references)]]
         write_batch_summary("sync-references", rows)
     elif args.mode == "evaluate":
-        rows = []
-        for loc in locations:
-            _, res, log_path = execute_mode_for_location(args, loc, evaluate_historical_performance)
-            rows.append({"location_slug": loc.slug, "evaluated_rows": len(res["detail_rows"]), "learning_status": res["learning_status"], "log_file": log_path})
+        rows = [{"location_slug": loc.slug, "evaluated_rows": len(res["detail_rows"]), "learning_status": res["learning_status"], "log_file": lp} for loc in locations for _, res, lp in [execute_mode_for_location(args, loc, evaluate_historical_performance)]]
         write_batch_summary("evaluate", rows)
     elif args.mode == "import-observations":
         if len(locations) != 1:
@@ -7697,10 +8227,7 @@ def main():
         _, imported, log_path = execute_mode_for_location(args, locations[0], import_external_observations)
         write_batch_summary("import-observations", [{"location_slug": locations[0].slug, "rows_imported": len(imported), "log_file": log_path}])
     elif args.mode == "self-test":
-        rows = []
-        for loc in locations:
-            _, _, log_path = execute_mode_for_location(args, loc, run_self_tests)
-            rows.append({"location_slug": loc.slug, "status": "ok", "log_file": log_path})
+        rows = [{"location_slug": loc.slug, "status": "ok", "log_file": lp} for loc in locations for _, _, lp in [execute_mode_for_location(args, loc, run_self_tests)]]
         write_batch_summary("self-test", rows)
     else:
         raise ValueError(f"Mode tidak dikenali: {args.mode}")
