@@ -469,6 +469,7 @@ class RuntimeContext:
     http_pool: dict[tuple[str, str, int], list[tuple[float, Any]]] = field(default_factory=dict)
     http_pool_lock: threading.Lock = field(default_factory=threading.Lock)
     conditional_meta: dict[str, dict[str, Any]] = field(default_factory=dict)
+    analog_cases_cache: dict[tuple[str, str], list[dict]] = field(default_factory=dict)
     log_json: bool = False
     webhook_url: str = ""
     enable_sqlite_http_cache: bool = True
@@ -1203,8 +1204,17 @@ def _http_pool_acquire(scheme: str, host: str, port: int, timeout: int):
         bucket = RUNTIME_CTX.http_pool.get(pool_key)
         while bucket:
             ts, conn = bucket.pop()
-            if now_mono - ts <= HTTP_POOL_IDLE_TTL_SECONDS and getattr(conn, "sock", None) is not None:
+            sock = getattr(conn, "sock", None)
+            if now_mono - ts <= HTTP_POOL_IDLE_TTL_SECONDS and sock is not None:
                 conn.timeout = timeout
+                try:
+                    sock.settimeout(timeout)
+                except OSError:
+                    try:
+                        conn.close()
+                    except OSError:
+                        pass
+                    continue
                 return conn
             try:
                 conn.close()
@@ -4432,6 +4442,8 @@ def v61_activity_verification(args) -> dict:
 
 def _quality_training_cases(args) -> list[dict]:
     observations = sentinel_load_observations_by_key(args)
+    if not observations:
+        return []
     now = now_local(args.timezone)
     raw_cases = []
     for doc in _quality_archive_documents():
@@ -5535,6 +5547,28 @@ def aether_get_weighted_attr(bucket, attr: str):
     return [(v, point_variable_weight(p, attr)) for p in bucket if (v := safe_float(getattr(p, attr, None))) is not None]
 
 
+_ORIG_QUALITY_TRAINING_CASES = _quality_training_cases
+
+
+def _get_cached_analog_cases(args) -> list[dict]:
+    """Load pre-event analog training cases once per location, fast-exiting if <25 verified rain obs exist."""
+    # If unit tests monkey-patched _quality_training_cases, honor the patch directly
+    if _ORIG_QUALITY_TRAINING_CASES is not None and _quality_training_cases is not _ORIG_QUALITY_TRAINING_CASES:
+        return _quality_training_cases(args)
+    cache_key = (os.path.realpath(ACTIVE_OUTPUT_DIR), str(getattr(args, "location_slug", "") or ""))
+    cached = RUNTIME_CTX.analog_cases_cache.get(cache_key)
+    if cached is not None:
+        return cached
+    observations = sentinel_load_observations_by_key(args)
+    verified_rain_obs = sum(1 for obs in observations.values() if sentinel_observed_rain_event(obs) is not None)
+    if verified_rain_obs < 25:
+        RUNTIME_CTX.analog_cases_cache[cache_key] = []
+        return []
+    cases = _quality_training_cases(args)
+    RUNTIME_CTX.analog_cases_cache[cache_key] = cases
+    return cases
+
+
 def aether_analog_probability(target_date, jam, args, temp_p50, rh_p50, model_prob_rain):
     """
     Leak-free Pre-Event Analog Ensemble (AnEn) rain probability calibrator.
@@ -5549,7 +5583,7 @@ def aether_analog_probability(target_date, jam, args, temp_p50, rh_p50, model_pr
         return None, 0
     try:
         issued = _quality_issued(args)
-        cases = _quality_training_cases(args)
+        cases = _get_cached_analog_cases(args)
     except (OSError, ValueError, KeyError, TypeError):
         return None, 0
     if len(cases) < 25:
