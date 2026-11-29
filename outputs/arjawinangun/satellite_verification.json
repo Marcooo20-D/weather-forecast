@@ -1,6 +1,6 @@
 {
   "schema_version": "LANGIT.satellite-verification.v1",
-  "generated_at": "2026-11-28T18:16:15.324397Z",
+  "generated_at": "2026-11-29T04:25:41.445082Z",
   "location_slug": "arjawinangun",
   "reference_type": "satellite_gauge_precipitation_estimate",
   "reference_product": "NOAA CPC CMORPH ICDR ADJ",
@@ -14,64 +14,64 @@
   "automatic_station_measurement_rows": 0,
   "station_calibration_changed": false,
   "local_station_skill_status": "NOT_ESTABLISHED_BY_THIS_REPORT",
-  "archive_documents": 405,
-  "candidate_rows": 9720,
+  "archive_documents": 408,
+  "candidate_rows": 9792,
   "rejected_rows_by_reason": {
-    "missing_reference_hour": 2928,
+    "missing_reference_hour": 2970,
     "not_pre_event": 1390
   },
   "all_leads": {
-    "cases": 2163,
-    "unique_valid_hours": 861,
-    "unique_dates_utc": 36,
-    "mae_mm": 0.2835388287399363,
-    "rmse_mm": 0.8908440103013993,
-    "bias_mm": 0.04450411135090887,
-    "brier_score": 0.11728235144202967,
-    "crps_mm": 0.1663696604600397,
-    "observed_event_frequency": 0.13222376329172444,
+    "cases": 2185,
+    "unique_valid_hours": 871,
+    "unique_dates_utc": 37,
+    "mae_mm": 0.28434713576460163,
+    "rmse_mm": 0.8878025133797977,
+    "bias_mm": 0.04771917525546368,
+    "brier_score": 0.11874641283233205,
+    "crps_mm": 0.16609051742731204,
+    "observed_event_frequency": 0.1308924485125858,
     "period_start": "2026-10-23T01:00:00Z",
-    "period_end": "2026-11-27T22:00:00Z"
+    "period_end": "2026-11-28T08:00:00Z"
   },
   "by_lead": {
     "1-24h": {
-      "cases": 813,
-      "unique_valid_hours": 813,
-      "unique_dates_utc": 36,
-      "mae_mm": 0.27046096237342265,
-      "rmse_mm": 0.8548678756453655,
-      "bias_mm": 0.05506352821330861,
-      "brier_score": 0.10950231413867927,
-      "crps_mm": 0.15524051060373567,
-      "observed_event_frequency": 0.12546125461254612,
+      "cases": 823,
+      "unique_valid_hours": 823,
+      "unique_dates_utc": 37,
+      "mae_mm": 0.2721770880380854,
+      "rmse_mm": 0.852197040472915,
+      "bias_mm": 0.05939687665026917,
+      "brier_score": 0.11170271621415095,
+      "crps_mm": 0.15543812796825213,
+      "observed_event_frequency": 0.12393681652490887,
       "period_start": "2026-10-23T01:00:00Z",
-      "period_end": "2026-11-27T22:00:00Z"
+      "period_end": "2026-11-28T08:00:00Z"
     },
     "24-48h": {
-      "cases": 827,
-      "unique_valid_hours": 827,
-      "unique_dates_utc": 36,
-      "mae_mm": 0.2501397854388271,
-      "rmse_mm": 0.7950825246651462,
-      "bias_mm": 0.06522303073558972,
-      "brier_score": 0.11508446882917994,
-      "crps_mm": 0.1385976744077086,
-      "observed_event_frequency": 0.11970979443772672,
+      "cases": 829,
+      "unique_valid_hours": 829,
+      "unique_dates_utc": 37,
+      "mae_mm": 0.25142937403077087,
+      "rmse_mm": 0.795057999662756,
+      "bias_mm": 0.06695873936300564,
+      "brier_score": 0.11638349110815475,
+      "crps_mm": 0.13902519651746822,
+      "observed_event_frequency": 0.11942098914354644,
       "period_start": "2026-10-23T01:00:00Z",
-      "period_end": "2026-11-27T18:00:00Z"
+      "period_end": "2026-11-28T08:00:00Z"
     },
     "48h+": {
-      "cases": 523,
-      "unique_valid_hours": 523,
-      "unique_dates_utc": 36,
-      "mae_mm": 0.356680920835525,
-      "rmse_mm": 1.0707572666548624,
-      "bias_mm": -0.0046724703704334545,
-      "brier_score": 0.13285179551172482,
-      "crps_mm": 0.22758463426205314,
-      "observed_event_frequency": 0.16252390057361377,
+      "cases": 533,
+      "unique_valid_hours": 533,
+      "unique_dates_utc": 37,
+      "mae_mm": 0.3543373304292706,
+      "rmse_mm": 1.0614177188460197,
+      "bias_mm": -0.0002364474332365188,
+      "brier_score": 0.13329767817211816,
+      "crps_mm": 0.22463473423606786,
+      "observed_event_frequency": 0.15947467166979362,
       "period_start": "2026-10-23T01:00:00Z",
-      "period_end": "2026-11-27T22:00:00Z"
+      "period_end": "2026-11-28T08:00:00Z"
     }
   },
   "reliability": [
@@ -85,16 +85,16 @@
     {
       "lower_percent": 10,
       "upper_percent": 20,
-      "cases": 335,
-      "mean_probability_pct": 14.107097655303496,
-      "reference_frequency_pct": 5.6716417910447765
+      "cases": 344,
+      "mean_probability_pct": 14.108497406214298,
+      "reference_frequency_pct": 5.523255813953488
     },
     {
       "lower_percent": 20,
       "upper_percent": 30,
-      "cases": 256,
-      "mean_probability_pct": 24.834251787072358,
-      "reference_frequency_pct": 10.9375
+      "cases": 257,
+      "mean_probability_pct": 24.82433231022211,
+      "reference_frequency_pct": 10.894941634241246
     },
     {
       "lower_percent": 30,
@@ -106,44 +106,44 @@
     {
       "lower_percent": 40,
       "upper_percent": 50,
-      "cases": 142,
-      "mean_probability_pct": 45.19204728688386,
-      "reference_frequency_pct": 19.014084507042252
+      "cases": 145,
+      "mean_probability_pct": 45.15205347990142,
+      "reference_frequency_pct": 18.620689655172413
     },
     {
       "lower_percent": 50,
       "upper_percent": 60,
-      "cases": 132,
-      "mean_probability_pct": 55.461467936800005,
-      "reference_frequency_pct": 15.909090909090908
+      "cases": 134,
+      "mean_probability_pct": 55.519400939640825,
+      "reference_frequency_pct": 15.671641791044776
     },
     {
       "lower_percent": 60,
       "upper_percent": 70,
-      "cases": 157,
-      "mean_probability_pct": 65.09164360217069,
-      "reference_frequency_pct": 38.853503184713375
+      "cases": 160,
+      "mean_probability_pct": 65.11267591714105,
+      "reference_frequency_pct": 38.125
     },
     {
       "lower_percent": 70,
       "upper_percent": 80,
-      "cases": 73,
-      "mean_probability_pct": 75.15318176173106,
-      "reference_frequency_pct": 52.054794520547944
+      "cases": 74,
+      "mean_probability_pct": 75.21302374480743,
+      "reference_frequency_pct": 51.351351351351354
     },
     {
       "lower_percent": 80,
       "upper_percent": 90,
-      "cases": 68,
-      "mean_probability_pct": 84.59634786868574,
-      "reference_frequency_pct": 70.58823529411765
+      "cases": 70,
+      "mean_probability_pct": 84.62827926869673,
+      "reference_frequency_pct": 68.57142857142857
     },
     {
       "lower_percent": 90,
       "upper_percent": 100,
-      "cases": 0,
-      "mean_probability_pct": null,
-      "reference_frequency_pct": null
+      "cases": 1,
+      "mean_probability_pct": 92.6797385620915,
+      "reference_frequency_pct": 0.0
     }
   ],
   "limitations": [
