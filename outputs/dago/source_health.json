@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-11-29T18:05:47.741619+07:00",
+  "generated_at": "2026-11-29T21:58:25.264467+07:00",
   "sources": {
     "BMKG": {
       "ema_success": 0.9999,
-      "ema_completeness": 0.2853,
+      "ema_completeness": 0.277,
       "consecutive_failures": 0,
       "last_error": "",
       "last_run_date": "2026-12-01",
@@ -11,8 +11,8 @@
       "last_served_from_cache": false
     },
     "CMA": {
-      "ema_success": 0.9999,
-      "ema_completeness": 0.9999,
+      "ema_success": 0.8521,
+      "ema_completeness": 0.8521,
       "consecutive_failures": 0,
       "last_error": "",
       "last_run_date": "2026-12-01",
@@ -20,8 +20,8 @@
       "last_served_from_cache": false
     },
     "ECMWF": {
-      "ema_success": 0.9999,
-      "ema_completeness": 0.9999,
+      "ema_success": 0.8521,
+      "ema_completeness": 0.8521,
       "consecutive_failures": 0,
       "last_error": "",
       "last_run_date": "2026-12-01",
@@ -49,15 +49,15 @@
     "KMA": {
       "ema_success": 0.0001,
       "ema_completeness": 0.0001,
-      "consecutive_failures": 414,
+      "consecutive_failures": 417,
       "last_error": "API returned timestamps but all requested weather values are null; source not counted as successful.",
       "last_run_date": "2026-12-01",
       "last_live_fetch_success": false,
       "last_served_from_cache": false
     },
     "METEOFRANCE": {
-      "ema_success": 0.9999,
-      "ema_completeness": 0.9999,
+      "ema_success": 0.8521,
+      "ema_completeness": 0.8521,
       "consecutive_failures": 0,
       "last_error": "",
       "last_run_date": "2026-12-01",
@@ -66,7 +66,7 @@
     },
     "METNO": {
       "ema_success": 0.9999,
-      "ema_completeness": 0.8616,
+      "ema_completeness": 0.8326,
       "consecutive_failures": 0,
       "last_error": "",
       "last_run_date": "2026-12-01",
@@ -74,8 +74,8 @@
       "last_served_from_cache": false
     },
     "UKMO": {
-      "ema_success": 0.9999,
-      "ema_completeness": 0.9999,
+      "ema_success": 0.8521,
+      "ema_completeness": 0.8521,
       "consecutive_failures": 0,
       "last_error": "",
       "last_run_date": "2026-12-01",
@@ -92,20 +92,20 @@
       "last_served_from_cache": false
     },
     "GEM_BACKUP": {
-      "ema_success": 0.4772,
-      "ema_completeness": 0.4772,
-      "consecutive_failures": 1,
-      "last_error": "circuit_open host=api.open-meteo.com wait=77s",
-      "last_run_date": "2026-11-24",
-      "last_live_fetch_success": false,
+      "ema_success": 0.6602,
+      "ema_completeness": 0.6602,
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_run_date": "2026-11-29",
+      "last_live_fetch_success": true,
       "last_served_from_cache": false
     },
     "BOM_BACKUP": {
-      "ema_success": 0.0207,
-      "ema_completeness": 0.0207,
-      "consecutive_failures": 9,
-      "last_error": "circuit_open host=api.open-meteo.com wait=77s",
-      "last_run_date": "2026-11-24",
+      "ema_success": 0.0135,
+      "ema_completeness": 0.0135,
+      "consecutive_failures": 10,
+      "last_error": "API returned timestamps but all requested weather values are null; source not counted as successful.",
+      "last_run_date": "2026-11-29",
       "last_live_fetch_success": false,
       "last_served_from_cache": false
     }
