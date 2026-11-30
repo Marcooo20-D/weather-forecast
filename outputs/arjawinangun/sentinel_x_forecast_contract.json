@@ -1,7 +1,7 @@
 {
   "version": "LANGIT v61.1",
   "public_version": "langit-public-operational-v61.1",
-  "generated_at": "2026-11-30T22:14:02.008052+07:00",
+  "generated_at": "2026-12-01T01:09:59.531868+07:00",
   "location": "Arjawinangun, Cirebon",
   "official_warning_disclaimer": "Bukan informasi resmi BMKG. Untuk cuaca ekstrem, pantau peringatan dini BMKG dan kondisi setempat.",
   "allowed_uses": [
@@ -25,31 +25,25 @@
   ],
   "calibration_policy": "Risk scores are heuristic until validated on frozen chronological observation cohorts.",
   "daily_summary": {
-    "generated_at": "2026-11-30T22:12:06.501489+07:00",
-    "issued_at": "2026-11-30T22:12:06.501489+07:00",
+    "generated_at": "2026-12-01T01:07:42.960693+07:00",
+    "issued_at": "2026-12-01T01:07:42.960693+07:00",
     "aether_version": "LANGIT v61.1",
     "location": "Arjawinangun, Cirebon",
     "mission": "safety_first",
-    "daily_operational_status": "YELLOW",
-    "data_quality": "usable",
+    "daily_operational_status": "GREEN",
+    "data_quality": "limited",
     "best_general_activity_window": [],
-    "peak_rain_probability": 76.4,
+    "peak_rain_probability": 38.6,
     "peak_rain_threat_hour": "16:00",
-    "peak_rain_threat_score": 60.3,
-    "peak_heavy_rain_threat_hour": "17:00",
-    "peak_heavy_rain_threat_score": 22.5,
-    "peak_failure_risk_hour": "22:00",
-    "peak_failure_risk_score": 34.4,
-    "peak_forecast_stress_hour": "22:00",
-    "peak_forecast_stress_score": 37.6,
-    "risk_window": [
-      "14:00",
-      "15:00",
-      "16:00",
-      "17:00",
-      "18:00"
-    ],
-    "summary_text": "Arjawinangun, Cirebon: belum ada rentang aktivitas yang memenuhi batas risiko; pantau pembaruan. Peluang hujan per jam tertinggi 76.4% sekitar 14:00.",
+    "peak_rain_threat_score": 36.4,
+    "peak_heavy_rain_threat_hour": "21:00",
+    "peak_heavy_rain_threat_score": 11.8,
+    "peak_failure_risk_hour": "16:00",
+    "peak_failure_risk_score": 36.5,
+    "peak_forecast_stress_hour": "17:00",
+    "peak_forecast_stress_score": 39.6,
+    "risk_window": [],
+    "summary_text": "Arjawinangun, Cirebon: data prakiraan belum lengkap atau sudah usang. Rekomendasi waktu aktivitas belum tersedia.",
     "location_personality": {
       "personality": "unspecified_local_conditions",
       "convective_sensitivity": "unknown",
@@ -58,7 +52,7 @@
       "forecast_difficulty": "unknown",
       "notes": "Karakter lokal belum diverifikasi dengan pengamatan; skor risiko memakai aturan heuristik umum."
     },
-    "dominant_atmospheric_mode": "HEAVY_RAIN_WATCH",
+    "dominant_atmospheric_mode": "MIXED_LOCAL_ATMOSPHERE",
     "activity_plans": [
       {
         "activity_id": "motor",
@@ -73,29 +67,16 @@
           "heat_index_c": 38,
           "window_rain_upper_bound": 60
         },
-        "window": {
-          "start": "2026-12-02T06:00:00+07:00",
-          "end": "2026-12-02T07:00:00+07:00",
-          "hours": [
-            "06:00",
-            "07:00"
-          ],
-          "any_rain_probability_upper_bound_pct": 10.4,
-          "max_rain_probability_pct": 10.4,
-          "evaluation_hours": [
-            "07:00"
-          ],
-          "limiting_gust_data_missing": false
-        },
-        "issued_at": "2026-11-30T22:12:06.501489+07:00",
-        "status": "Rentang risiko relatif lebih rendah",
-        "advice": "Sesuaikan dengan kondisi setempat; batas ini belum merupakan jaminan keselamatan.",
-        "priority_hour": "06:00–07:00",
-        "risk_class": "watch",
+        "window": null,
+        "issued_at": "2026-12-01T01:07:42.960693+07:00",
+        "status": "Rekomendasi belum tersedia",
+        "advice": "Tidak ada rentang masa depan yang memenuhi data dan batas aktivitas.",
+        "priority_hour": "—",
+        "risk_class": "unavailable",
         "rejection_counts": {
-          "heat_index_c_above_limit": 10,
-          "rain_probability_above_limit": 8,
-          "rain_p90_mm_above_limit": 5
+          "data_not_usable": 12,
+          "heat_index_c_above_limit": 7,
+          "rain_probability_above_limit": 3
         }
       },
       {
@@ -112,15 +93,15 @@
           "window_rain_upper_bound": 50
         },
         "window": null,
-        "issued_at": "2026-11-30T22:12:06.501489+07:00",
+        "issued_at": "2026-12-01T01:07:42.960693+07:00",
         "status": "Rekomendasi belum tersedia",
         "advice": "Tidak ada rentang masa depan yang memenuhi data dan batas aktivitas.",
         "priority_hour": "—",
         "risk_class": "unavailable",
         "rejection_counts": {
-          "heat_index_c_above_limit": 13,
-          "rain_probability_above_limit": 8,
-          "rain_p90_mm_above_limit": 8
+          "data_not_usable": 12,
+          "heat_index_c_above_limit": 11,
+          "rain_probability_above_limit": 5
         }
       },
       {
@@ -137,15 +118,16 @@
           "window_rain_upper_bound": 60
         },
         "window": null,
-        "issued_at": "2026-11-30T22:12:06.501489+07:00",
+        "issued_at": "2026-12-01T01:07:42.960693+07:00",
         "status": "Rekomendasi belum tersedia",
         "advice": "Tidak ada rentang masa depan yang memenuhi data dan batas aktivitas.",
         "priority_hour": "—",
         "risk_class": "unavailable",
         "rejection_counts": {
-          "heat_index_c_above_limit": 13,
-          "rain_probability_above_limit": 8,
-          "rain_p90_mm_above_limit": 8
+          "data_not_usable": 12,
+          "heat_index_c_above_limit": 12,
+          "gust_above_limit": 2,
+          "rain_probability_above_limit": 5
         }
       },
       {
@@ -162,15 +144,15 @@
           "window_rain_upper_bound": 40
         },
         "window": null,
-        "issued_at": "2026-11-30T22:12:06.501489+07:00",
+        "issued_at": "2026-12-01T01:07:42.960693+07:00",
         "status": "Rekomendasi belum tersedia",
         "advice": "Tidak ada rentang masa depan yang memenuhi data dan batas aktivitas.",
         "priority_hour": "—",
         "risk_class": "unavailable",
         "rejection_counts": {
-          "rain_p90_mm_above_limit": 13,
-          "rain_probability_above_limit": 8,
-          "heat_index_c_above_limit": 6
+          "data_not_usable": 12,
+          "rain_p90_mm_above_limit": 8,
+          "rain_probability_above_limit": 5
         }
       },
       {
@@ -187,15 +169,16 @@
           "window_rain_upper_bound": 65
         },
         "window": null,
-        "issued_at": "2026-11-30T22:12:06.501489+07:00",
+        "issued_at": "2026-12-01T01:07:42.960693+07:00",
         "status": "Rekomendasi belum tersedia",
         "advice": "Tidak ada rentang masa depan yang memenuhi data dan batas aktivitas.",
         "priority_hour": "—",
         "risk_class": "unavailable",
         "rejection_counts": {
-          "heat_index_c_above_limit": 13,
-          "rain_probability_above_limit": 8,
-          "rain_p90_mm_above_limit": 8
+          "data_not_usable": 12,
+          "heat_index_c_above_limit": 11,
+          "gust_above_limit": 2,
+          "rain_probability_above_limit": 5
         }
       },
       {
@@ -212,15 +195,16 @@
           "window_rain_upper_bound": 70
         },
         "window": null,
-        "issued_at": "2026-11-30T22:12:06.501489+07:00",
+        "issued_at": "2026-12-01T01:07:42.960693+07:00",
         "status": "Rekomendasi belum tersedia",
         "advice": "Tidak ada rentang masa depan yang memenuhi data dan batas aktivitas.",
         "priority_hour": "—",
         "risk_class": "unavailable",
         "rejection_counts": {
-          "heat_index_c_above_limit": 12,
-          "rain_probability_above_limit": 8,
-          "rain_p90_mm_above_limit": 8
+          "data_not_usable": 12,
+          "heat_index_c_above_limit": 10,
+          "gust_above_limit": 2,
+          "rain_probability_above_limit": 5
         }
       }
     ]
