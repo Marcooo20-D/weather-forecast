@@ -2,8 +2,8 @@
 
 - **Lokasi:** Arjawinangun, Cirebon
 - **Mission:** safety_first
-- **Generated:** 2026-12-01T01:07:42.960693+07:00
-- **Status operasional:** GREEN
+- **Generated:** 2026-12-01T20:34:34.784621+07:00
+- **Status operasional:** BLACK
 
 > **Disclaimer:** Bukan informasi resmi BMKG. Untuk cuaca ekstrem, pantau peringatan dini BMKG dan kondisi setempat.
 
@@ -19,27 +19,27 @@ Arjawinangun, Cirebon: data prakiraan belum lengkap atau sudah usang. Rekomendas
 ## Tabel Risiko Per Jam
 | Jam | Cuaca | Prob Hujan | Rain Threat | Failure Risk | Status | Rekomendasi |
 |---|---|---:|---:|---:|---|---|
-| 00:00 | Berawan | 16.5% | 28.9 | 24.3 | GREEN | Risiko relatif terkendali; aktivitas normal dapat dilakukan dengan pemantauan berkala. |
-| 01:00 | Berawan | 16.5% | 28.3 | 21.2 | GREEN | Risiko relatif terkendali; aktivitas normal dapat dilakukan dengan pemantauan berkala. |
-| 02:00 | Berawan | 9.9% | 24.8 | 20.3 | GREEN | Risiko relatif terkendali; aktivitas normal dapat dilakukan dengan pemantauan berkala. |
-| 03:00 | Berawan | 9.9% | 25.1 | 20.2 | GREEN | Risiko relatif terkendali; aktivitas normal dapat dilakukan dengan pemantauan berkala. |
-| 04:00 | Berawan | 9.9% | 25.9 | 23.7 | GREEN | Risiko relatif terkendali; aktivitas normal dapat dilakukan dengan pemantauan berkala. |
-| 05:00 | Cerah Berawan | 3.2% | 22.4 | 23.5 | GREEN | Risiko relatif terkendali; aktivitas normal dapat dilakukan dengan pemantauan berkala. |
-| 06:00 | Berawan | 3.2% | 22.4 | 26.1 | GREEN | Risiko relatif terkendali; aktivitas normal dapat dilakukan dengan pemantauan berkala. |
-| 07:00 | Berawan | 3.2% | 20.1 | 26.1 | GREEN | Window relatif baik untuk aktivitas luar ruang, tetapi tetap cek update menjelang siang. |
-| 08:00 | Berawan | 2.4% | 18.3 | 26.1 | GREEN | Window relatif baik untuk aktivitas luar ruang, tetapi tetap cek update menjelang siang. |
-| 09:00 | Berawan | 2.4% | 16.5 | 26.2 | GREEN | Window relatif baik untuk aktivitas luar ruang, tetapi tetap cek update menjelang siang. |
-| 10:00 | Berawan | 2.4% | 14.5 | 22.6 | GREEN | Window relatif baik untuk aktivitas luar ruang, tetapi tetap cek update menjelang siang. |
-| 11:00 | Berawan | 14.6% | 21.0 | 28.4 | GREEN | Window relatif baik untuk aktivitas luar ruang, tetapi tetap cek update menjelang siang. |
-| 12:00 | Berawan | 14.6% | 19.9 | 24.8 | GREEN | Risiko relatif terkendali; aktivitas normal dapat dilakukan dengan pemantauan berkala. |
-| 13:00 | Berawan | 14.6% | 20.0 | 25.2 | GREEN | Risiko relatif terkendali; aktivitas normal dapat dilakukan dengan pemantauan berkala. |
-| 14:00 | Hujan Ringan | 38.6% | 35.3 | 35.2 | GREEN | Risiko relatif terkendali; aktivitas normal dapat dilakukan dengan pemantauan berkala. |
-| 15:00 | Hujan Ringan | 38.6% | 35.6 | 35.6 | GREEN | Risiko relatif terkendali; aktivitas normal dapat dilakukan dengan pemantauan berkala. |
-| 16:00 | Hujan Ringan | 38.6% | 36.4 | 36.5 | GREEN | Risiko relatif terkendali; aktivitas normal dapat dilakukan dengan pemantauan berkala. |
-| 17:00 | Cerah Berawan | 30.8% | 33.1 | 35.3 | GREEN | Risiko relatif terkendali; aktivitas normal dapat dilakukan dengan pemantauan berkala. |
-| 18:00 | Hujan Ringan | 30.8% | 33.8 | 34.5 | GREEN | Risiko relatif terkendali; aktivitas normal dapat dilakukan dengan pemantauan berkala. |
-| 19:00 | Berawan | 30.8% | 34.6 | 32.1 | GREEN | Risiko relatif terkendali; aktivitas normal dapat dilakukan dengan pemantauan berkala. |
-| 20:00 | Hujan Ringan | 13.5% | 25.4 | 28.2 | GREEN | Risiko relatif terkendali; aktivitas normal dapat dilakukan dengan pemantauan berkala. |
-| 21:00 | Berawan | 13.5% | 25.9 | 29.9 | GREEN | Risiko relatif terkendali; aktivitas normal dapat dilakukan dengan pemantauan berkala. |
-| 22:00 | Hujan Ringan | 13.5% | 26.1 | 29.5 | GREEN | Risiko relatif terkendali; aktivitas normal dapat dilakukan dengan pemantauan berkala. |
-| 23:00 | Berawan | 5.5% | 22.1 | 28.7 | GREEN | Risiko relatif terkendali; aktivitas normal dapat dilakukan dengan pemantauan berkala. |
+| 00:00 | Cerah | None% | None | 19.5 | BLACK | Data cuaca belum memadai untuk rekomendasi aktivitas. |
+| 01:00 | Cerah | None% | None | 20.7 | BLACK | Data cuaca belum memadai untuk rekomendasi aktivitas. |
+| 02:00 | Cerah | None% | None | 19.4 | BLACK | Data cuaca belum memadai untuk rekomendasi aktivitas. |
+| 03:00 | Cerah | None% | None | 30.2 | BLACK | Data cuaca belum memadai untuk rekomendasi aktivitas. |
+| 04:00 | Cerah Berawan | None% | None | 30.4 | BLACK | Data cuaca belum memadai untuk rekomendasi aktivitas. |
+| 05:00 | Cerah Berawan | None% | None | 29.6 | BLACK | Data cuaca belum memadai untuk rekomendasi aktivitas. |
+| 06:00 | Cerah | None% | None | 29.6 | BLACK | Data cuaca belum memadai untuk rekomendasi aktivitas. |
+| 07:00 | Cerah Berawan | None% | None | 29.8 | BLACK | Data cuaca belum memadai untuk rekomendasi aktivitas. |
+| 08:00 | Cerah Berawan | None% | None | 29.7 | BLACK | Data cuaca belum memadai untuk rekomendasi aktivitas. |
+| 09:00 | Cerah | None% | None | 18.0 | BLACK | Data cuaca belum memadai untuk rekomendasi aktivitas. |
+| 10:00 | Cerah Berawan | None% | None | 29.9 | BLACK | Data cuaca belum memadai untuk rekomendasi aktivitas. |
+| 11:00 | Cerah Berawan | None% | None | 32.6 | BLACK | Data cuaca belum memadai untuk rekomendasi aktivitas. |
+| 12:00 | Berawan | None% | None | 32.7 | BLACK | Data cuaca belum memadai untuk rekomendasi aktivitas. |
+| 13:00 | Hujan Ringan | None% | None | 32.9 | BLACK | Data cuaca belum memadai untuk rekomendasi aktivitas. |
+| 14:00 | Hujan Lebat | None% | None | 37.2 | BLACK | Data cuaca belum memadai untuk rekomendasi aktivitas. |
+| 15:00 | Hujan Ringan | None% | None | 25.5 | BLACK | Data cuaca belum memadai untuk rekomendasi aktivitas. |
+| 16:00 | Hujan Ringan | None% | None | 26.7 | BLACK | Data cuaca belum memadai untuk rekomendasi aktivitas. |
+| 17:00 | Cerah Berawan | None% | None | 38.0 | BLACK | Data cuaca belum memadai untuk rekomendasi aktivitas. |
+| 18:00 | Cerah | None% | None | 26.3 | BLACK | Data cuaca belum memadai untuk rekomendasi aktivitas. |
+| 19:00 | Cerah | None% | None | 27.5 | BLACK | Data cuaca belum memadai untuk rekomendasi aktivitas. |
+| 20:00 | Cerah | None% | None | 24.9 | BLACK | Data cuaca belum memadai untuk rekomendasi aktivitas. |
+| 21:00 | Cerah | None% | None | 35.7 | BLACK | Data cuaca belum memadai untuk rekomendasi aktivitas. |
+| 22:00 | Cerah Berawan | None% | None | 36.0 | BLACK | Data cuaca belum memadai untuk rekomendasi aktivitas. |
+| 23:00 | Cerah Berawan | None% | None | 22.8 | BLACK | Data cuaca belum memadai untuk rekomendasi aktivitas. |
