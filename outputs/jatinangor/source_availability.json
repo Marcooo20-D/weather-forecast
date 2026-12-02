@@ -1,5 +1,5 @@
 {
-  "issued_at": "2026-12-02T09:39:19.078931+07:00",
+  "issued_at": "2026-12-03T02:38:32.017015+07:00",
   "configured_sources": 9,
   "successful_sources": 9,
   "successful_live_sources": 9,
@@ -17,20 +17,20 @@
       "error": "",
       "model_identifier": "BMKG",
       "http_status": 200,
-      "points": 24
+      "points": 8
     },
     {
       "source_id": "CMA",
       "requested_source_id": "CMA",
-      "success": true,
-      "live_fetch_success": true,
+      "success": false,
+      "live_fetch_success": false,
       "is_cached": false,
       "is_backup": false,
-      "reason": "live_data",
-      "error": "",
+      "reason": "no_usable_target_coverage",
+      "error": "source returned 0 points",
       "model_identifier": "CMA",
       "http_status": 200,
-      "points": 16
+      "points": 0
     },
     {
       "source_id": "ECMWF",
@@ -108,7 +108,7 @@
       "error": "",
       "model_identifier": "METNO",
       "http_status": 200,
-      "points": 24
+      "points": 23
     },
     {
       "source_id": "UKMO",
@@ -133,6 +133,19 @@
       "reason": "live_data",
       "error": "",
       "model_identifier": "jma_seamless",
+      "http_status": 200,
+      "points": 24
+    },
+    {
+      "source_id": "GEM_BACKUP",
+      "requested_source_id": "GEM_BACKUP",
+      "success": true,
+      "live_fetch_success": true,
+      "is_cached": false,
+      "is_backup": true,
+      "reason": "live_data",
+      "error": "",
+      "model_identifier": "cmc_gem_gdps",
       "http_status": 200,
       "points": 24
     }

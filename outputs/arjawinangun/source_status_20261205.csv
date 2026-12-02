@@ -1,0 +1,12 @@
+tanggal,source_id,provider,success,base_weight,health_factor,effective_base_weight,points_collected,target_points,http_status,duration_ms,error_content_type,error_snippet,payload_saved_path,error,availability_reason,live_fetch_success,is_cached,is_backup,model_identifier,original_fetched_at,cache_age_hours
+05-12-2026,BMKG,BMKG,yes,1.7646,0.8961,1.5813,8,24,200,1039,,,,,live_data,True,False,False,BMKG,2026-12-03T02:40:59.009193+07:00,0.0
+05-12-2026,CMA,Open-Meteo / CMA GRAPES,no,1.1466,0.9372,1.0746,0,24,200,497,,,,source returned 0 points,no_usable_target_coverage,False,False,False,CMA,,0.0
+05-12-2026,ECMWF,Open-Meteo / ECMWF,yes,1.6704,0.9621,1.6071,24,24,200,123,,,,,live_data,True,False,False,ECMWF,2026-12-03T02:40:58.091051+07:00,0.0
+05-12-2026,GFS,Open-Meteo / NOAA GFS,yes,1.4089,0.9621,1.3555,24,24,200,140,,,,,live_data,True,False,False,GFS,2026-12-03T02:41:00.323472+07:00,0.0
+05-12-2026,ICON,Open-Meteo / DWD ICON,yes,1.4711,0.9621,1.4153,24,24,200,30,,,,,live_data,True,False,False,ICON,2026-12-03T02:40:58.124954+07:00,0.0
+05-12-2026,KMA,Open-Meteo / KMA,no,0.7943,0.45,0.3574,0,24,200,1225,,,,API returned timestamps but all requested weather values are null; source not counted as successful.,provider_returned_null_data,False,False,False,kma_seamless,,0.0
+05-12-2026,METEOFRANCE,Open-Meteo / Meteo-France,yes,1.5573,0.9621,1.4983,24,24,200,319,,,,,live_data,True,False,False,METEOFRANCE,2026-12-03T02:40:58.949110+07:00,0.0
+05-12-2026,METNO,MET Norway,yes,1.4096,0.9906,1.3963,23,24,200,591,,,,,live_data,True,False,False,METNO,2026-12-03T02:41:00.779270+07:00,0.0
+05-12-2026,UKMO,Open-Meteo / UK Met Office,yes,1.3235,0.9621,1.2733,24,24,200,254,,,,,live_data,True,False,False,ukmo_seamless,2026-12-03T02:41:00.581888+07:00,0.0
+05-12-2026,JMA_BACKUP,Open-Meteo / JMA,yes,0.9,0.9621,0.8659,24,24,200,30,,,,,live_data,True,False,True,jma_seamless,2026-12-03T02:41:00.816070+07:00,0.0
+05-12-2026,GEM_BACKUP,Open-Meteo / Environment Canada,yes,0.9,0.493,0.4437,24,24,200,595,,,,,live_data,True,False,True,cmc_gem_gdps,2026-12-03T02:41:08.422855+07:00,0.0
