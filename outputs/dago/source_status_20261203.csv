@@ -1,13 +1,11 @@
 tanggal,source_id,provider,success,base_weight,health_factor,effective_base_weight,points_collected,target_points,http_status,duration_ms,error_content_type,error_snippet,payload_saved_path,error,availability_reason,live_fetch_success,is_cached,is_backup,model_identifier,original_fetched_at,cache_age_hours
-03-12-2026,BMKG,BMKG,yes,1.6041,0.8835,1.4172,23,24,200,410,,,,,live_data,True,False,False,BMKG,2026-12-01T20:31:13.959855+07:00,0.0
-03-12-2026,CMA,Open-Meteo / CMA GRAPES,no,1.1246,0.6212,0.6986,0,24,,0,,,,circuit_open host=api.open-meteo.com wait=40s,circuit_open,False,False,False,CMA,,0.0
-03-12-2026,ECMWF,Open-Meteo / ECMWF,no,1.6705,0.6212,1.0377,0,24,,0,,,,circuit_open host=api.open-meteo.com wait=40s,circuit_open,False,False,False,ECMWF,,0.0
-03-12-2026,GFS,Open-Meteo / NOAA GFS,no,1.3318,0.6217,0.828,0,24,,0,,,,circuit_open host=api.open-meteo.com wait=40s,circuit_open,False,False,False,GFS,,0.0
-03-12-2026,ICON,Open-Meteo / DWD ICON,no,1.4384,0.6217,0.8943,0,24,,0,,,,circuit_open host=api.open-meteo.com wait=40s,circuit_open,False,False,False,ICON,,0.0
-03-12-2026,KMA,Open-Meteo / KMA,no,0.7539,0.45,0.3393,0,24,,0,,,,circuit_open host=api.open-meteo.com wait=40s,circuit_open,False,False,False,kma_seamless,,0.0
-03-12-2026,METEOFRANCE,Open-Meteo / Meteo-France,no,1.4541,0.6212,0.9033,0,24,,0,,,,circuit_open host=api.open-meteo.com wait=40s,circuit_open,False,False,False,METEOFRANCE,,0.0
-03-12-2026,METNO,MET Norway,yes,1.3367,0.9599,1.2831,24,24,200,649,,,,,live_data,True,False,False,METNO,2026-12-01T20:31:14.577642+07:00,0.0
-03-12-2026,UKMO,Open-Meteo / UK Met Office,no,1.2977,0.6212,0.8061,0,24,,0,,,,circuit_open host=api.open-meteo.com wait=40s,circuit_open,False,False,False,ukmo_seamless,,0.0
-03-12-2026,JMA_BACKUP,Open-Meteo / JMA,no,0.9,0.6217,0.5595,0,24,,0,,,,circuit_open host=api.open-meteo.com wait=40s,circuit_open,False,False,True,jma_seamless,,0.0
-03-12-2026,GEM_BACKUP,Open-Meteo / Environment Canada,no,0.9,0.5674,0.5107,0,24,,0,,,,circuit_open host=api.open-meteo.com wait=40s,circuit_open,False,False,True,cmc_gem_gdps,,0.0
-03-12-2026,BOM_BACKUP,Open-Meteo / BOM,no,0.9,0.45,0.405,0,24,,0,,,,circuit_open host=api.open-meteo.com wait=40s,circuit_open,False,False,True,bom_access_global,,0.0
+03-12-2026,BMKG,BMKG,yes,1.6041,0.8865,1.422,24,24,200,439,,,,,live_data,True,False,False,BMKG,2026-12-02T09:36:36.810870+07:00,0.0
+03-12-2026,CMA,Open-Meteo / CMA GRAPES,yes,1.1246,0.7876,0.8857,24,24,200,567,,,,,live_data,True,False,False,CMA,2026-12-02T09:36:38.819951+07:00,0.0
+03-12-2026,ECMWF,Open-Meteo / ECMWF,yes,1.6705,0.7876,1.3157,24,24,200,312,,,,,live_data,True,False,False,ECMWF,2026-12-02T09:36:36.678929+07:00,0.0
+03-12-2026,GFS,Open-Meteo / NOAA GFS,yes,1.3318,0.7878,1.0492,24,24,200,33,,,,,live_data,True,False,False,GFS,2026-12-02T09:36:38.857036+07:00,0.0
+03-12-2026,ICON,Open-Meteo / DWD ICON,yes,1.4384,0.7878,1.1332,24,24,200,229,,,,,live_data,True,False,False,ICON,2026-12-02T09:36:36.912243+07:00,0.0
+03-12-2026,KMA,Open-Meteo / KMA,no,0.7539,0.45,0.3393,0,24,200,34,,,,API returned timestamps but all requested weather values are null; source not counted as successful.,provider_returned_null_data,False,False,False,kma_seamless,,0.0
+03-12-2026,METEOFRANCE,Open-Meteo / Meteo-France,yes,1.4541,0.7876,1.1452,24,24,200,724,,,,,live_data,True,False,False,METEOFRANCE,2026-12-02T09:36:37.640242+07:00,0.0
+03-12-2026,METNO,MET Norway,yes,1.3367,0.9633,1.2876,24,24,200,628,,,,,live_data,True,False,False,METNO,2026-12-02T09:36:38.884677+07:00,0.0
+03-12-2026,UKMO,Open-Meteo / UK Met Office,yes,1.2977,0.7876,1.0221,24,24,200,566,,,,,live_data,True,False,False,ukmo_seamless,2026-12-02T09:36:38.247926+07:00,0.0
+03-12-2026,JMA_BACKUP,Open-Meteo / JMA,yes,0.9,0.7878,0.709,24,24,200,240,,,,,live_data,True,False,True,jma_seamless,2026-12-02T09:36:39.131051+07:00,0.0

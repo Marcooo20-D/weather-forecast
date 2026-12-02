@@ -1,7 +1,7 @@
 {
   "version": "LANGIT v61.1",
   "public_version": "langit-public-operational-v61.1",
-  "generated_at": "2026-12-01T20:32:49.114446+07:00",
+  "generated_at": "2026-12-02T09:39:07.111932+07:00",
   "location": "Dago, Bandung",
   "official_warning_disclaimer": "Bukan informasi resmi BMKG. Untuk cuaca ekstrem, pantau peringatan dini BMKG dan kondisi setempat.",
   "allowed_uses": [
@@ -25,23 +25,27 @@
   ],
   "calibration_policy": "Risk scores are heuristic until validated on frozen chronological observation cohorts.",
   "daily_summary": {
-    "generated_at": "2026-12-01T20:31:18.670621+07:00",
-    "issued_at": "2026-12-01T20:31:18.670621+07:00",
+    "generated_at": "2026-12-02T09:36:46.280761+07:00",
+    "issued_at": "2026-12-02T09:36:46.280761+07:00",
     "aether_version": "LANGIT v61.1",
     "location": "Dago, Bandung",
     "mission": "safety_first",
-    "daily_operational_status": "BLACK",
-    "data_quality": "unavailable",
-    "best_general_activity_window": [],
-    "peak_rain_probability": null,
-    "peak_rain_threat_hour": null,
-    "peak_rain_threat_score": null,
-    "peak_heavy_rain_threat_hour": null,
-    "peak_heavy_rain_threat_score": null,
-    "peak_failure_risk_hour": null,
-    "peak_failure_risk_score": null,
-    "peak_forecast_stress_hour": null,
-    "peak_forecast_stress_score": null,
+    "daily_operational_status": "GREEN",
+    "data_quality": "limited",
+    "best_general_activity_window": [
+      "06:00",
+      "07:00",
+      "08:00"
+    ],
+    "peak_rain_probability": 38.6,
+    "peak_rain_threat_hour": "19:00",
+    "peak_rain_threat_score": 39.8,
+    "peak_heavy_rain_threat_hour": "18:00",
+    "peak_heavy_rain_threat_score": 11.3,
+    "peak_failure_risk_hour": "17:00",
+    "peak_failure_risk_score": 34.0,
+    "peak_forecast_stress_hour": "15:00",
+    "peak_forecast_stress_score": 36.8,
     "risk_window": [],
     "summary_text": "Dago, Bandung: data prakiraan belum lengkap atau sudah usang. Rekomendasi waktu aktivitas belum tersedia.",
     "location_personality": {
@@ -52,7 +56,7 @@
       "forecast_difficulty": "unknown",
       "notes": "Karakter lokal belum diverifikasi dengan pengamatan; skor risiko memakai aturan heuristik umum."
     },
-    "dominant_atmospheric_mode": "UNAVAILABLE",
+    "dominant_atmospheric_mode": "HUMID_CONVECTIVE_AFTERNOON",
     "activity_plans": [
       {
         "activity_id": "motor",
@@ -67,15 +71,29 @@
           "heat_index_c": 38,
           "window_rain_upper_bound": 60
         },
-        "window": null,
-        "issued_at": "2026-12-01T20:31:18.670621+07:00",
-        "status": "Rekomendasi belum tersedia",
-        "advice": "Tidak ada rentang masa depan yang memenuhi data dan batas aktivitas.",
-        "priority_hour": "—",
-        "risk_class": "unavailable",
+        "window": {
+          "start": "2026-12-04T06:00:00+07:00",
+          "end": "2026-12-04T07:00:00+07:00",
+          "hours": [
+            "06:00",
+            "07:00"
+          ],
+          "any_rain_probability_upper_bound_pct": 5.1,
+          "max_rain_probability_pct": 5.1,
+          "evaluation_hours": [
+            "07:00"
+          ],
+          "limiting_gust_data_missing": false
+        },
+        "issued_at": "2026-12-02T09:36:46.280761+07:00",
+        "status": "Rentang risiko relatif lebih rendah",
+        "advice": "Sesuaikan dengan kondisi setempat; batas ini belum merupakan jaminan keselamatan.",
+        "priority_hour": "06:00–07:00",
+        "risk_class": "watch",
         "rejection_counts": {
-          "data_not_usable": 13,
-          "rain_probability_missing": 13
+          "heat_index_c_above_limit": 4,
+          "data_not_usable": 3,
+          "rain_probability_above_limit": 2
         }
       },
       {
@@ -91,15 +109,29 @@
           "heat_index_c": 34,
           "window_rain_upper_bound": 50
         },
-        "window": null,
-        "issued_at": "2026-12-01T20:31:18.670621+07:00",
-        "status": "Rekomendasi belum tersedia",
-        "advice": "Tidak ada rentang masa depan yang memenuhi data dan batas aktivitas.",
-        "priority_hour": "—",
-        "risk_class": "unavailable",
+        "window": {
+          "start": "2026-12-04T06:00:00+07:00",
+          "end": "2026-12-04T07:00:00+07:00",
+          "hours": [
+            "06:00",
+            "07:00"
+          ],
+          "any_rain_probability_upper_bound_pct": 5.1,
+          "max_rain_probability_pct": 5.1,
+          "evaluation_hours": [
+            "07:00"
+          ],
+          "limiting_gust_data_missing": false
+        },
+        "issued_at": "2026-12-02T09:36:46.280761+07:00",
+        "status": "Rentang risiko relatif lebih rendah",
+        "advice": "Sesuaikan dengan kondisi setempat; batas ini belum merupakan jaminan keselamatan.",
+        "priority_hour": "06:00–07:00",
+        "risk_class": "watch",
         "rejection_counts": {
-          "data_not_usable": 13,
-          "rain_probability_missing": 13
+          "heat_index_c_above_limit": 9,
+          "data_not_usable": 3,
+          "rain_probability_above_limit": 2
         }
       },
       {
@@ -115,15 +147,32 @@
           "heat_index_c": 32,
           "window_rain_upper_bound": 60
         },
-        "window": null,
-        "issued_at": "2026-12-01T20:31:18.670621+07:00",
-        "status": "Rekomendasi belum tersedia",
-        "advice": "Tidak ada rentang masa depan yang memenuhi data dan batas aktivitas.",
-        "priority_hour": "—",
-        "risk_class": "unavailable",
+        "window": {
+          "start": "2026-12-04T06:00:00+07:00",
+          "end": "2026-12-04T08:00:00+07:00",
+          "hours": [
+            "06:00",
+            "07:00",
+            "08:00"
+          ],
+          "any_rain_probability_upper_bound_pct": 12.4,
+          "max_rain_probability_pct": 7.3,
+          "evaluation_hours": [
+            "07:00",
+            "08:00"
+          ],
+          "limiting_gust_data_missing": false
+        },
+        "issued_at": "2026-12-02T09:36:46.280761+07:00",
+        "status": "Rentang risiko relatif lebih rendah",
+        "advice": "Sesuaikan dengan kondisi setempat; batas ini belum merupakan jaminan keselamatan.",
+        "priority_hour": "06:00–08:00",
+        "risk_class": "watch",
         "rejection_counts": {
-          "data_not_usable": 13,
-          "rain_probability_missing": 13
+          "heat_index_c_above_limit": 10,
+          "rain_probability_above_limit": 5,
+          "gust_above_limit": 2,
+          "data_not_usable": 3
         }
       },
       {
@@ -139,16 +188,33 @@
           "heat_index_c": 42,
           "window_rain_upper_bound": 40
         },
-        "window": null,
-        "issued_at": "2026-12-01T20:31:18.670621+07:00",
-        "status": "Rekomendasi belum tersedia",
-        "advice": "Tidak ada rentang masa depan yang memenuhi data dan batas aktivitas.",
-        "priority_hour": "—",
-        "risk_class": "unavailable",
+        "window": {
+          "start": "2026-12-04T06:00:00+07:00",
+          "end": "2026-12-04T09:00:00+07:00",
+          "hours": [
+            "06:00",
+            "07:00",
+            "08:00",
+            "09:00"
+          ],
+          "any_rain_probability_upper_bound_pct": 19.7,
+          "max_rain_probability_pct": 7.3,
+          "evaluation_hours": [
+            "07:00",
+            "08:00",
+            "09:00"
+          ],
+          "limiting_gust_data_missing": false
+        },
+        "issued_at": "2026-12-02T09:36:46.280761+07:00",
+        "status": "Rentang risiko relatif lebih rendah",
+        "advice": "Sesuaikan dengan kondisi setempat; batas ini belum merupakan jaminan keselamatan.",
+        "priority_hour": "06:00–09:00",
+        "risk_class": "watch",
         "rejection_counts": {
-          "data_not_usable": 13,
-          "rain_probability_missing": 13,
-          "rain_p90_mm_above_limit": 8
+          "rain_p90_mm_above_limit": 8,
+          "rain_probability_above_limit": 5,
+          "data_not_usable": 3
         }
       },
       {
@@ -164,15 +230,34 @@
           "heat_index_c": 33,
           "window_rain_upper_bound": 65
         },
-        "window": null,
-        "issued_at": "2026-12-01T20:31:18.670621+07:00",
-        "status": "Rekomendasi belum tersedia",
-        "advice": "Tidak ada rentang masa depan yang memenuhi data dan batas aktivitas.",
-        "priority_hour": "—",
-        "risk_class": "unavailable",
+        "window": {
+          "start": "2026-12-04T06:00:00+07:00",
+          "end": "2026-12-04T09:00:00+07:00",
+          "hours": [
+            "06:00",
+            "07:00",
+            "08:00",
+            "09:00"
+          ],
+          "any_rain_probability_upper_bound_pct": 19.7,
+          "max_rain_probability_pct": 7.3,
+          "evaluation_hours": [
+            "07:00",
+            "08:00",
+            "09:00"
+          ],
+          "limiting_gust_data_missing": false
+        },
+        "issued_at": "2026-12-02T09:36:46.280761+07:00",
+        "status": "Rentang risiko relatif lebih rendah",
+        "advice": "Sesuaikan dengan kondisi setempat; batas ini belum merupakan jaminan keselamatan.",
+        "priority_hour": "06:00–09:00",
+        "risk_class": "watch",
         "rejection_counts": {
-          "data_not_usable": 13,
-          "rain_probability_missing": 13
+          "heat_index_c_above_limit": 9,
+          "rain_probability_above_limit": 5,
+          "gust_above_limit": 2,
+          "data_not_usable": 3
         }
       },
       {
@@ -188,15 +273,32 @@
           "heat_index_c": 35,
           "window_rain_upper_bound": 70
         },
-        "window": null,
-        "issued_at": "2026-12-01T20:31:18.670621+07:00",
-        "status": "Rekomendasi belum tersedia",
-        "advice": "Tidak ada rentang masa depan yang memenuhi data dan batas aktivitas.",
-        "priority_hour": "—",
-        "risk_class": "unavailable",
+        "window": {
+          "start": "2026-12-04T06:00:00+07:00",
+          "end": "2026-12-04T08:00:00+07:00",
+          "hours": [
+            "06:00",
+            "07:00",
+            "08:00"
+          ],
+          "any_rain_probability_upper_bound_pct": 12.4,
+          "max_rain_probability_pct": 7.3,
+          "evaluation_hours": [
+            "07:00",
+            "08:00"
+          ],
+          "limiting_gust_data_missing": false
+        },
+        "issued_at": "2026-12-02T09:36:46.280761+07:00",
+        "status": "Rentang risiko relatif lebih rendah",
+        "advice": "Sesuaikan dengan kondisi setempat; batas ini belum merupakan jaminan keselamatan.",
+        "priority_hour": "06:00–08:00",
+        "risk_class": "watch",
         "rejection_counts": {
-          "data_not_usable": 13,
-          "rain_probability_missing": 13
+          "heat_index_c_above_limit": 8,
+          "gust_above_limit": 2,
+          "data_not_usable": 3,
+          "rain_probability_above_limit": 2
         }
       }
     ]
