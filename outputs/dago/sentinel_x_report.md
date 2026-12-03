@@ -2,8 +2,8 @@
 
 - **Lokasi:** Dago, Bandung
 - **Mission:** safety_first
-- **Generated:** 2026-12-03T02:35:41.604653+07:00
-- **Status operasional:** BLACK
+- **Generated:** 2026-12-04T06:09:00.347444+07:00
+- **Status operasional:** GREEN
 
 > **Disclaimer:** Bukan informasi resmi BMKG. Untuk cuaca ekstrem, pantau peringatan dini BMKG dan kondisi setempat.
 
@@ -19,27 +19,27 @@ Dago, Bandung: data prakiraan belum lengkap atau sudah usang. Rekomendasi waktu 
 ## Tabel Risiko Per Jam
 | Jam | Cuaca | Prob Hujan | Rain Threat | Failure Risk | Status | Rekomendasi |
 |---|---|---:|---:|---:|---|---|
-| 00:00 | Berawan | None% | None | 35.5 | BLACK | Data cuaca belum memadai untuk rekomendasi aktivitas. |
-| 01:00 | Cerah Berawan | None% | None | 35.0 | BLACK | Data cuaca belum memadai untuk rekomendasi aktivitas. |
-| 02:00 | Berawan | None% | None | 34.5 | BLACK | Data cuaca belum memadai untuk rekomendasi aktivitas. |
-| 03:00 | Cerah Berawan | None% | None | 35.2 | BLACK | Data cuaca belum memadai untuk rekomendasi aktivitas. |
-| 04:00 | Cerah Berawan | None% | None | 24.4 | BLACK | Data cuaca belum memadai untuk rekomendasi aktivitas. |
-| 05:00 | Berawan | None% | None | 23.2 | BLACK | Data cuaca belum memadai untuk rekomendasi aktivitas. |
-| 06:00 | Berawan | None% | None | 22.3 | BLACK | Data cuaca belum memadai untuk rekomendasi aktivitas. |
-| 07:00 | Berawan | None% | None | 23.5 | BLACK | Data cuaca belum memadai untuk rekomendasi aktivitas. |
-| 08:00 | Berawan | None% | None | 24.6 | BLACK | Data cuaca belum memadai untuk rekomendasi aktivitas. |
-| 09:00 | Cerah | None% | None | 24.8 | BLACK | Data cuaca belum memadai untuk rekomendasi aktivitas. |
-| 10:00 | Cerah Berawan | None% | None | 25.0 | BLACK | Data cuaca belum memadai untuk rekomendasi aktivitas. |
-| 11:00 | Cerah Berawan | None% | None | 27.1 | BLACK | Data cuaca belum memadai untuk rekomendasi aktivitas. |
-| 12:00 | Cerah Berawan | None% | None | 27.2 | BLACK | Data cuaca belum memadai untuk rekomendasi aktivitas. |
-| 13:00 | Hujan Ringan | None% | None | 27.4 | BLACK | Data cuaca belum memadai untuk rekomendasi aktivitas. |
-| 14:00 | Hujan Ringan | None% | None | 29.5 | BLACK | Data cuaca belum memadai untuk rekomendasi aktivitas. |
-| 15:00 | Hujan Ringan | None% | None | 29.7 | BLACK | Data cuaca belum memadai untuk rekomendasi aktivitas. |
-| 16:00 | Hujan Ringan | None% | None | 29.8 | BLACK | Data cuaca belum memadai untuk rekomendasi aktivitas. |
-| 17:00 | Hujan Ringan | None% | None | 28.8 | BLACK | Data cuaca belum memadai untuk rekomendasi aktivitas. |
-| 18:00 | Hujan Ringan | None% | None | 29.0 | BLACK | Data cuaca belum memadai untuk rekomendasi aktivitas. |
-| 19:00 | Hujan Ringan | None% | None | 29.1 | BLACK | Data cuaca belum memadai untuk rekomendasi aktivitas. |
-| 20:00 |  | None% | None | 54.5 | BLACK | Data cuaca belum memadai untuk rekomendasi aktivitas. |
-| 21:00 |  | None% | None | 56.8 | BLACK | Data cuaca belum memadai untuk rekomendasi aktivitas. |
-| 22:00 |  | None% | None | 55.9 | BLACK | Data cuaca belum memadai untuk rekomendasi aktivitas. |
-| 23:00 |  | None% | None | 55.2 | BLACK | Data cuaca belum memadai untuk rekomendasi aktivitas. |
+| 00:00 | Berawan | 21.5% | 31.8 | 24.4 | GREEN | Risiko relatif terkendali; aktivitas normal dapat dilakukan dengan pemantauan berkala. |
+| 01:00 | Cerah Berawan | 21.5% | 32.8 | 27.4 | GREEN | Risiko relatif terkendali; aktivitas normal dapat dilakukan dengan pemantauan berkala. |
+| 02:00 | Cerah Berawan | 9.3% | 25.6 | 21.8 | GREEN | Risiko relatif terkendali; aktivitas normal dapat dilakukan dengan pemantauan berkala. |
+| 03:00 | Cerah Berawan | 9.3% | 26.0 | 23.9 | GREEN | Risiko relatif terkendali; aktivitas normal dapat dilakukan dengan pemantauan berkala. |
+| 04:00 | Berawan | 9.3% | 26.4 | 25.2 | GREEN | Risiko relatif terkendali; aktivitas normal dapat dilakukan dengan pemantauan berkala. |
+| 05:00 | Cerah Berawan | 2.2% | 22.6 | 26.0 | GREEN | Risiko relatif terkendali; aktivitas normal dapat dilakukan dengan pemantauan berkala. |
+| 06:00 | Cerah Berawan | 2.2% | 21.1 | 22.9 | GREEN | Risiko relatif terkendali; aktivitas normal dapat dilakukan dengan pemantauan berkala. |
+| 07:00 | Berawan | 2.2% | 21.1 | 26.5 | GREEN | Window relatif baik untuk aktivitas luar ruang, tetapi tetap cek update menjelang siang. |
+| 08:00 | Cerah | 5.4% | 20.4 | 23.4 | GREEN | Window relatif baik untuk aktivitas luar ruang, tetapi tetap cek update menjelang siang. |
+| 09:00 | Cerah | 5.4% | 19.8 | 26.7 | GREEN | Window relatif baik untuk aktivitas luar ruang, tetapi tetap cek update menjelang siang. |
+| 10:00 | Cerah | 5.4% | 18.6 | 25.1 | GREEN | Window relatif baik untuk aktivitas luar ruang, tetapi tetap cek update menjelang siang. |
+| 11:00 | Cerah Berawan | 22.8% | 28.3 | 31.0 | GREEN | Window relatif baik untuk aktivitas luar ruang, tetapi tetap cek update menjelang siang. |
+| 12:00 | Berawan | 22.8% | 27.9 | 30.5 | GREEN | Risiko relatif terkendali; aktivitas normal dapat dilakukan dengan pemantauan berkala. |
+| 13:00 | Berawan | 22.8% | 28.8 | 29.9 | GREEN | Risiko relatif terkendali; aktivitas normal dapat dilakukan dengan pemantauan berkala. |
+| 14:00 | Hujan Ringan | 50.7% | 43.1 | 30.3 | GREEN | Risiko relatif terkendali; aktivitas normal dapat dilakukan dengan pemantauan berkala. |
+| 15:00 | Hujan Ringan | 50.7% | 43.9 | 30.4 | GREEN | Risiko relatif terkendali; aktivitas normal dapat dilakukan dengan pemantauan berkala. |
+| 16:00 | Hujan Ringan | 50.7% | 45.1 | 30.9 | GREEN | Bawa payung/jas hujan dan gunakan interpretasi konservatif, terutama jika keluar setelah siang. |
+| 17:00 | Hujan Ringan | 45.2% | 42.8 | 31.1 | GREEN | Risiko relatif terkendali; aktivitas normal dapat dilakukan dengan pemantauan berkala. |
+| 18:00 | Hujan Ringan | 45.2% | 43.8 | 33.1 | GREEN | Risiko relatif terkendali; aktivitas normal dapat dilakukan dengan pemantauan berkala. |
+| 19:00 | Hujan Ringan | 45.2% | 44.2 | 31.7 | GREEN | Risiko relatif terkendali; aktivitas normal dapat dilakukan dengan pemantauan berkala. |
+| 20:00 | Cerah | 30.9% | 37.4 | 34.0 | GREEN | Risiko relatif terkendali; aktivitas normal dapat dilakukan dengan pemantauan berkala. |
+| 21:00 | Berawan | 30.9% | 37.8 | 35.0 | GREEN | Risiko relatif terkendali; aktivitas normal dapat dilakukan dengan pemantauan berkala. |
+| 22:00 | Cerah Berawan | 30.9% | 37.3 | 33.8 | GREEN | Risiko relatif terkendali; aktivitas normal dapat dilakukan dengan pemantauan berkala. |
+| 23:00 | Cerah Berawan | 10.5% | 26.7 | 30.5 | GREEN | Risiko relatif terkendali; aktivitas normal dapat dilakukan dengan pemantauan berkala. |
