@@ -1,5 +1,5 @@
 {
-  "issued_at": "2026-12-04T19:28:42.166359+07:00",
+  "issued_at": "2026-12-05T12:39:03.015048+07:00",
   "configured_sources": 9,
   "successful_sources": 9,
   "successful_live_sources": 9,
@@ -22,15 +22,15 @@
     {
       "source_id": "CMA",
       "requested_source_id": "CMA",
-      "success": false,
-      "live_fetch_success": false,
+      "success": true,
+      "live_fetch_success": true,
       "is_cached": false,
       "is_backup": false,
-      "reason": "no_usable_target_coverage",
-      "error": "source returned 0 points",
+      "reason": "live_data",
+      "error": "",
       "model_identifier": "CMA",
       "http_status": 200,
-      "points": 0
+      "points": 24
     },
     {
       "source_id": "ECMWF",
@@ -133,19 +133,6 @@
       "reason": "live_data",
       "error": "",
       "model_identifier": "jma_seamless",
-      "http_status": 200,
-      "points": 24
-    },
-    {
-      "source_id": "GEM_BACKUP",
-      "requested_source_id": "GEM_BACKUP",
-      "success": true,
-      "live_fetch_success": true,
-      "is_cached": false,
-      "is_backup": true,
-      "reason": "live_data",
-      "error": "",
-      "model_identifier": "cmc_gem_gdps",
       "http_status": 200,
       "points": 24
     }
