@@ -3,11 +3,11 @@
   "version": "LANGIT v61.1",
   "nowcast": {
     "window": "0–6 jam",
-    "status": "Perlu diperhatikan",
+    "status": "Risiko relatif rendah",
     "method": "model_forecast_subset",
     "summary": "Ringkasan model enam jam berikutnya. Belum menggunakan radar atau pengamatan nowcast.",
-    "peak_hour": "14:00",
-    "peak_probability": 44.2
+    "peak_hour": "23:00",
+    "peak_probability": 0.0
   },
   "microclimate": {
     "profile": "unknown",
@@ -26,10 +26,10 @@
         "verdict": "Aktif",
         "points": "24",
         "http_status": "200",
-        "latency_ms": "314",
+        "latency_ms": "277",
         "model_family": "BMKG",
         "is_cached": false,
-        "original_fetched_at": "2026-12-05T12:36:21.213738+07:00",
+        "original_fetched_at": "2026-12-05T22:05:30.741617+07:00",
         "cache_age_hours": 0.0
       },
       {
@@ -37,10 +37,10 @@
         "verdict": "Aktif",
         "points": "24",
         "http_status": "200",
-        "latency_ms": "23",
+        "latency_ms": "12",
         "model_family": "CMA",
         "is_cached": false,
-        "original_fetched_at": "2026-12-05T12:36:21.089885+07:00",
+        "original_fetched_at": "2026-12-05T22:05:30.631573+07:00",
         "cache_age_hours": 0.0
       },
       {
@@ -48,10 +48,10 @@
         "verdict": "Aktif",
         "points": "24",
         "http_status": "200",
-        "latency_ms": "135",
+        "latency_ms": "139",
         "model_family": "ECMWF",
         "is_cached": false,
-        "original_fetched_at": "2026-12-05T12:36:21.033625+07:00",
+        "original_fetched_at": "2026-12-05T22:05:30.600219+07:00",
         "cache_age_hours": 0.0
       },
       {
@@ -59,10 +59,10 @@
         "verdict": "Aktif",
         "points": "24",
         "http_status": "200",
-        "latency_ms": "264",
+        "latency_ms": "12",
         "model_family": "GFS",
         "is_cached": false,
-        "original_fetched_at": "2026-12-05T12:36:21.540567+07:00",
+        "original_fetched_at": "2026-12-05T22:05:30.696006+07:00",
         "cache_age_hours": 0.0
       },
       {
@@ -70,10 +70,10 @@
         "verdict": "Aktif",
         "points": "24",
         "http_status": "200",
-        "latency_ms": "23",
+        "latency_ms": "12",
         "model_family": "ICON",
         "is_cached": false,
-        "original_fetched_at": "2026-12-05T12:36:21.060798+07:00",
+        "original_fetched_at": "2026-12-05T22:05:30.615668+07:00",
         "cache_age_hours": 0.0
       },
       {
@@ -81,7 +81,7 @@
         "verdict": "Gagal / tidak tersedia",
         "points": "0",
         "http_status": "200",
-        "latency_ms": "23",
+        "latency_ms": "11",
         "model_family": "KMA",
         "is_cached": false,
         "original_fetched_at": "",
@@ -92,10 +92,10 @@
         "verdict": "Aktif",
         "points": "24",
         "http_status": "200",
-        "latency_ms": "24",
+        "latency_ms": "12",
         "model_family": "METEOFRANCE",
         "is_cached": false,
-        "original_fetched_at": "2026-12-05T12:36:21.116971+07:00",
+        "original_fetched_at": "2026-12-05T22:05:30.646979+07:00",
         "cache_age_hours": 0.0
       },
       {
@@ -103,10 +103,10 @@
         "verdict": "Aktif",
         "points": "24",
         "http_status": "200",
-        "latency_ms": "488",
+        "latency_ms": "523",
         "model_family": "ECMWF",
         "is_cached": false,
-        "original_fetched_at": "2026-12-05T12:36:21.708844+07:00",
+        "original_fetched_at": "2026-12-05T22:05:31.211096+07:00",
         "cache_age_hours": 0.0
       },
       {
@@ -114,10 +114,10 @@
         "verdict": "Aktif",
         "points": "24",
         "http_status": "200",
-        "latency_ms": "125",
+        "latency_ms": "13",
         "model_family": "UKMO",
         "is_cached": false,
-        "original_fetched_at": "2026-12-05T12:36:21.272499+07:00",
+        "original_fetched_at": "2026-12-05T22:05:30.678496+07:00",
         "cache_age_hours": 0.0
       },
       {
@@ -125,10 +125,10 @@
         "verdict": "Aktif",
         "points": "24",
         "http_status": "200",
-        "latency_ms": "23",
+        "latency_ms": "12",
         "model_family": "JMA",
         "is_cached": false,
-        "original_fetched_at": "2026-12-05T12:36:21.738197+07:00",
+        "original_fetched_at": "2026-12-05T22:05:31.228886+07:00",
         "cache_age_hours": 0.0
       }
     ]
