@@ -1,11 +1,11 @@
 tanggal,source_id,provider,success,base_weight,health_factor,effective_base_weight,points_collected,target_points,http_status,duration_ms,error_content_type,error_snippet,payload_saved_path,error,availability_reason,live_fetch_success,is_cached,is_backup,model_identifier,original_fetched_at,cache_age_hours
-06-12-2026,BMKG,BMKG,yes,1.6041,0.892,1.4309,12,24,200,427,,,,,live_data,True,False,False,BMKG,2026-12-06T12:11:20.109474+07:00,0.0
-06-12-2026,CMA,Open-Meteo / CMA GRAPES,yes,1.1246,0.9787,1.1006,24,24,200,236,,,,,live_data,True,False,False,CMA,2026-12-06T12:11:20.035792+07:00,0.0
-06-12-2026,ECMWF,Open-Meteo / ECMWF,yes,1.6705,0.9984,1.6678,24,24,200,95,,,,,live_data,True,False,False,ECMWF,2026-12-06T12:11:19.775197+07:00,0.0
-06-12-2026,GFS,Open-Meteo / NOAA GFS,yes,1.3318,0.9984,1.3297,24,24,200,16,,,,,live_data,True,False,False,GFS,2026-12-06T12:11:20.409670+07:00,0.0
-06-12-2026,ICON,Open-Meteo / DWD ICON,yes,1.4384,0.9984,1.4361,24,24,200,16,,,,,live_data,True,False,False,ICON,2026-12-06T12:11:19.795816+07:00,0.0
-06-12-2026,KMA,Open-Meteo / KMA,no,0.7539,0.45,0.3393,0,24,200,15,,,,API returned timestamps but all requested weather values are null; source not counted as successful.,provider_returned_null_data,False,False,False,kma_seamless,,0.0
-06-12-2026,METEOFRANCE,Open-Meteo / Meteo-France,yes,1.4541,0.9984,1.4518,24,24,200,122,,,,,live_data,True,False,False,METEOFRANCE,2026-12-06T12:11:20.161532+07:00,0.0
-06-12-2026,METNO,MET Norway,yes,1.3367,0.9749,1.3031,14,24,200,531,,,,,live_data,True,False,False,METNO,2026-12-06T12:11:20.912131+07:00,0.0
-06-12-2026,UKMO,Open-Meteo / UK Met Office,yes,1.2977,0.998,1.2951,24,24,200,205,,,,,live_data,True,False,False,ukmo_seamless,2026-12-06T12:11:20.370838+07:00,0.0
-06-12-2026,JMA_BACKUP,Open-Meteo / JMA,yes,0.9,0.9984,0.8986,24,24,200,15,,,,,live_data,True,False,True,jma_seamless,2026-12-06T12:11:20.934172+07:00,0.0
+06-12-2026,BMKG,BMKG,yes,1.6041,0.8941,1.4342,2,24,200,501,,,,,live_data,True,False,False,BMKG,2026-12-06T22:02:06.439883+07:00,0.0
+06-12-2026,CMA,Open-Meteo / CMA GRAPES,yes,1.1246,0.9941,1.118,24,24,200,428,,,,,live_data,True,False,False,CMA,2026-12-06T22:02:06.717745+07:00,0.0
+06-12-2026,ECMWF,Open-Meteo / ECMWF,yes,1.6705,0.9995,1.6697,24,24,200,315,,,,,live_data,True,False,False,ECMWF,2026-12-06T22:02:06.250416+07:00,0.0
+06-12-2026,GFS,Open-Meteo / NOAA GFS,yes,1.3318,0.9995,1.3311,24,24,200,28,,,,,live_data,True,False,False,GFS,2026-12-06T22:02:08.659036+07:00,0.0
+06-12-2026,ICON,Open-Meteo / DWD ICON,yes,1.4384,0.9995,1.4377,24,24,200,32,,,,,live_data,True,False,False,ICON,2026-12-06T22:02:06.286157+07:00,0.0
+06-12-2026,KMA,Open-Meteo / KMA,no,0.7539,0.45,0.3393,0,24,200,27,,,,API returned timestamps but all requested weather values are null; source not counted as successful.,provider_returned_null_data,False,False,False,kma_seamless,,0.0
+06-12-2026,METEOFRANCE,Open-Meteo / Meteo-France,yes,1.4541,0.9995,1.4534,24,24,200,68,,,,,live_data,True,False,False,METEOFRANCE,2026-12-06T22:02:08.730597+07:00,0.0
+06-12-2026,METNO,MET Norway,yes,1.3367,0.982,1.3126,4,24,200,950,,,,,live_data,True,False,False,METNO,2026-12-06T22:02:09.586033+07:00,0.0
+06-12-2026,UKMO,Open-Meteo / UK Met Office,yes,1.2977,0.9995,1.2971,24,24,200,1875,,,,,live_data,True,False,False,ukmo_seamless,2026-12-06T22:02:08.626350+07:00,0.0
+06-12-2026,JMA_BACKUP,Open-Meteo / JMA,yes,0.9,0.9995,0.8996,24,24,200,28,,,,,live_data,True,False,True,jma_seamless,2026-12-06T22:02:09.619831+07:00,0.0
