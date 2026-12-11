@@ -1,137 +1,11 @@
 {
   "schema_version": "LANGIT.reference-sync.v1",
-  "generated_at": "2026-12-10T16:17:40.863687Z",
+  "generated_at": "2026-12-11T13:06:17.884430Z",
   "requested_hours": 336,
-  "available_hours": 316,
-  "missing_hours": 20,
+  "available_hours": 301,
+  "missing_hours": 35,
   "reference_type": "satellite_gauge_precipitation_estimate",
   "records": [
-    {
-      "hour": "2026-11-26T16:00:00Z",
-      "status": "cached",
-      "path": "/home/runner/work/weather-forecast/weather-forecast/outputs/observations/cmorph/20261126T16.json",
-      "fetched_at": "2026-11-27T17:50:41.786608Z"
-    },
-    {
-      "hour": "2026-11-26T17:00:00Z",
-      "status": "cached",
-      "path": "/home/runner/work/weather-forecast/weather-forecast/outputs/observations/cmorph/20261126T17.json",
-      "fetched_at": "2026-11-27T17:50:41.801380Z"
-    },
-    {
-      "hour": "2026-11-26T18:00:00Z",
-      "status": "cached",
-      "path": "/home/runner/work/weather-forecast/weather-forecast/outputs/observations/cmorph/20261126T18.json",
-      "fetched_at": "2026-11-27T17:50:41.820201Z"
-    },
-    {
-      "hour": "2026-11-26T19:00:00Z",
-      "status": "cached",
-      "path": "/home/runner/work/weather-forecast/weather-forecast/outputs/observations/cmorph/20261126T19.json",
-      "fetched_at": "2026-11-27T17:50:41.914666Z"
-    },
-    {
-      "hour": "2026-11-26T20:00:00Z",
-      "status": "cached",
-      "path": "/home/runner/work/weather-forecast/weather-forecast/outputs/observations/cmorph/20261126T20.json",
-      "fetched_at": "2026-11-27T17:50:41.913937Z"
-    },
-    {
-      "hour": "2026-11-26T21:00:00Z",
-      "status": "cached",
-      "path": "/home/runner/work/weather-forecast/weather-forecast/outputs/observations/cmorph/20261126T21.json",
-      "fetched_at": "2026-11-27T17:50:41.962474Z"
-    },
-    {
-      "hour": "2026-11-26T22:00:00Z",
-      "status": "cached",
-      "path": "/home/runner/work/weather-forecast/weather-forecast/outputs/observations/cmorph/20261126T22.json",
-      "fetched_at": "2026-11-28T18:04:49.143047Z"
-    },
-    {
-      "hour": "2026-11-26T23:00:00Z",
-      "status": "cached",
-      "path": "/home/runner/work/weather-forecast/weather-forecast/outputs/observations/cmorph/20261126T23.json",
-      "fetched_at": "2026-11-28T18:04:49.142047Z"
-    },
-    {
-      "hour": "2026-11-27T00:00:00Z",
-      "status": "cached",
-      "path": "/home/runner/work/weather-forecast/weather-forecast/outputs/observations/cmorph/20261127T00.json",
-      "fetched_at": "2026-11-28T18:04:49.140637Z"
-    },
-    {
-      "hour": "2026-11-27T01:00:00Z",
-      "status": "cached",
-      "path": "/home/runner/work/weather-forecast/weather-forecast/outputs/observations/cmorph/20261127T01.json",
-      "fetched_at": "2026-11-28T18:04:49.241246Z"
-    },
-    {
-      "hour": "2026-11-27T02:00:00Z",
-      "status": "cached",
-      "path": "/home/runner/work/weather-forecast/weather-forecast/outputs/observations/cmorph/20261127T02.json",
-      "fetched_at": "2026-11-28T18:04:49.243128Z"
-    },
-    {
-      "hour": "2026-11-27T03:00:00Z",
-      "status": "cached",
-      "path": "/home/runner/work/weather-forecast/weather-forecast/outputs/observations/cmorph/20261127T03.json",
-      "fetched_at": "2026-11-28T18:04:49.363825Z"
-    },
-    {
-      "hour": "2026-11-27T04:00:00Z",
-      "status": "cached",
-      "path": "/home/runner/work/weather-forecast/weather-forecast/outputs/observations/cmorph/20261127T04.json",
-      "fetched_at": "2026-11-28T18:04:49.364925Z"
-    },
-    {
-      "hour": "2026-11-27T05:00:00Z",
-      "status": "cached",
-      "path": "/home/runner/work/weather-forecast/weather-forecast/outputs/observations/cmorph/20261127T05.json",
-      "fetched_at": "2026-11-28T18:04:49.366687Z"
-    },
-    {
-      "hour": "2026-11-27T06:00:00Z",
-      "status": "cached",
-      "path": "/home/runner/work/weather-forecast/weather-forecast/outputs/observations/cmorph/20261127T06.json",
-      "fetched_at": "2026-11-28T18:04:49.541146Z"
-    },
-    {
-      "hour": "2026-11-27T07:00:00Z",
-      "status": "cached",
-      "path": "/home/runner/work/weather-forecast/weather-forecast/outputs/observations/cmorph/20261127T07.json",
-      "fetched_at": "2026-11-28T18:04:49.532775Z"
-    },
-    {
-      "hour": "2026-11-27T08:00:00Z",
-      "status": "cached",
-      "path": "/home/runner/work/weather-forecast/weather-forecast/outputs/observations/cmorph/20261127T08.json",
-      "fetched_at": "2026-11-28T18:04:49.534530Z"
-    },
-    {
-      "hour": "2026-11-27T09:00:00Z",
-      "status": "cached",
-      "path": "/home/runner/work/weather-forecast/weather-forecast/outputs/observations/cmorph/20261127T09.json",
-      "fetched_at": "2026-11-28T18:04:49.607911Z"
-    },
-    {
-      "hour": "2026-11-27T10:00:00Z",
-      "status": "cached",
-      "path": "/home/runner/work/weather-forecast/weather-forecast/outputs/observations/cmorph/20261127T10.json",
-      "fetched_at": "2026-11-28T18:04:49.647288Z"
-    },
-    {
-      "hour": "2026-11-27T11:00:00Z",
-      "status": "cached",
-      "path": "/home/runner/work/weather-forecast/weather-forecast/outputs/observations/cmorph/20261127T11.json",
-      "fetched_at": "2026-11-28T18:04:49.756942Z"
-    },
-    {
-      "hour": "2026-11-27T12:00:00Z",
-      "status": "cached",
-      "path": "/home/runner/work/weather-forecast/weather-forecast/outputs/observations/cmorph/20261127T12.json",
-      "fetched_at": "2026-11-28T18:04:49.755901Z"
-    },
     {
       "hour": "2026-11-27T13:00:00Z",
       "status": "cached",
@@ -1904,39 +1778,39 @@
     },
     {
       "hour": "2026-12-09T20:00:00Z",
-      "status": "unavailable",
-      "error": "HTTP Error 404: Not Found",
-      "source_url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_RT/ICDR/0.25deg-HLY/CMORPH_V0.x_ADJ_0.25deg-HLY_2026120920.nc"
+      "status": "cached",
+      "path": "/home/runner/work/weather-forecast/weather-forecast/outputs/observations/cmorph/20261209T20.json",
+      "fetched_at": "2026-12-11T13:06:10.284797Z"
     },
     {
       "hour": "2026-12-09T21:00:00Z",
-      "status": "unavailable",
-      "error": "HTTP Error 404: Not Found",
-      "source_url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_RT/ICDR/0.25deg-HLY/CMORPH_V0.x_ADJ_0.25deg-HLY_2026120921.nc"
+      "status": "cached",
+      "path": "/home/runner/work/weather-forecast/weather-forecast/outputs/observations/cmorph/20261209T21.json",
+      "fetched_at": "2026-12-11T13:06:10.285721Z"
     },
     {
       "hour": "2026-12-09T22:00:00Z",
-      "status": "unavailable",
-      "error": "HTTP Error 404: Not Found",
-      "source_url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_RT/ICDR/0.25deg-HLY/CMORPH_V0.x_ADJ_0.25deg-HLY_2026120922.nc"
+      "status": "cached",
+      "path": "/home/runner/work/weather-forecast/weather-forecast/outputs/observations/cmorph/20261209T22.json",
+      "fetched_at": "2026-12-11T13:06:10.288773Z"
     },
     {
       "hour": "2026-12-09T23:00:00Z",
-      "status": "unavailable",
-      "error": "HTTP Error 404: Not Found",
-      "source_url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_RT/ICDR/0.25deg-HLY/CMORPH_V0.x_ADJ_0.25deg-HLY_2026120923.nc"
+      "status": "cached",
+      "path": "/home/runner/work/weather-forecast/weather-forecast/outputs/observations/cmorph/20261209T23.json",
+      "fetched_at": "2026-12-11T13:06:11.300863Z"
     },
     {
       "hour": "2026-12-10T00:00:00Z",
-      "status": "unavailable",
-      "error": "HTTP Error 404: Not Found",
-      "source_url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_RT/ICDR/0.25deg-HLY/CMORPH_V0.x_ADJ_0.25deg-HLY_2026121000.nc"
+      "status": "cached",
+      "path": "/home/runner/work/weather-forecast/weather-forecast/outputs/observations/cmorph/20261210T00.json",
+      "fetched_at": "2026-12-11T13:06:11.260734Z"
     },
     {
       "hour": "2026-12-10T01:00:00Z",
-      "status": "unavailable",
-      "error": "HTTP Error 404: Not Found",
-      "source_url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_RT/ICDR/0.25deg-HLY/CMORPH_V0.x_ADJ_0.25deg-HLY_2026121001.nc"
+      "status": "cached",
+      "path": "/home/runner/work/weather-forecast/weather-forecast/outputs/observations/cmorph/20261210T01.json",
+      "fetched_at": "2026-12-11T13:06:11.275422Z"
     },
     {
       "hour": "2026-12-10T02:00:00Z",
@@ -2007,7 +1881,7 @@
     {
       "hour": "2026-12-10T13:00:00Z",
       "status": "unavailable",
-      "error": "<urlopen error timed out>",
+      "error": "HTTP Error 404: Not Found",
       "source_url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_RT/ICDR/0.25deg-HLY/CMORPH_V0.x_ADJ_0.25deg-HLY_2026121013.nc"
     },
     {
@@ -2021,6 +1895,132 @@
       "status": "unavailable",
       "error": "HTTP Error 404: Not Found",
       "source_url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_RT/ICDR/0.25deg-HLY/CMORPH_V0.x_ADJ_0.25deg-HLY_2026121015.nc"
+    },
+    {
+      "hour": "2026-12-10T16:00:00Z",
+      "status": "unavailable",
+      "error": "HTTP Error 404: Not Found",
+      "source_url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_RT/ICDR/0.25deg-HLY/CMORPH_V0.x_ADJ_0.25deg-HLY_2026121016.nc"
+    },
+    {
+      "hour": "2026-12-10T17:00:00Z",
+      "status": "unavailable",
+      "error": "HTTP Error 404: Not Found",
+      "source_url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_RT/ICDR/0.25deg-HLY/CMORPH_V0.x_ADJ_0.25deg-HLY_2026121017.nc"
+    },
+    {
+      "hour": "2026-12-10T18:00:00Z",
+      "status": "unavailable",
+      "error": "HTTP Error 404: Not Found",
+      "source_url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_RT/ICDR/0.25deg-HLY/CMORPH_V0.x_ADJ_0.25deg-HLY_2026121018.nc"
+    },
+    {
+      "hour": "2026-12-10T19:00:00Z",
+      "status": "unavailable",
+      "error": "HTTP Error 404: Not Found",
+      "source_url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_RT/ICDR/0.25deg-HLY/CMORPH_V0.x_ADJ_0.25deg-HLY_2026121019.nc"
+    },
+    {
+      "hour": "2026-12-10T20:00:00Z",
+      "status": "unavailable",
+      "error": "HTTP Error 404: Not Found",
+      "source_url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_RT/ICDR/0.25deg-HLY/CMORPH_V0.x_ADJ_0.25deg-HLY_2026121020.nc"
+    },
+    {
+      "hour": "2026-12-10T21:00:00Z",
+      "status": "unavailable",
+      "error": "HTTP Error 404: Not Found",
+      "source_url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_RT/ICDR/0.25deg-HLY/CMORPH_V0.x_ADJ_0.25deg-HLY_2026121021.nc"
+    },
+    {
+      "hour": "2026-12-10T22:00:00Z",
+      "status": "unavailable",
+      "error": "HTTP Error 404: Not Found",
+      "source_url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_RT/ICDR/0.25deg-HLY/CMORPH_V0.x_ADJ_0.25deg-HLY_2026121022.nc"
+    },
+    {
+      "hour": "2026-12-10T23:00:00Z",
+      "status": "unavailable",
+      "error": "HTTP Error 404: Not Found",
+      "source_url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_RT/ICDR/0.25deg-HLY/CMORPH_V0.x_ADJ_0.25deg-HLY_2026121023.nc"
+    },
+    {
+      "hour": "2026-12-11T00:00:00Z",
+      "status": "unavailable",
+      "error": "HTTP Error 404: Not Found",
+      "source_url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_RT/ICDR/0.25deg-HLY/CMORPH_V0.x_ADJ_0.25deg-HLY_2026121100.nc"
+    },
+    {
+      "hour": "2026-12-11T01:00:00Z",
+      "status": "unavailable",
+      "error": "HTTP Error 404: Not Found",
+      "source_url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_RT/ICDR/0.25deg-HLY/CMORPH_V0.x_ADJ_0.25deg-HLY_2026121101.nc"
+    },
+    {
+      "hour": "2026-12-11T02:00:00Z",
+      "status": "unavailable",
+      "error": "HTTP Error 404: Not Found",
+      "source_url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_RT/ICDR/0.25deg-HLY/CMORPH_V0.x_ADJ_0.25deg-HLY_2026121102.nc"
+    },
+    {
+      "hour": "2026-12-11T03:00:00Z",
+      "status": "unavailable",
+      "error": "HTTP Error 404: Not Found",
+      "source_url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_RT/ICDR/0.25deg-HLY/CMORPH_V0.x_ADJ_0.25deg-HLY_2026121103.nc"
+    },
+    {
+      "hour": "2026-12-11T04:00:00Z",
+      "status": "unavailable",
+      "error": "HTTP Error 404: Not Found",
+      "source_url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_RT/ICDR/0.25deg-HLY/CMORPH_V0.x_ADJ_0.25deg-HLY_2026121104.nc"
+    },
+    {
+      "hour": "2026-12-11T05:00:00Z",
+      "status": "unavailable",
+      "error": "HTTP Error 404: Not Found",
+      "source_url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_RT/ICDR/0.25deg-HLY/CMORPH_V0.x_ADJ_0.25deg-HLY_2026121105.nc"
+    },
+    {
+      "hour": "2026-12-11T06:00:00Z",
+      "status": "unavailable",
+      "error": "HTTP Error 404: Not Found",
+      "source_url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_RT/ICDR/0.25deg-HLY/CMORPH_V0.x_ADJ_0.25deg-HLY_2026121106.nc"
+    },
+    {
+      "hour": "2026-12-11T07:00:00Z",
+      "status": "unavailable",
+      "error": "HTTP Error 404: Not Found",
+      "source_url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_RT/ICDR/0.25deg-HLY/CMORPH_V0.x_ADJ_0.25deg-HLY_2026121107.nc"
+    },
+    {
+      "hour": "2026-12-11T08:00:00Z",
+      "status": "unavailable",
+      "error": "HTTP Error 404: Not Found",
+      "source_url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_RT/ICDR/0.25deg-HLY/CMORPH_V0.x_ADJ_0.25deg-HLY_2026121108.nc"
+    },
+    {
+      "hour": "2026-12-11T09:00:00Z",
+      "status": "unavailable",
+      "error": "HTTP Error 404: Not Found",
+      "source_url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_RT/ICDR/0.25deg-HLY/CMORPH_V0.x_ADJ_0.25deg-HLY_2026121109.nc"
+    },
+    {
+      "hour": "2026-12-11T10:00:00Z",
+      "status": "unavailable",
+      "error": "HTTP Error 404: Not Found",
+      "source_url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_RT/ICDR/0.25deg-HLY/CMORPH_V0.x_ADJ_0.25deg-HLY_2026121110.nc"
+    },
+    {
+      "hour": "2026-12-11T11:00:00Z",
+      "status": "unavailable",
+      "error": "HTTP Error 404: Not Found",
+      "source_url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_RT/ICDR/0.25deg-HLY/CMORPH_V0.x_ADJ_0.25deg-HLY_2026121111.nc"
+    },
+    {
+      "hour": "2026-12-11T12:00:00Z",
+      "status": "unavailable",
+      "error": "HTTP Error 404: Not Found",
+      "source_url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_RT/ICDR/0.25deg-HLY/CMORPH_V0.x_ADJ_0.25deg-HLY_2026121112.nc"
     }
   ]
 }

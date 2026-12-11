@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T23:18:30.143136+07:00",
+  "generated_at": "2026-12-11T20:07:08.578624+07:00",
   "location_slug": "dago",
   "location_name": "Dago, Bandung",
   "matched_cases": 0,
@@ -90,7 +90,7 @@
   ],
   "probabilistic_verification": {
     "schema": "langit-probabilistic-verification-1",
-    "generated_at": "2026-12-10T23:18:30.290871+07:00",
+    "generated_at": "2026-12-11T20:07:08.727531+07:00",
     "status": "insufficient_matching_observations",
     "nominal_interval_coverage": 0.8,
     "calibration_status": "NOT_CERTIFIED",
@@ -104,8 +104,8 @@
       "wind_kmh": 5
     },
     "rejected": {
-      "not_pre_event": 2535,
-      "missing_qc_observation": 8913,
+      "not_pre_event": 2524,
+      "missing_qc_observation": 8996,
       "rain_interval_mismatch": 0,
       "unknown_observation_location": 0,
       "observation_outside_local_radius": 0
@@ -115,17 +115,17 @@
   "activity_verification": {
     "activities": {
       "motor": {
-        "recommended_windows": 104,
+        "recommended_windows": 105,
         "evaluated_windows": 0,
         "disrupted_windows": 0,
-        "unknown_windows": 104,
+        "unknown_windows": 105,
         "disruption_rate": null
       },
       "walking": {
-        "recommended_windows": 84,
+        "recommended_windows": 85,
         "evaluated_windows": 0,
         "disrupted_windows": 0,
-        "unknown_windows": 84,
+        "unknown_windows": 85,
         "disruption_rate": null
       },
       "sport": {
@@ -150,10 +150,10 @@
         "disruption_rate": null
       },
       "photography": {
-        "recommended_windows": 70,
+        "recommended_windows": 71,
         "evaluated_windows": 0,
         "disrupted_windows": 0,
-        "unknown_windows": 70,
+        "unknown_windows": 71,
         "disruption_rate": null
       }
     },
