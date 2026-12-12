@@ -1,0 +1,173 @@
+{
+  "schema_version": "LANGIT.satellite-verification.v1",
+  "generated_at": "2026-12-12T02:30:03.180544Z",
+  "location_slug": "jatinangor",
+  "reference_type": "satellite_gauge_precipitation_estimate",
+  "reference_product": "NOAA CPC CMORPH ICDR ADJ",
+  "grid_resolution_degrees": 0.25,
+  "rain_interval_minutes": 60,
+  "event_threshold_mm": 0.1,
+  "forecast_method": "family_balanced_real_member_empirical_distribution",
+  "forecast_selection": "Earliest eligible issue in each valid-hour/lead bin; issue precedes valid time by at least one hour",
+  "scope": "raw native ensemble rainfall; statistics measure agreement with a grid-cell satellite/gauge estimate",
+  "station_source_status": "no_station_measurements",
+  "automatic_station_measurement_rows": 0,
+  "station_calibration_changed": false,
+  "local_station_skill_status": "NOT_ESTABLISHED_BY_THIS_REPORT",
+  "archive_documents": 483,
+  "candidate_rows": 11592,
+  "rejected_rows_by_reason": {
+    "missing_reference_hour": 3042,
+    "not_pre_event": 1734,
+    "probability_member_mismatch": 1204,
+    "not_usable_native_ensemble": 24
+  },
+  "all_leads": {
+    "cases": 2310,
+    "unique_valid_hours": 962,
+    "unique_dates_utc": 47,
+    "mae_mm": 0.524008701551909,
+    "rmse_mm": 1.2949380905760035,
+    "bias_mm": -0.04899168791266234,
+    "brier_score": 0.14659439384603562,
+    "crps_mm": 0.3477815308491009,
+    "observed_event_frequency": 0.23939393939393938,
+    "period_start": "2026-10-23T01:00:00Z",
+    "period_end": "2026-12-09T08:00:00Z"
+  },
+  "by_lead": {
+    "1-24h": {
+      "cases": 864,
+      "unique_valid_hours": 864,
+      "unique_dates_utc": 45,
+      "mae_mm": 0.49680931051158594,
+      "rmse_mm": 1.2364724014558182,
+      "bias_mm": -0.00544822517546397,
+      "brier_score": 0.13879110767752587,
+      "crps_mm": 0.3222339952158151,
+      "observed_event_frequency": 0.2152777777777778,
+      "period_start": "2026-10-23T01:00:00Z",
+      "period_end": "2026-12-08T00:00:00Z"
+    },
+    "24-48h": {
+      "cases": 872,
+      "unique_valid_hours": 872,
+      "unique_dates_utc": 41,
+      "mae_mm": 0.49788987654194006,
+      "rmse_mm": 1.265636480509248,
+      "bias_mm": -0.05730897543666724,
+      "brier_score": 0.13890199930379815,
+      "crps_mm": 0.32773763099973896,
+      "observed_event_frequency": 0.22362385321100917,
+      "period_start": "2026-10-23T01:00:00Z",
+      "period_end": "2026-12-09T08:00:00Z"
+    },
+    "48h+": {
+      "cases": 574,
+      "unique_valid_hours": 574,
+      "unique_dates_utc": 39,
+      "mae_mm": 0.6046287176974352,
+      "rmse_mm": 1.4190209452070364,
+      "bias_mm": -0.10189913927852841,
+      "brier_score": 0.17002611386419497,
+      "crps_mm": 0.4166863243261088,
+      "observed_event_frequency": 0.29965156794425085,
+      "period_start": "2026-10-23T01:00:00Z",
+      "period_end": "2026-11-30T16:00:00Z"
+    }
+  },
+  "reliability": [
+    {
+      "lower_percent": 0,
+      "upper_percent": 10,
+      "cases": 709,
+      "mean_probability_pct": 2.932831398479892,
+      "reference_frequency_pct": 3.8081805359661494
+    },
+    {
+      "lower_percent": 10,
+      "upper_percent": 20,
+      "cases": 265,
+      "mean_probability_pct": 15.06725626343051,
+      "reference_frequency_pct": 9.433962264150944
+    },
+    {
+      "lower_percent": 20,
+      "upper_percent": 30,
+      "cases": 219,
+      "mean_probability_pct": 25.087404942828513,
+      "reference_frequency_pct": 15.068493150684931
+    },
+    {
+      "lower_percent": 30,
+      "upper_percent": 40,
+      "cases": 194,
+      "mean_probability_pct": 34.64295402231395,
+      "reference_frequency_pct": 14.43298969072165
+    },
+    {
+      "lower_percent": 40,
+      "upper_percent": 50,
+      "cases": 148,
+      "mean_probability_pct": 45.0617915867306,
+      "reference_frequency_pct": 18.243243243243242
+    },
+    {
+      "lower_percent": 50,
+      "upper_percent": 60,
+      "cases": 177,
+      "mean_probability_pct": 55.24840829959346,
+      "reference_frequency_pct": 27.11864406779661
+    },
+    {
+      "lower_percent": 60,
+      "upper_percent": 70,
+      "cases": 179,
+      "mean_probability_pct": 64.89683355771575,
+      "reference_frequency_pct": 47.486033519553075
+    },
+    {
+      "lower_percent": 70,
+      "upper_percent": 80,
+      "cases": 230,
+      "mean_probability_pct": 74.82607503964654,
+      "reference_frequency_pct": 58.26086956521739
+    },
+    {
+      "lower_percent": 80,
+      "upper_percent": 90,
+      "cases": 133,
+      "mean_probability_pct": 83.65860571732938,
+      "reference_frequency_pct": 75.18796992481202
+    },
+    {
+      "lower_percent": 90,
+      "upper_percent": 100,
+      "cases": 56,
+      "mean_probability_pct": 93.05623324598658,
+      "reference_frequency_pct": 82.14285714285714
+    }
+  ],
+  "limitations": [
+    "Reference is an areal satellite/gauge estimate, not an on-campus gauge or radar",
+    "A 0.25-degree grid cannot establish campus-scale accuracy",
+    "Multiple lead bins share reference hours; cases are not independent observations",
+    "No weights, calibration, or hyperparameters are fitted using these results",
+    "Station temperature, humidity, and wind need actual measured data; model-filled station series remain excluded"
+  ],
+  "sources": [
+    "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_RT/ICDR/0.25deg-HLY/",
+    "https://www.ncei.noaa.gov/products/climate-data-records/precipitation-cmorph",
+    "https://dev.meteostat.net/quality.html"
+  ],
+  "reference_coverage": {
+    "requested_hours": 336,
+    "available_hours": 300,
+    "missing_hours": 36,
+    "missing_policy": "Missing source hours excluded; never replaced with zero"
+  },
+  "reference_cell": {
+    "cell_latitude": -6.875,
+    "cell_longitude": 107.875
+  }
+}
