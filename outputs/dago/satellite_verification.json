@@ -1,6 +1,6 @@
 {
   "schema_version": "LANGIT.satellite-verification.v1",
-  "generated_at": "2026-12-11T13:15:23.696870Z",
+  "generated_at": "2026-12-12T02:29:21.131525Z",
   "location_slug": "dago",
   "reference_type": "satellite_gauge_precipitation_estimate",
   "reference_product": "NOAA CPC CMORPH ICDR ADJ",
@@ -14,12 +14,12 @@
   "automatic_station_measurement_rows": 0,
   "station_calibration_changed": false,
   "local_station_skill_status": "NOT_ESTABLISHED_BY_THIS_REPORT",
-  "archive_documents": 480,
-  "candidate_rows": 11520,
+  "archive_documents": 483,
+  "candidate_rows": 11592,
   "rejected_rows_by_reason": {
-    "missing_reference_hour": 3030,
-    "not_pre_event": 1715,
-    "probability_member_mismatch": 1141,
+    "missing_reference_hour": 3042,
+    "not_pre_event": 1727,
+    "probability_member_mismatch": 1189,
     "not_usable_native_ensemble": 24
   },
   "all_leads": {
@@ -162,8 +162,8 @@
   ],
   "reference_coverage": {
     "requested_hours": 336,
-    "available_hours": 301,
-    "missing_hours": 35,
+    "available_hours": 300,
+    "missing_hours": 36,
     "missing_policy": "Missing source hours excluded; never replaced with zero"
   },
   "reference_cell": {
