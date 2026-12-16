@@ -1,5 +1,5 @@
 {
-  "issued_at": "2026-12-16T17:47:59.610910+07:00",
+  "issued_at": "2026-12-17T03:43:49.449107+07:00",
   "configured_sources": 9,
   "successful_sources": 9,
   "successful_live_sources": 9,
@@ -14,7 +14,7 @@
       "is_cached": false,
       "is_backup": false,
       "reason": "circuit_open",
-      "error": "circuit_open host=api.bmkg.go.id wait=10s",
+      "error": "circuit_open host=api.bmkg.go.id wait=12s",
       "model_identifier": "BMKG",
       "http_status": null,
       "points": 0
@@ -108,7 +108,7 @@
       "error": "",
       "model_identifier": "METNO",
       "http_status": 200,
-      "points": 24
+      "points": 23
     },
     {
       "source_id": "UKMO",
