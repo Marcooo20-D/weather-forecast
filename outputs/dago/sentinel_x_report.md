@@ -2,13 +2,13 @@
 
 - **Lokasi:** Dago, Bandung
 - **Mission:** safety_first
-- **Generated:** 2026-12-18T20:11:36.172976+07:00
+- **Generated:** 2026-12-19T00:16:50.868489+07:00
 - **Status operasional:** YELLOW
 
 > **Disclaimer:** Bukan informasi resmi BMKG. Untuk cuaca ekstrem, pantau peringatan dini BMKG dan kondisi setempat.
 
 ## Ringkasan
-Dago, Bandung: peluang hujan per jam tertinggi 95.2% sekitar 14:00. Rentang dengan risiko relatif lebih rendah: 08:00 · 09:00 · 10:00. Tetap pantau kondisi setempat.
+Dago, Bandung: data prakiraan belum lengkap atau sudah usang. Rekomendasi waktu aktivitas belum tersedia.
 
 ## Akuntabilitas & Verifikasi
 - Status kalibrasi: UNCALIBRATED
@@ -19,27 +19,27 @@ Dago, Bandung: peluang hujan per jam tertinggi 95.2% sekitar 14:00. Rentang deng
 ## Tabel Risiko Per Jam
 | Jam | Cuaca | Prob Hujan | Rain Threat | Failure Risk | Status | Rekomendasi |
 |---|---|---:|---:|---:|---|---|
-| 00:00 | Berawan | 36.2% | 39.8 | 23.6 | GREEN | Risiko relatif terkendali; aktivitas normal dapat dilakukan dengan pemantauan berkala. |
-| 01:00 | Berawan | 34.5% | 39.2 | 23.5 | GREEN | Risiko relatif terkendali; aktivitas normal dapat dilakukan dengan pemantauan berkala. |
-| 02:00 | Berawan | 28.2% | 35.8 | 22.6 | GREEN | Risiko relatif terkendali; aktivitas normal dapat dilakukan dengan pemantauan berkala. |
-| 03:00 | Berawan | 27.4% | 35.2 | 22.6 | GREEN | Risiko relatif terkendali; aktivitas normal dapat dilakukan dengan pemantauan berkala. |
-| 04:00 | Berawan | 27.4% | 36.1 | 26.3 | GREEN | Risiko relatif terkendali; aktivitas normal dapat dilakukan dengan pemantauan berkala. |
-| 05:00 | Berawan | 23.4% | 31.8 | 19.1 | GREEN | Risiko relatif terkendali; aktivitas normal dapat dilakukan dengan pemantauan berkala. |
-| 06:00 | Berawan | 23.4% | 31.7 | 18.2 | GREEN | Risiko relatif terkendali; aktivitas normal dapat dilakukan dengan pemantauan berkala. |
-| 07:00 | Berawan | 22.5% | 32.0 | 23.0 | GREEN | Window relatif baik untuk aktivitas luar ruang, tetapi tetap cek update menjelang siang. |
-| 08:00 | Hujan Ringan | 17.6% | 29.3 | 25.2 | GREEN | Window relatif baik untuk aktivitas luar ruang, tetapi tetap cek update menjelang siang. |
-| 09:00 | Hujan Ringan | 17.6% | 28.0 | 25.4 | GREEN | Window relatif baik untuk aktivitas luar ruang, tetapi tetap cek update menjelang siang. |
-| 10:00 | Hujan Ringan | 17.6% | 27.1 | 25.5 | GREEN | Window relatif baik untuk aktivitas luar ruang, tetapi tetap cek update menjelang siang. |
-| 11:00 | Berawan | 71.6% | 58.0 | 36.6 | YELLOW | Bawa payung/jas hujan dan gunakan interpretasi konservatif, terutama jika keluar setelah siang. |
-| 12:00 | Berawan | 71.6% | 59.0 | 36.7 | YELLOW | Bawa payung/jas hujan dan gunakan interpretasi konservatif, terutama jika keluar setelah siang. |
-| 13:00 | Berawan | 71.6% | 59.9 | 36.9 | YELLOW | Bawa payung/jas hujan dan gunakan interpretasi konservatif, terutama jika keluar setelah siang. |
-| 14:00 | Hujan Lebat | 95.2% | 76.2 | 45.6 | YELLOW | Bawa payung/jas hujan dan gunakan interpretasi konservatif, terutama jika keluar setelah siang. |
-| 15:00 | Hujan Lebat | 95.2% | 76.0 | 41.3 | YELLOW | Bawa payung/jas hujan dan gunakan interpretasi konservatif, terutama jika keluar setelah siang. |
-| 16:00 | Hujan Sedang | 95.2% | 77.0 | 42.7 | YELLOW | Bawa payung/jas hujan dan gunakan interpretasi konservatif, terutama jika keluar setelah siang. |
-| 17:00 | Hujan Lebat | 91.7% | 74.6 | 41.8 | YELLOW | Bawa payung/jas hujan dan gunakan interpretasi konservatif, terutama jika keluar setelah siang. |
-| 18:00 | Hujan Ringan | 91.7% | 74.9 | 43.1 | YELLOW | Bawa payung/jas hujan dan gunakan interpretasi konservatif, terutama jika keluar setelah siang. |
-| 19:00 | Hujan Sedang | 91.7% | 75.0 | 44.4 | YELLOW | Bawa payung/jas hujan dan gunakan interpretasi konservatif, terutama jika keluar setelah siang. |
-| 20:00 | Berawan | 65.6% | 58.7 | 34.8 | YELLOW | Bawa payung/jas hujan dan gunakan interpretasi konservatif, terutama jika keluar setelah siang. |
-| 21:00 | Berawan | 65.6% | 58.7 | 34.9 | YELLOW | Bawa payung/jas hujan dan gunakan interpretasi konservatif, terutama jika keluar setelah siang. |
-| 22:00 | Berawan | 65.6% | 58.2 | 31.5 | YELLOW | Bawa payung/jas hujan dan gunakan interpretasi konservatif, terutama jika keluar setelah siang. |
-| 23:00 | Berawan | 47.8% | 48.3 | 31.4 | GREEN | Bawa payung/jas hujan dan gunakan interpretasi konservatif, terutama jika keluar setelah siang. |
+| 00:00 | Hujan Ringan | 44.2% | 46.5 | 32.2 | GREEN | Bawa payung/jas hujan dan gunakan interpretasi konservatif, terutama jika keluar setelah siang. |
+| 01:00 | Berawan | 44.2% | 45.6 | 28.8 | GREEN | Bawa payung/jas hujan dan gunakan interpretasi konservatif, terutama jika keluar setelah siang. |
+| 02:00 | Berawan | 36.6% | 40.9 | 25.5 | GREEN | Risiko relatif terkendali; aktivitas normal dapat dilakukan dengan pemantauan berkala. |
+| 03:00 | Berawan | 36.6% | 40.1 | 22.2 | GREEN | Risiko relatif terkendali; aktivitas normal dapat dilakukan dengan pemantauan berkala. |
+| 04:00 | Berawan | 36.6% | 40.5 | 23.9 | GREEN | Risiko relatif terkendali; aktivitas normal dapat dilakukan dengan pemantauan berkala. |
+| 05:00 | Berawan | 38.2% | 40.9 | 22.2 | GREEN | Risiko relatif terkendali; aktivitas normal dapat dilakukan dengan pemantauan berkala. |
+| 06:00 | Berawan | 38.2% | 40.9 | 22.3 | GREEN | Risiko relatif terkendali; aktivitas normal dapat dilakukan dengan pemantauan berkala. |
+| 07:00 | Berawan | 38.2% | 41.9 | 27.4 | GREEN | Window relatif baik untuk aktivitas luar ruang, tetapi tetap cek update menjelang siang. |
+| 08:00 | Berawan | 53.3% | 50.9 | 33.0 | GREEN | Bawa payung/jas hujan dan gunakan interpretasi konservatif, terutama jika keluar setelah siang. |
+| 09:00 | Berawan | 53.3% | 50.0 | 33.1 | GREEN | Bawa payung/jas hujan dan gunakan interpretasi konservatif, terutama jika keluar setelah siang. |
+| 10:00 | Hujan Ringan | 53.3% | 49.1 | 34.0 | GREEN | Bawa payung/jas hujan dan gunakan interpretasi konservatif, terutama jika keluar setelah siang. |
+| 11:00 | Hujan Ringan | 76.4% | 64.9 | 39.2 | YELLOW | Bawa payung/jas hujan dan gunakan interpretasi konservatif, terutama jika keluar setelah siang. |
+| 12:00 | Hujan Ringan | 76.4% | 64.3 | 35.3 | YELLOW | Bawa payung/jas hujan dan gunakan interpretasi konservatif, terutama jika keluar setelah siang. |
+| 13:00 | Hujan Ringan | 76.4% | 65.0 | 38.0 | YELLOW | Bawa payung/jas hujan dan gunakan interpretasi konservatif, terutama jika keluar setelah siang. |
+| 14:00 | Hujan Ringan | 83.0% | 67.4 | 37.8 | YELLOW | Bawa payung/jas hujan dan gunakan interpretasi konservatif, terutama jika keluar setelah siang. |
+| 15:00 | Hujan Ringan | 83.0% | 67.5 | 38.2 | YELLOW | Bawa payung/jas hujan dan gunakan interpretasi konservatif, terutama jika keluar setelah siang. |
+| 16:00 | Hujan Ringan | 83.0% | 68.3 | 39.1 | YELLOW | Bawa payung/jas hujan dan gunakan interpretasi konservatif, terutama jika keluar setelah siang. |
+| 17:00 | Hujan Ringan | 76.2% | 63.7 | 35.4 | YELLOW | Bawa payung/jas hujan dan gunakan interpretasi konservatif, terutama jika keluar setelah siang. |
+| 18:00 | Hujan Ringan | 76.2% | 62.9 | 31.9 | YELLOW | Bawa payung/jas hujan dan gunakan interpretasi konservatif, terutama jika keluar setelah siang. |
+| 19:00 | Hujan Ringan | 76.2% | 64.1 | 35.5 | YELLOW | Bawa payung/jas hujan dan gunakan interpretasi konservatif, terutama jika keluar setelah siang. |
+| 20:00 | Hujan Ringan | 43.6% | 46.5 | 32.2 | GREEN | Bawa payung/jas hujan dan gunakan interpretasi konservatif, terutama jika keluar setelah siang. |
+| 21:00 | Hujan Ringan | 43.6% | 46.6 | 32.6 | GREEN | Bawa payung/jas hujan dan gunakan interpretasi konservatif, terutama jika keluar setelah siang. |
+| 22:00 | Hujan Ringan | 43.6% | 46.7 | 33.6 | GREEN | Bawa payung/jas hujan dan gunakan interpretasi konservatif, terutama jika keluar setelah siang. |
+| 23:00 | Hujan Ringan | 32.5% | 38.5 | 29.4 | GREEN | Risiko relatif terkendali; aktivitas normal dapat dilakukan dengan pemantauan berkala. |
