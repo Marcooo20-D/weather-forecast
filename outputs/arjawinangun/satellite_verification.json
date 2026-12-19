@@ -1,6 +1,6 @@
 {
   "schema_version": "LANGIT.satellite-verification.v1",
-  "generated_at": "2026-12-19T10:01:17.279611Z",
+  "generated_at": "2026-12-19T15:32:51.945759Z",
   "location_slug": "arjawinangun",
   "reference_type": "satellite_gauge_precipitation_estimate",
   "reference_product": "NOAA CPC CMORPH ICDR ADJ",
@@ -14,40 +14,40 @@
   "automatic_station_measurement_rows": 0,
   "station_calibration_changed": false,
   "local_station_skill_status": "NOT_ESTABLISHED_BY_THIS_REPORT",
-  "archive_documents": 531,
-  "candidate_rows": 12744,
+  "archive_documents": 534,
+  "candidate_rows": 12816,
   "rejected_rows_by_reason": {
-    "missing_reference_hour": 3204,
-    "not_pre_event": 1966,
-    "probability_member_mismatch": 1983,
+    "missing_reference_hour": 3214,
+    "not_pre_event": 1980,
+    "probability_member_mismatch": 2029,
     "not_usable_native_ensemble": 24
   },
   "all_leads": {
-    "cases": 2305,
-    "unique_valid_hours": 954,
-    "unique_dates_utc": 47,
-    "mae_mm": 0.2870633595088335,
-    "rmse_mm": 0.8724840962488845,
-    "bias_mm": 0.06267559679348791,
-    "brier_score": 0.1236112011082819,
-    "crps_mm": 0.16419664002627193,
-    "observed_event_frequency": 0.1279826464208243,
+    "cases": 2307,
+    "unique_valid_hours": 956,
+    "unique_dates_utc": 48,
+    "mae_mm": 0.28811705403895155,
+    "rmse_mm": 0.874201248273798,
+    "bias_mm": 0.06140649871888753,
+    "brier_score": 0.12380954423692664,
+    "crps_mm": 0.16528623773596882,
+    "observed_event_frequency": 0.1283051582141309,
     "period_start": "2026-10-23T01:00:00Z",
-    "period_end": "2026-12-17T14:00:00Z"
+    "period_end": "2026-12-18T18:00:00Z"
   },
   "by_lead": {
     "1-24h": {
-      "cases": 851,
-      "unique_valid_hours": 851,
-      "unique_dates_utc": 43,
-      "mae_mm": 0.27744621821323046,
-      "rmse_mm": 0.8472027084288498,
-      "bias_mm": 0.0716670008546256,
-      "brier_score": 0.11540626666506673,
-      "crps_mm": 0.1563125503298379,
-      "observed_event_frequency": 0.1245593419506463,
+      "cases": 853,
+      "unique_valid_hours": 853,
+      "unique_dates_utc": 44,
+      "mae_mm": 0.2803185600228126,
+      "rmse_mm": 0.8520365337101775,
+      "bias_mm": 0.0682135517734704,
+      "brier_score": 0.11596193778660234,
+      "crps_mm": 0.1592779314501938,
+      "observed_event_frequency": 0.1254396248534584,
       "period_start": "2026-10-23T01:00:00Z",
-      "period_end": "2026-12-17T14:00:00Z"
+      "period_end": "2026-12-18T18:00:00Z"
     },
     "24-48h": {
       "cases": 878,
@@ -87,9 +87,9 @@
     {
       "lower_percent": 10,
       "upper_percent": 20,
-      "cases": 354,
-      "mean_probability_pct": 14.177147470372635,
-      "reference_frequency_pct": 5.367231638418079
+      "cases": 356,
+      "mean_probability_pct": 14.198624169977283,
+      "reference_frequency_pct": 5.617977528089888
     },
     {
       "lower_percent": 20,
