@@ -1,6 +1,6 @@
 {
   "schema_version": "LANGIT.satellite-verification.v1",
-  "generated_at": "2026-12-19T15:32:08.534419Z",
+  "generated_at": "2026-12-20T03:18:49.554281Z",
   "location_slug": "jatinangor",
   "reference_type": "satellite_gauge_precipitation_estimate",
   "reference_product": "NOAA CPC CMORPH ICDR ADJ",
@@ -14,26 +14,26 @@
   "automatic_station_measurement_rows": 0,
   "station_calibration_changed": false,
   "local_station_skill_status": "NOT_ESTABLISHED_BY_THIS_REPORT",
-  "archive_documents": 534,
-  "candidate_rows": 12816,
+  "archive_documents": 537,
+  "candidate_rows": 12888,
   "rejected_rows_by_reason": {
-    "missing_reference_hour": 3214,
-    "not_pre_event": 1968,
-    "probability_member_mismatch": 1993,
+    "missing_reference_hour": 3165,
+    "not_pre_event": 1998,
+    "probability_member_mismatch": 2081,
     "not_usable_native_ensemble": 24
   },
   "all_leads": {
-    "cases": 2338,
-    "unique_valid_hours": 987,
-    "unique_dates_utc": 55,
-    "mae_mm": 0.5324439289217019,
-    "rmse_mm": 1.3042887376657055,
-    "bias_mm": -0.048515664866448524,
-    "brier_score": 0.14593552172127555,
-    "crps_mm": 0.35358939612354906,
-    "observed_event_frequency": 0.2446535500427716,
+    "cases": 2340,
+    "unique_valid_hours": 988,
+    "unique_dates_utc": 56,
+    "mae_mm": 0.5382578194675759,
+    "rmse_mm": 1.3212728254372499,
+    "bias_mm": -0.05474316931322451,
+    "brier_score": 0.14581212597621465,
+    "crps_mm": 0.3588879545152573,
+    "observed_event_frequency": 0.2452991452991453,
     "period_start": "2026-10-23T01:00:00Z",
-    "period_end": "2026-12-18T13:00:00Z"
+    "period_end": "2026-12-19T07:00:00Z"
   },
   "by_lead": {
     "1-24h": {
@@ -50,30 +50,30 @@
       "period_end": "2026-12-18T09:00:00Z"
     },
     "24-48h": {
-      "cases": 880,
-      "unique_valid_hours": 880,
-      "unique_dates_utc": 46,
-      "mae_mm": 0.5027028536863664,
-      "rmse_mm": 1.265204118101404,
-      "bias_mm": -0.05146718951196267,
-      "brier_score": 0.13792164021921818,
-      "crps_mm": 0.33013871411859574,
-      "observed_event_frequency": 0.23068181818181818,
+      "cases": 881,
+      "unique_valid_hours": 881,
+      "unique_dates_utc": 47,
+      "mae_mm": 0.510142813683563,
+      "rmse_mm": 1.2866458412918074,
+      "bias_mm": -0.05941933528007228,
+      "brier_score": 0.1377657984028513,
+      "crps_mm": 0.3368559744751653,
+      "observed_event_frequency": 0.23155505107832008,
       "period_start": "2026-10-23T01:00:00Z",
-      "period_end": "2026-12-18T13:00:00Z"
+      "period_end": "2026-12-19T07:00:00Z"
     },
     "48h+": {
-      "cases": 580,
-      "unique_valid_hours": 580,
-      "unique_dates_utc": 41,
-      "mae_mm": 0.6073388416738821,
-      "rmse_mm": 1.4144984130919962,
-      "bias_mm": -0.09188010643681309,
-      "brier_score": 0.17110235234146193,
-      "crps_mm": 0.41701406948470404,
-      "observed_event_frequency": 0.3017241379310345,
+      "cases": 581,
+      "unique_valid_hours": 581,
+      "unique_dates_utc": 42,
+      "mae_mm": 0.6193952018843781,
+      "rmse_mm": 1.4481343959424835,
+      "bias_mm": -0.1048236589626915,
+      "brier_score": 0.1708121589639379,
+      "crps_mm": 0.42809969129383196,
+      "observed_event_frequency": 0.3029259896729776,
       "period_start": "2026-10-23T01:00:00Z",
-      "period_end": "2026-12-14T06:00:00Z"
+      "period_end": "2026-12-19T07:00:00Z"
     }
   },
   "reliability": [
@@ -143,9 +143,9 @@
     {
       "lower_percent": 90,
       "upper_percent": 100,
-      "cases": 65,
-      "mean_probability_pct": 93.44075479654228,
-      "reference_frequency_pct": 84.61538461538461
+      "cases": 67,
+      "mean_probability_pct": 93.52461286231713,
+      "reference_frequency_pct": 85.07462686567165
     }
   ],
   "limitations": [
@@ -162,8 +162,8 @@
   ],
   "reference_coverage": {
     "requested_hours": 336,
-    "available_hours": 317,
-    "missing_hours": 19,
+    "available_hours": 316,
+    "missing_hours": 20,
     "missing_policy": "Missing source hours excluded; never replaced with zero"
   },
   "reference_cell": {
