@@ -1,6 +1,6 @@
 {
   "schema_version": "LANGIT.satellite-verification.v1",
-  "generated_at": "2026-12-20T03:18:49.554281Z",
+  "generated_at": "2026-12-20T10:05:42.671048Z",
   "location_slug": "jatinangor",
   "reference_type": "satellite_gauge_precipitation_estimate",
   "reference_product": "NOAA CPC CMORPH ICDR ADJ",
@@ -14,66 +14,66 @@
   "automatic_station_measurement_rows": 0,
   "station_calibration_changed": false,
   "local_station_skill_status": "NOT_ESTABLISHED_BY_THIS_REPORT",
-  "archive_documents": 537,
-  "candidate_rows": 12888,
+  "archive_documents": 540,
+  "candidate_rows": 12960,
   "rejected_rows_by_reason": {
-    "missing_reference_hour": 3165,
-    "not_pre_event": 1998,
-    "probability_member_mismatch": 2081,
+    "missing_reference_hour": 3160,
+    "not_pre_event": 2008,
+    "probability_member_mismatch": 2139,
     "not_usable_native_ensemble": 24
   },
   "all_leads": {
-    "cases": 2340,
-    "unique_valid_hours": 988,
+    "cases": 2347,
+    "unique_valid_hours": 992,
     "unique_dates_utc": 56,
-    "mae_mm": 0.5382578194675759,
-    "rmse_mm": 1.3212728254372499,
-    "bias_mm": -0.05474316931322451,
-    "brier_score": 0.14581212597621465,
-    "crps_mm": 0.3588879545152573,
-    "observed_event_frequency": 0.2452991452991453,
+    "mae_mm": 0.543772216809741,
+    "rmse_mm": 1.3272180854467381,
+    "bias_mm": -0.059982789141429765,
+    "brier_score": 0.1457022048505932,
+    "crps_mm": 0.36321134383511294,
+    "observed_event_frequency": 0.24669791222837664,
     "period_start": "2026-10-23T01:00:00Z",
-    "period_end": "2026-12-19T07:00:00Z"
+    "period_end": "2026-12-19T14:00:00Z"
   },
   "by_lead": {
     "1-24h": {
-      "cases": 878,
-      "unique_valid_hours": 878,
-      "unique_dates_utc": 52,
-      "mae_mm": 0.5127777521686616,
-      "rmse_mm": 1.2664469497583286,
-      "bias_mm": -0.016911202680954338,
-      "brier_score": 0.13734264468494572,
-      "crps_mm": 0.3351956485323065,
-      "observed_event_frequency": 0.22095671981776766,
+      "cases": 879,
+      "unique_valid_hours": 879,
+      "unique_dates_utc": 53,
+      "mae_mm": 0.5155351826437655,
+      "rmse_mm": 1.2695958594804317,
+      "bias_mm": -0.020232758923393462,
+      "brier_score": 0.1371863959424145,
+      "crps_mm": 0.3376046758724249,
+      "observed_event_frequency": 0.22184300341296928,
       "period_start": "2026-10-23T01:00:00Z",
-      "period_end": "2026-12-18T09:00:00Z"
+      "period_end": "2026-12-19T09:00:00Z"
     },
     "24-48h": {
-      "cases": 881,
-      "unique_valid_hours": 881,
+      "cases": 883,
+      "unique_valid_hours": 883,
       "unique_dates_utc": 47,
-      "mae_mm": 0.510142813683563,
-      "rmse_mm": 1.2866458412918074,
-      "bias_mm": -0.05941933528007228,
-      "brier_score": 0.1377657984028513,
-      "crps_mm": 0.3368559744751653,
-      "observed_event_frequency": 0.23155505107832008,
+      "mae_mm": 0.5150174791366388,
+      "rmse_mm": 1.2922181450877739,
+      "bias_mm": -0.06531489196396006,
+      "brier_score": 0.13745517371790714,
+      "crps_mm": 0.3410459564055797,
+      "observed_event_frequency": 0.2332955832389581,
       "period_start": "2026-10-23T01:00:00Z",
-      "period_end": "2026-12-19T07:00:00Z"
+      "period_end": "2026-12-19T09:00:00Z"
     },
     "48h+": {
-      "cases": 581,
-      "unique_valid_hours": 581,
+      "cases": 585,
+      "unique_valid_hours": 585,
       "unique_dates_utc": 42,
-      "mae_mm": 0.6193952018843781,
-      "rmse_mm": 1.4481343959424835,
-      "bias_mm": -0.1048236589626915,
-      "brier_score": 0.1708121589639379,
-      "crps_mm": 0.42809969129383196,
-      "observed_event_frequency": 0.3029259896729776,
+      "mae_mm": 0.6296026209075899,
+      "rmse_mm": 1.457643626267024,
+      "bias_mm": -0.11166147250785652,
+      "brier_score": 0.1709458365094836,
+      "crps_mm": 0.435143477577815,
+      "observed_event_frequency": 0.30427350427350425,
       "period_start": "2026-10-23T01:00:00Z",
-      "period_end": "2026-12-19T07:00:00Z"
+      "period_end": "2026-12-19T14:00:00Z"
     }
   },
   "reliability": [
@@ -122,9 +122,9 @@
     {
       "lower_percent": 60,
       "upper_percent": 70,
-      "cases": 181,
-      "mean_probability_pct": 64.88416136370785,
-      "reference_frequency_pct": 48.06629834254144
+      "cases": 183,
+      "mean_probability_pct": 64.84717599361268,
+      "reference_frequency_pct": 47.540983606557376
     },
     {
       "lower_percent": 70,
@@ -143,9 +143,9 @@
     {
       "lower_percent": 90,
       "upper_percent": 100,
-      "cases": 67,
-      "mean_probability_pct": 93.52461286231713,
-      "reference_frequency_pct": 85.07462686567165
+      "cases": 72,
+      "mean_probability_pct": 93.76595919132289,
+      "reference_frequency_pct": 86.11111111111111
     }
   ],
   "limitations": [
@@ -162,8 +162,8 @@
   ],
   "reference_coverage": {
     "requested_hours": 336,
-    "available_hours": 316,
-    "missing_hours": 20,
+    "available_hours": 317,
+    "missing_hours": 19,
     "missing_policy": "Missing source hours excluded; never replaced with zero"
   },
   "reference_cell": {
