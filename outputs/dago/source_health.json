@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-21T10:31:56.837548+07:00",
+  "generated_at": "2026-12-21T18:31:57.137249+07:00",
   "sources": {
     "BMKG": {
       "ema_success": 0.0001,
       "ema_completeness": 0.0001,
-      "consecutive_failures": 69,
+      "consecutive_failures": 72,
       "last_error": "circuit_open host=api.bmkg.go.id wait=11s",
       "last_run_date": "2026-12-23",
       "last_live_fetch_success": false,
@@ -49,7 +49,7 @@
     "KMA": {
       "ema_success": 0.0001,
       "ema_completeness": 0.0001,
-      "consecutive_failures": 546,
+      "consecutive_failures": 549,
       "last_error": "API returned timestamps but all requested weather values are null; source not counted as successful.",
       "last_run_date": "2026-12-23",
       "last_live_fetch_success": false,
@@ -66,7 +66,7 @@
     },
     "METNO": {
       "ema_success": 0.9999,
-      "ema_completeness": 0.8914,
+      "ema_completeness": 0.8593,
       "consecutive_failures": 0,
       "last_error": "",
       "last_run_date": "2026-12-23",
