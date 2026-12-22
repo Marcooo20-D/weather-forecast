@@ -1,6 +1,6 @@
 {
   "schema_version": "LANGIT.satellite-verification.v1",
-  "generated_at": "2026-12-22T05:20:08.114448Z",
+  "generated_at": "2026-12-22T13:35:50.623730Z",
   "location_slug": "arjawinangun",
   "reference_type": "satellite_gauge_precipitation_estimate",
   "reference_product": "NOAA CPC CMORPH ICDR ADJ",
@@ -14,12 +14,12 @@
   "automatic_station_measurement_rows": 0,
   "station_calibration_changed": false,
   "local_station_skill_status": "NOT_ESTABLISHED_BY_THIS_REPORT",
-  "archive_documents": 558,
-  "candidate_rows": 13392,
+  "archive_documents": 561,
+  "candidate_rows": 13464,
   "rejected_rows_by_reason": {
-    "missing_reference_hour": 3160,
-    "not_pre_event": 2123,
-    "probability_member_mismatch": 2506,
+    "missing_reference_hour": 3144,
+    "not_pre_event": 2137,
+    "probability_member_mismatch": 2580,
     "not_usable_native_ensemble": 24
   },
   "all_leads": {
@@ -162,8 +162,8 @@
   ],
   "reference_coverage": {
     "requested_hours": 336,
-    "available_hours": 316,
-    "missing_hours": 20,
+    "available_hours": 317,
+    "missing_hours": 19,
     "missing_policy": "Missing source hours excluded; never replaced with zero"
   },
   "reference_cell": {
