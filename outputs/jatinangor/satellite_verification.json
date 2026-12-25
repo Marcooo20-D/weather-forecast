@@ -1,6 +1,6 @@
 {
   "schema_version": "LANGIT.satellite-verification.v1",
-  "generated_at": "2026-12-24T13:16:01.335172Z",
+  "generated_at": "2026-12-25T04:21:35.698948Z",
   "location_slug": "jatinangor",
   "reference_type": "satellite_gauge_precipitation_estimate",
   "reference_product": "NOAA CPC CMORPH ICDR ADJ",
@@ -14,53 +14,53 @@
   "automatic_station_measurement_rows": 0,
   "station_calibration_changed": false,
   "local_station_skill_status": "NOT_ESTABLISHED_BY_THIS_REPORT",
-  "archive_documents": 573,
-  "candidate_rows": 13752,
+  "archive_documents": 576,
+  "candidate_rows": 13824,
   "rejected_rows_by_reason": {
-    "missing_reference_hour": 3035,
-    "not_pre_event": 2196,
-    "probability_member_mismatch": 2840,
+    "missing_reference_hour": 3002,
+    "not_pre_event": 2223,
+    "probability_member_mismatch": 2916,
     "not_usable_native_ensemble": 24
   },
   "all_leads": {
-    "cases": 2364,
-    "unique_valid_hours": 1008,
-    "unique_dates_utc": 60,
-    "mae_mm": 0.556166371717732,
-    "rmse_mm": 1.380392111731225,
-    "bias_mm": -0.07319778863741311,
-    "brier_score": 0.1448282570999756,
-    "crps_mm": 0.37444782451101627,
-    "observed_event_frequency": 0.24746192893401014,
+    "cases": 2366,
+    "unique_valid_hours": 1010,
+    "unique_dates_utc": 61,
+    "mae_mm": 0.5566583924184243,
+    "rmse_mm": 1.380232743456784,
+    "bias_mm": -0.07217376103870292,
+    "brier_score": 0.14473885240251153,
+    "crps_mm": 0.37458141953354,
+    "observed_event_frequency": 0.24809805579036348,
     "period_start": "2026-10-23T01:00:00Z",
-    "period_end": "2026-12-23T00:00:00Z"
+    "period_end": "2026-12-24T07:00:00Z"
   },
   "by_lead": {
     "1-24h": {
-      "cases": 891,
-      "unique_valid_hours": 891,
-      "unique_dates_utc": 57,
-      "mae_mm": 0.5180890692845892,
-      "rmse_mm": 1.2798415264064487,
-      "bias_mm": -0.029102591574905926,
-      "brier_score": 0.1353705578376906,
-      "crps_mm": 0.34056931019839026,
-      "observed_event_frequency": 0.22109988776655443,
+      "cases": 892,
+      "unique_valid_hours": 892,
+      "unique_dates_utc": 58,
+      "mae_mm": 0.5184489898388314,
+      "rmse_mm": 1.2794324621903554,
+      "bias_mm": -0.02812922745467782,
+      "brier_score": 0.13530357851276048,
+      "crps_mm": 0.34065520638957497,
+      "observed_event_frequency": 0.2219730941704036,
       "period_start": "2026-10-23T01:00:00Z",
-      "period_end": "2026-12-23T00:00:00Z"
+      "period_end": "2026-12-24T04:00:00Z"
     },
     "24-48h": {
-      "cases": 887,
-      "unique_valid_hours": 887,
-      "unique_dates_utc": 49,
-      "mae_mm": 0.5454735427656406,
-      "rmse_mm": 1.424985809857355,
-      "bias_mm": -0.09334225273122136,
-      "brier_score": 0.13684024057825478,
-      "crps_mm": 0.3685454571785715,
-      "observed_event_frequency": 0.23675310033821872,
+      "cases": 888,
+      "unique_valid_hours": 888,
+      "unique_dates_utc": 50,
+      "mae_mm": 0.5464778693138831,
+      "rmse_mm": 1.4249997546643753,
+      "bias_mm": -0.0916185390258879,
+      "brier_score": 0.13668895652354957,
+      "crps_mm": 0.36885992486145375,
+      "observed_event_frequency": 0.2376126126126126,
       "period_start": "2026-10-23T01:00:00Z",
-      "period_end": "2026-12-21T07:00:00Z"
+      "period_end": "2026-12-24T07:00:00Z"
     },
     "48h+": {
       "cases": 586,
@@ -129,9 +129,9 @@
     {
       "lower_percent": 70,
       "upper_percent": 80,
-      "cases": 234,
-      "mean_probability_pct": 74.80127033811412,
-      "reference_frequency_pct": 57.69230769230769
+      "cases": 235,
+      "mean_probability_pct": 74.79147769837746,
+      "reference_frequency_pct": 57.87234042553192
     },
     {
       "lower_percent": 80,
@@ -143,9 +143,9 @@
     {
       "lower_percent": 90,
       "upper_percent": 100,
-      "cases": 78,
-      "mean_probability_pct": 93.9890905355801,
-      "reference_frequency_pct": 87.17948717948718
+      "cases": 79,
+      "mean_probability_pct": 94.00188685791453,
+      "reference_frequency_pct": 87.34177215189874
     }
   ],
   "limitations": [
