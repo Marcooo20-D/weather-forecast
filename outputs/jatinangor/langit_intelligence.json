@@ -3,11 +3,11 @@
   "version": "LANGIT v61.1",
   "nowcast": {
     "window": "0–6 jam",
-    "status": "Waspada",
+    "status": "Perlu diperhatikan",
     "method": "model_forecast_subset",
     "summary": "Ringkasan model enam jam berikutnya. Belum menggunakan radar atau pengamatan nowcast.",
-    "peak_hour": "13:00",
-    "peak_probability": 89.8
+    "peak_hour": "19:00",
+    "peak_probability": 51.6
   },
   "microclimate": {
     "profile": "unknown",
@@ -37,10 +37,10 @@
         "verdict": "Aktif",
         "points": "24",
         "http_status": "200",
-        "latency_ms": "46",
+        "latency_ms": "31",
         "model_family": "CMA",
         "is_cached": false,
-        "original_fetched_at": "2026-12-26T11:04:40.068691+07:00",
+        "original_fetched_at": "2026-12-26T18:00:43.118028+07:00",
         "cache_age_hours": 0.0
       },
       {
@@ -48,10 +48,10 @@
         "verdict": "Aktif",
         "points": "24",
         "http_status": "200",
-        "latency_ms": "297",
+        "latency_ms": "205",
         "model_family": "ECMWF",
         "is_cached": false,
-        "original_fetched_at": "2026-12-26T11:04:40.020038+07:00",
+        "original_fetched_at": "2026-12-26T18:00:43.083475+07:00",
         "cache_age_hours": 0.0
       },
       {
@@ -59,10 +59,10 @@
         "verdict": "Aktif",
         "points": "24",
         "http_status": "200",
-        "latency_ms": "46",
+        "latency_ms": "31",
         "model_family": "GFS",
         "is_cached": false,
-        "original_fetched_at": "2026-12-26T11:04:40.265152+07:00",
+        "original_fetched_at": "2026-12-26T18:00:43.256308+07:00",
         "cache_age_hours": 0.0
       },
       {
@@ -73,7 +73,7 @@
         "latency_ms": "46",
         "model_family": "ICON",
         "is_cached": false,
-        "original_fetched_at": "2026-12-26T11:04:40.314139+07:00",
+        "original_fetched_at": "2026-12-26T18:00:43.305700+07:00",
         "cache_age_hours": 0.0
       },
       {
@@ -81,7 +81,7 @@
         "verdict": "Gagal / tidak tersedia",
         "points": "0",
         "http_status": "200",
-        "latency_ms": "46",
+        "latency_ms": "31",
         "model_family": "KMA",
         "is_cached": false,
         "original_fetched_at": "",
@@ -92,10 +92,10 @@
         "verdict": "Aktif",
         "points": "24",
         "http_status": "200",
-        "latency_ms": "46",
+        "latency_ms": "31",
         "model_family": "METEOFRANCE",
         "is_cached": false,
-        "original_fetched_at": "2026-12-26T11:04:40.117741+07:00",
+        "original_fetched_at": "2026-12-26T18:00:43.152274+07:00",
         "cache_age_hours": 0.0
       },
       {
@@ -103,10 +103,10 @@
         "verdict": "Aktif",
         "points": "24",
         "http_status": "200",
-        "latency_ms": "573",
+        "latency_ms": "807",
         "model_family": "ECMWF",
         "is_cached": false,
-        "original_fetched_at": "2026-12-26T11:04:40.795012+07:00",
+        "original_fetched_at": "2026-12-26T18:00:44.039914+07:00",
         "cache_age_hours": 0.0
       },
       {
@@ -114,10 +114,10 @@
         "verdict": "Aktif",
         "points": "24",
         "http_status": "200",
-        "latency_ms": "46",
+        "latency_ms": "32",
         "model_family": "UKMO",
         "is_cached": false,
-        "original_fetched_at": "2026-12-26T11:04:40.215105+07:00",
+        "original_fetched_at": "2026-12-26T18:00:43.221591+07:00",
         "cache_age_hours": 0.0
       },
       {
@@ -125,10 +125,10 @@
         "verdict": "Aktif",
         "points": "24",
         "http_status": "200",
-        "latency_ms": "46",
+        "latency_ms": "31",
         "model_family": "JMA",
         "is_cached": false,
-        "original_fetched_at": "2026-12-26T11:04:40.845093+07:00",
+        "original_fetched_at": "2026-12-26T18:00:44.075926+07:00",
         "cache_age_hours": 0.0
       },
       {
@@ -136,10 +136,10 @@
         "verdict": "Aktif",
         "points": "24",
         "http_status": "200",
-        "latency_ms": "46",
+        "latency_ms": "31",
         "model_family": "GEM",
         "is_cached": false,
-        "original_fetched_at": "2026-12-26T11:04:40.894349+07:00",
+        "original_fetched_at": "2026-12-26T18:00:44.110155+07:00",
         "cache_age_hours": 0.0
       }
     ]
