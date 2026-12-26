@@ -1,0 +1,48 @@
+{
+  "activities": {
+    "motor": {
+      "recommended_windows": 126,
+      "evaluated_windows": 0,
+      "disrupted_windows": 0,
+      "unknown_windows": 126,
+      "disruption_rate": null
+    },
+    "walking": {
+      "recommended_windows": 103,
+      "evaluated_windows": 0,
+      "disrupted_windows": 0,
+      "unknown_windows": 103,
+      "disruption_rate": null
+    },
+    "sport": {
+      "recommended_windows": 37,
+      "evaluated_windows": 0,
+      "disrupted_windows": 0,
+      "unknown_windows": 37,
+      "disruption_rate": null
+    },
+    "drying": {
+      "recommended_windows": 63,
+      "evaluated_windows": 0,
+      "disrupted_windows": 0,
+      "unknown_windows": 63,
+      "disruption_rate": null
+    },
+    "outdoor_event": {
+      "recommended_windows": 21,
+      "evaluated_windows": 0,
+      "disrupted_windows": 0,
+      "unknown_windows": 21,
+      "disruption_rate": null
+    },
+    "photography": {
+      "recommended_windows": 82,
+      "evaluated_windows": 0,
+      "disrupted_windows": 0,
+      "unknown_windows": 82,
+      "disruption_rate": null
+    }
+  },
+  "gust_verification": "Unavailable unless observed gust data is supplied; rates do not certify gust safety.",
+  "policy": "Only complete QC-passed local observation windows scored. Unknown is not counted as success."
+}
