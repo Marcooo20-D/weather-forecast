@@ -1,6 +1,6 @@
 {
   "schema_version": "LANGIT.satellite-verification.v1",
-  "generated_at": "2026-12-25T13:08:15.221423Z",
+  "generated_at": "2026-12-26T04:12:03.592254Z",
   "location_slug": "dago",
   "reference_type": "satellite_gauge_precipitation_estimate",
   "reference_product": "NOAA CPC CMORPH ICDR ADJ",
@@ -14,53 +14,53 @@
   "automatic_station_measurement_rows": 0,
   "station_calibration_changed": false,
   "local_station_skill_status": "NOT_ESTABLISHED_BY_THIS_REPORT",
-  "archive_documents": 579,
-  "candidate_rows": 13896,
+  "archive_documents": 582,
+  "candidate_rows": 13968,
   "rejected_rows_by_reason": {
-    "missing_reference_hour": 3012,
-    "not_pre_event": 2224,
-    "probability_member_mismatch": 2980,
+    "missing_reference_hour": 2994,
+    "not_pre_event": 2251,
+    "probability_member_mismatch": 3035,
     "not_usable_native_ensemble": 24
   },
   "all_leads": {
-    "cases": 2368,
-    "unique_valid_hours": 1007,
-    "unique_dates_utc": 59,
-    "mae_mm": 0.5805706993834822,
-    "rmse_mm": 1.4299818937953697,
-    "bias_mm": -0.08018246484313064,
-    "brier_score": 0.14417597068049803,
-    "crps_mm": 0.39118495576581797,
-    "observed_event_frequency": 0.2939189189189189,
+    "cases": 2375,
+    "unique_valid_hours": 1012,
+    "unique_dates_utc": 60,
+    "mae_mm": 0.5819222783050857,
+    "rmse_mm": 1.4293452802774818,
+    "bias_mm": -0.07688340291117492,
+    "brier_score": 0.14516349287217656,
+    "crps_mm": 0.3916503432400974,
+    "observed_event_frequency": 0.29305263157894734,
     "period_start": "2026-10-23T01:00:00Z",
-    "period_end": "2026-12-24T12:00:00Z"
+    "period_end": "2026-12-25T08:00:00Z"
   },
   "by_lead": {
     "1-24h": {
-      "cases": 897,
-      "unique_valid_hours": 897,
-      "unique_dates_utc": 54,
-      "mae_mm": 0.5285546501809187,
-      "rmse_mm": 1.3271527913003744,
-      "bias_mm": -0.018437056151628647,
-      "brier_score": 0.13355113285753883,
-      "crps_mm": 0.3456531601090806,
-      "observed_event_frequency": 0.26644370122630995,
+      "cases": 902,
+      "unique_valid_hours": 902,
+      "unique_dates_utc": 55,
+      "mae_mm": 0.5304558833135967,
+      "rmse_mm": 1.3258705888747226,
+      "bias_mm": -0.013503718216663714,
+      "brier_score": 0.13492789708781855,
+      "crps_mm": 0.3461236016864755,
+      "observed_event_frequency": 0.26496674057649666,
       "period_start": "2026-10-23T01:00:00Z",
-      "period_end": "2026-12-24T08:00:00Z"
+      "period_end": "2026-12-25T08:00:00Z"
     },
     "24-48h": {
-      "cases": 888,
-      "unique_valid_hours": 888,
-      "unique_dates_utc": 48,
-      "mae_mm": 0.5765294090995926,
-      "rmse_mm": 1.4597891473016251,
-      "bias_mm": -0.09543968669712052,
-      "brier_score": 0.1417992758292709,
-      "crps_mm": 0.38890580740608144,
-      "observed_event_frequency": 0.28153153153153154,
+      "cases": 890,
+      "unique_valid_hours": 890,
+      "unique_dates_utc": 49,
+      "mae_mm": 0.5785105894138775,
+      "rmse_mm": 1.459785476323331,
+      "bias_mm": -0.09194846347093294,
+      "brier_score": 0.14310422127684558,
+      "crps_mm": 0.389931845859572,
+      "observed_event_frequency": 0.2808988764044944,
       "period_start": "2026-10-23T01:00:00Z",
-      "period_end": "2026-12-24T12:00:00Z"
+      "period_end": "2026-12-25T08:00:00Z"
     },
     "48h+": {
       "cases": 583,
@@ -101,9 +101,9 @@
     {
       "lower_percent": 30,
       "upper_percent": 40,
-      "cases": 197,
-      "mean_probability_pct": 34.95871233161132,
-      "reference_frequency_pct": 27.411167512690355
+      "cases": 200,
+      "mean_probability_pct": 35.02383164663715,
+      "reference_frequency_pct": 27.0
     },
     {
       "lower_percent": 40,
@@ -136,9 +136,9 @@
     {
       "lower_percent": 80,
       "upper_percent": 90,
-      "cases": 125,
-      "mean_probability_pct": 84.37287370862325,
-      "reference_frequency_pct": 84.8
+      "cases": 129,
+      "mean_probability_pct": 84.39231948510005,
+      "reference_frequency_pct": 82.17054263565892
     },
     {
       "lower_percent": 90,
@@ -162,8 +162,8 @@
   ],
   "reference_coverage": {
     "requested_hours": 336,
-    "available_hours": 317,
-    "missing_hours": 19,
+    "available_hours": 316,
+    "missing_hours": 20,
     "missing_policy": "Missing source hours excluded; never replaced with zero"
   },
   "reference_cell": {
