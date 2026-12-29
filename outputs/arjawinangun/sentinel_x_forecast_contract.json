@@ -1,7 +1,7 @@
 {
   "version": "LANGIT v61.1",
   "public_version": "langit-public-operational-v61.1",
-  "generated_at": "2026-12-29T12:41:02.310230+07:00",
+  "generated_at": "2026-12-29T21:34:22.984800+07:00",
   "location": "Arjawinangun, Cirebon",
   "official_warning_disclaimer": "Bukan informasi resmi BMKG. Untuk cuaca ekstrem, pantau peringatan dini BMKG dan kondisi setempat.",
   "allowed_uses": [
@@ -25,23 +25,27 @@
   ],
   "calibration_policy": "Risk scores are heuristic until validated on frozen chronological observation cohorts.",
   "daily_summary": {
-    "generated_at": "2026-12-29T12:38:25.038421+07:00",
-    "issued_at": "2026-12-29T12:38:25.038421+07:00",
+    "generated_at": "2026-12-29T21:31:26.535218+07:00",
+    "issued_at": "2026-12-29T21:31:26.535218+07:00",
     "aether_version": "LANGIT v61.1",
     "location": "Arjawinangun, Cirebon",
     "mission": "safety_first",
     "daily_operational_status": "YELLOW",
     "data_quality": "usable",
-    "best_general_activity_window": [],
-    "peak_rain_probability": 90.0,
-    "peak_rain_threat_hour": "19:00",
-    "peak_rain_threat_score": 70.7,
+    "best_general_activity_window": [
+      "06:00",
+      "07:00",
+      "08:00"
+    ],
+    "peak_rain_probability": 91.8,
+    "peak_rain_threat_hour": "18:00",
+    "peak_rain_threat_score": 71.8,
     "peak_heavy_rain_threat_hour": "15:00",
-    "peak_heavy_rain_threat_score": 26.9,
-    "peak_failure_risk_hour": "19:00",
-    "peak_failure_risk_score": 41.0,
-    "peak_forecast_stress_hour": "19:00",
-    "peak_forecast_stress_score": 40.6,
+    "peak_heavy_rain_threat_score": 25.7,
+    "peak_failure_risk_hour": "17:00",
+    "peak_failure_risk_score": 43.1,
+    "peak_forecast_stress_hour": "17:00",
+    "peak_forecast_stress_score": 42.1,
     "risk_window": [
       "14:00",
       "15:00",
@@ -53,7 +57,7 @@
       "21:00",
       "22:00"
     ],
-    "summary_text": "Arjawinangun, Cirebon: belum ada rentang aktivitas yang memenuhi batas risiko; pantau pembaruan. Peluang hujan per jam tertinggi 90% sekitar 14:00.",
+    "summary_text": "Arjawinangun, Cirebon: peluang hujan per jam tertinggi 91.8% sekitar 14:00. Rentang dengan risiko relatif lebih rendah: 06:00 · 07:00 · 08:00. Tetap pantau kondisi setempat.",
     "location_personality": {
       "personality": "unspecified_local_conditions",
       "convective_sensitivity": "unknown",
@@ -78,26 +82,26 @@
           "window_rain_upper_bound": 60
         },
         "window": {
-          "start": "2026-12-31T06:00:00+07:00",
-          "end": "2026-12-31T07:00:00+07:00",
+          "start": "2026-12-31T07:00:00+07:00",
+          "end": "2026-12-31T08:00:00+07:00",
           "hours": [
-            "06:00",
-            "07:00"
+            "07:00",
+            "08:00"
           ],
-          "any_rain_probability_upper_bound_pct": 19.0,
-          "max_rain_probability_pct": 19.0,
+          "any_rain_probability_upper_bound_pct": 17.2,
+          "max_rain_probability_pct": 17.2,
           "evaluation_hours": [
-            "07:00"
+            "08:00"
           ],
           "limiting_gust_data_missing": false
         },
-        "issued_at": "2026-12-29T12:38:25.038421+07:00",
+        "issued_at": "2026-12-29T21:31:26.535218+07:00",
         "status": "Rentang risiko relatif lebih rendah",
         "advice": "Sesuaikan dengan kondisi setempat; batas ini belum merupakan jaminan keselamatan.",
-        "priority_hour": "06:00–07:00",
+        "priority_hour": "07:00–08:00",
         "risk_class": "watch",
         "rejection_counts": {
-          "heat_index_c_above_limit": 7,
+          "heat_index_c_above_limit": 8,
           "rain_probability_above_limit": 8,
           "rain_p90_mm_above_limit": 5
         }
@@ -122,14 +126,14 @@
             "06:00",
             "07:00"
           ],
-          "any_rain_probability_upper_bound_pct": 19.0,
-          "max_rain_probability_pct": 19.0,
+          "any_rain_probability_upper_bound_pct": 24.6,
+          "max_rain_probability_pct": 24.6,
           "evaluation_hours": [
             "07:00"
           ],
           "limiting_gust_data_missing": false
         },
-        "issued_at": "2026-12-29T12:38:25.038421+07:00",
+        "issued_at": "2026-12-29T21:31:26.535218+07:00",
         "status": "Rentang risiko relatif lebih rendah",
         "advice": "Sesuaikan dengan kondisi setempat; batas ini belum merupakan jaminan keselamatan.",
         "priority_hour": "06:00–07:00",
@@ -154,7 +158,7 @@
           "window_rain_upper_bound": 60
         },
         "window": null,
-        "issued_at": "2026-12-29T12:38:25.038421+07:00",
+        "issued_at": "2026-12-29T21:31:26.535218+07:00",
         "status": "Rekomendasi belum tersedia",
         "advice": "Tidak ada rentang masa depan yang memenuhi data dan batas aktivitas.",
         "priority_hour": "—",
@@ -179,7 +183,7 @@
           "window_rain_upper_bound": 40
         },
         "window": null,
-        "issued_at": "2026-12-29T12:38:25.038421+07:00",
+        "issued_at": "2026-12-29T21:31:26.535218+07:00",
         "status": "Rekomendasi belum tersedia",
         "advice": "Tidak ada rentang masa depan yang memenuhi data dan batas aktivitas.",
         "priority_hour": "—",
@@ -203,7 +207,7 @@
           "window_rain_upper_bound": 65
         },
         "window": null,
-        "issued_at": "2026-12-29T12:38:25.038421+07:00",
+        "issued_at": "2026-12-29T21:31:26.535218+07:00",
         "status": "Rekomendasi belum tersedia",
         "advice": "Tidak ada rentang masa depan yang memenuhi data dan batas aktivitas.",
         "priority_hour": "—",
@@ -235,15 +239,15 @@
             "07:00",
             "08:00"
           ],
-          "any_rain_probability_upper_bound_pct": 38.8,
-          "max_rain_probability_pct": 19.8,
+          "any_rain_probability_upper_bound_pct": 41.8,
+          "max_rain_probability_pct": 24.6,
           "evaluation_hours": [
             "07:00",
             "08:00"
           ],
           "limiting_gust_data_missing": false
         },
-        "issued_at": "2026-12-29T12:38:25.038421+07:00",
+        "issued_at": "2026-12-29T21:31:26.535218+07:00",
         "status": "Rentang risiko relatif lebih rendah",
         "advice": "Sesuaikan dengan kondisi setempat; batas ini belum merupakan jaminan keselamatan.",
         "priority_hour": "06:00–08:00",
