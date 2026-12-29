@@ -1,6 +1,6 @@
 {
   "schema_version": "LANGIT.satellite-verification.v1",
-  "generated_at": "2026-12-28T15:35:07.700143Z",
+  "generated_at": "2026-12-29T05:44:34.935573Z",
   "location_slug": "jatinangor",
   "reference_type": "satellite_gauge_precipitation_estimate",
   "reference_product": "NOAA CPC CMORPH ICDR ADJ",
@@ -14,53 +14,53 @@
   "automatic_station_measurement_rows": 0,
   "station_calibration_changed": false,
   "local_station_skill_status": "NOT_ESTABLISHED_BY_THIS_REPORT",
-  "archive_documents": 603,
-  "candidate_rows": 14472,
+  "archive_documents": 606,
+  "candidate_rows": 14544,
   "rejected_rows_by_reason": {
-    "missing_reference_hour": 3106,
-    "not_pre_event": 2341,
-    "probability_member_mismatch": 3336,
+    "missing_reference_hour": 3066,
+    "not_pre_event": 2364,
+    "probability_member_mismatch": 3421,
     "not_usable_native_ensemble": 24
   },
   "all_leads": {
-    "cases": 2372,
-    "unique_valid_hours": 1016,
-    "unique_dates_utc": 63,
-    "mae_mm": 0.556295805747569,
-    "rmse_mm": 1.3790361791133774,
-    "bias_mm": -0.0709457098846245,
-    "brier_score": 0.14488180766624884,
-    "crps_mm": 0.3741903988697967,
-    "observed_event_frequency": 0.24747048903878582,
+    "cases": 2376,
+    "unique_valid_hours": 1020,
+    "unique_dates_utc": 65,
+    "mae_mm": 0.5557438771990297,
+    "rmse_mm": 1.3780015071068543,
+    "bias_mm": -0.07044167628563479,
+    "brier_score": 0.1449601316432417,
+    "crps_mm": 0.37375980788690416,
+    "observed_event_frequency": 0.24705387205387205,
     "period_start": "2026-10-23T01:00:00Z",
-    "period_end": "2026-12-26T21:00:00Z"
+    "period_end": "2026-12-28T08:00:00Z"
   },
   "by_lead": {
     "1-24h": {
-      "cases": 898,
-      "unique_valid_hours": 898,
-      "unique_dates_utc": 60,
-      "mae_mm": 0.5177465408769258,
-      "rmse_mm": 1.2767214507472455,
-      "bias_mm": -0.025179706145134508,
-      "brier_score": 0.13574422609508058,
-      "crps_mm": 0.33984903296470265,
-      "observed_event_frequency": 0.22048997772828507,
+      "cases": 901,
+      "unique_valid_hours": 901,
+      "unique_dates_utc": 62,
+      "mae_mm": 0.5160262365633572,
+      "rmse_mm": 1.2745941726241965,
+      "bias_mm": -0.025092264908130203,
+      "brier_score": 0.13529224753982505,
+      "crps_mm": 0.338717590048869,
+      "observed_event_frequency": 0.21975582685904552,
       "period_start": "2026-10-23T01:00:00Z",
-      "period_end": "2026-12-26T21:00:00Z"
+      "period_end": "2026-12-28T00:00:00Z"
     },
     "24-48h": {
-      "cases": 888,
-      "unique_valid_hours": 888,
-      "unique_dates_utc": 50,
-      "mae_mm": 0.5464778693138831,
-      "rmse_mm": 1.4249997546643753,
-      "bias_mm": -0.0916185390258879,
-      "brier_score": 0.13668895652354957,
-      "crps_mm": 0.36885992486145375,
-      "observed_event_frequency": 0.2376126126126126,
+      "cases": 889,
+      "unique_valid_hours": 889,
+      "unique_dates_utc": 51,
+      "mae_mm": 0.5468874055188793,
+      "rmse_mm": 1.4245254535261878,
+      "bias_mm": -0.0904912340826017,
+      "brier_score": 0.13739642113938358,
+      "crps_mm": 0.36897769816127063,
+      "observed_event_frequency": 0.2373453318335208,
       "period_start": "2026-10-23T01:00:00Z",
-      "period_end": "2026-12-24T07:00:00Z"
+      "period_end": "2026-12-28T08:00:00Z"
     },
     "48h+": {
       "cases": 586,
@@ -80,9 +80,9 @@
     {
       "lower_percent": 0,
       "upper_percent": 10,
-      "cases": 726,
-      "mean_probability_pct": 2.9137430599479934,
-      "reference_frequency_pct": 3.71900826446281
+      "cases": 729,
+      "mean_probability_pct": 2.9017523477671374,
+      "reference_frequency_pct": 3.7037037037037037
     },
     {
       "lower_percent": 10,
@@ -136,9 +136,9 @@
     {
       "lower_percent": 80,
       "upper_percent": 90,
-      "cases": 140,
-      "mean_probability_pct": 83.77924686003435,
-      "reference_frequency_pct": 76.42857142857143
+      "cases": 141,
+      "mean_probability_pct": 83.80563518017594,
+      "reference_frequency_pct": 75.88652482269504
     },
     {
       "lower_percent": 90,
