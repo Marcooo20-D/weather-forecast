@@ -1,12 +1,12 @@
 tanggal,source_id,provider,success,base_weight,health_factor,effective_base_weight,points_collected,target_points,http_status,duration_ms,error_content_type,error_snippet,payload_saved_path,error,availability_reason,live_fetch_success,is_cached,is_backup,model_identifier,original_fetched_at,cache_age_hours
-30-12-2026,BMKG,BMKG,no,1.7646,0.45,0.7941,0,24,301,312,text/html; charset=UTF-8,"<html> <head><title>301 Moved Permanently</title></head> <body> <center><h1>301 Moved Permanently</h1></center> <hr><center>cloudflare</center> </body> </html>",,"Non-JSON HTML response (status=301, content_type=text/html; charset=UTF-8): <html> <head><title>301 Moved Permanently</title></head> <body> <center><h1>301 Moved Permanently</h1></center> <hr><center>cloudflare</center> </body> </html>",provider_or_network_error,False,False,False,BMKG,,0.0
-30-12-2026,CMA,Open-Meteo / CMA GRAPES,yes,1.1466,1.0,1.1466,24,24,200,283,,,,,live_data,True,False,False,CMA,2026-12-30T11:37:41.163956+07:00,0.0
-30-12-2026,ECMWF,Open-Meteo / ECMWF,yes,1.6704,1.0,1.6704,24,24,200,179,,,,,live_data,True,False,False,ECMWF,2026-12-30T11:37:40.850688+07:00,0.0
-30-12-2026,GFS,Open-Meteo / NOAA GFS,yes,1.4089,1.0,1.4089,24,24,200,23,,,,,live_data,True,False,False,GFS,2026-12-30T11:37:41.468510+07:00,0.0
-30-12-2026,ICON,Open-Meteo / DWD ICON,yes,1.4711,1.0,1.4711,24,24,200,24,,,,,live_data,True,False,False,ICON,2026-12-30T11:37:40.877891+07:00,0.0
-30-12-2026,KMA,Open-Meteo / KMA,no,0.7943,0.45,0.3574,0,24,200,23,,,,API returned timestamps but all requested weather values are null; source not counted as successful.,provider_returned_null_data,False,False,False,kma_seamless,,0.0
-30-12-2026,METEOFRANCE,Open-Meteo / Meteo-France,yes,1.5573,1.0,1.5573,24,24,200,211,,,,,live_data,True,False,False,METEOFRANCE,2026-12-30T11:37:41.683574+07:00,0.0
-30-12-2026,METNO,MET Norway,yes,1.4096,0.9841,1.3872,15,24,200,516,,,,,live_data,True,False,False,METNO,2026-12-30T11:37:41.965954+07:00,0.0
-30-12-2026,UKMO,Open-Meteo / UK Met Office,yes,1.3235,1.0,1.3235,24,24,200,247,,,,,live_data,True,False,False,ukmo_seamless,2026-12-30T11:37:41.439666+07:00,0.0
-30-12-2026,JMA_BACKUP,Open-Meteo / JMA,yes,0.9,1.0,0.9,24,24,200,23,,,,,live_data,True,False,True,jma_seamless,2026-12-30T11:37:41.995449+07:00,0.0
-30-12-2026,GEM_BACKUP,Open-Meteo / Environment Canada,yes,0.9,1.0,0.9,24,24,200,561,,,,,live_data,True,False,True,cmc_gem_gdps,2026-12-30T11:37:42.560019+07:00,0.0
+30-12-2026,BMKG,BMKG,no,1.7646,0.45,0.7941,0,24,301,87,text/html; charset=UTF-8,"<html> <head><title>301 Moved Permanently</title></head> <body> <center><h1>301 Moved Permanently</h1></center> <hr><center>cloudflare</center> </body> </html>",,"Non-JSON HTML response (status=301, content_type=text/html; charset=UTF-8): <html> <head><title>301 Moved Permanently</title></head> <body> <center><h1>301 Moved Permanently</h1></center> <hr><center>cloudflare</center> </body> </html>",provider_or_network_error,False,False,False,BMKG,,0.0
+30-12-2026,CMA,Open-Meteo / CMA GRAPES,yes,1.1466,1.0,1.1466,24,24,200,199,,,,,live_data,True,False,False,CMA,2026-12-30T20:38:46.195377+07:00,0.0
+30-12-2026,ECMWF,Open-Meteo / ECMWF,yes,1.6704,1.0,1.6704,24,24,200,160,,,,,live_data,True,False,False,ECMWF,2026-12-30T20:38:45.993545+07:00,0.0
+30-12-2026,GFS,Open-Meteo / NOAA GFS,yes,1.4089,1.0,1.4089,24,24,200,130,,,,,live_data,True,False,False,GFS,2026-12-30T20:38:46.585457+07:00,0.0
+30-12-2026,ICON,Open-Meteo / DWD ICON,yes,1.4711,1.0,1.4711,24,24,200,32,,,,,live_data,True,False,False,ICON,2026-12-30T20:38:46.620372+07:00,0.0
+30-12-2026,KMA,Open-Meteo / KMA,no,0.7943,0.45,0.3574,0,24,200,30,,,,API returned timestamps but all requested weather values are null; source not counted as successful.,provider_returned_null_data,False,False,False,kma_seamless,,0.0
+30-12-2026,METEOFRANCE,Open-Meteo / Meteo-France,yes,1.5573,1.0,1.5573,24,24,200,64,,,,,live_data,True,False,False,METEOFRANCE,2026-12-30T20:38:46.261747+07:00,0.0
+30-12-2026,METNO,MET Norway,yes,1.4096,0.9854,1.389,6,24,200,606,,,,,live_data,True,False,False,METNO,2026-12-30T20:38:47.065987+07:00,0.0
+30-12-2026,UKMO,Open-Meteo / UK Met Office,yes,1.3235,1.0,1.3235,24,24,200,156,,,,,live_data,True,False,False,ukmo_seamless,2026-12-30T20:38:46.452704+07:00,0.0
+30-12-2026,JMA_BACKUP,Open-Meteo / JMA,yes,0.9,1.0,0.9,24,24,200,34,,,,,live_data,True,False,True,jma_seamless,2026-12-30T20:38:47.103899+07:00,0.0
+30-12-2026,GEM_BACKUP,Open-Meteo / Environment Canada,yes,0.9,1.0,0.9,24,24,200,257,,,,,live_data,True,False,True,cmc_gem_gdps,2026-12-30T20:38:47.363371+07:00,0.0
