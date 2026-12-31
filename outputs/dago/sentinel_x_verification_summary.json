@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T20:34:34.248410+07:00",
+  "generated_at": "2026-12-31T11:41:34.365387+07:00",
   "location_slug": "dago",
   "location_name": "Dago, Bandung",
   "matched_cases": 0,
@@ -90,7 +90,7 @@
   ],
   "probabilistic_verification": {
     "schema": "langit-probabilistic-verification-1",
-    "generated_at": "2026-12-30T20:34:34.362589+07:00",
+    "generated_at": "2026-12-31T11:41:34.604953+07:00",
     "status": "insufficient_matching_observations",
     "nominal_interval_coverage": 0.8,
     "calibration_status": "NOT_CERTIFIED",
@@ -104,8 +104,8 @@
       "wind_kmh": 5
     },
     "rejected": {
-      "not_pre_event": 3321,
-      "missing_qc_observation": 11511,
+      "not_pre_event": 3310,
+      "missing_qc_observation": 11594,
       "rain_interval_mismatch": 0,
       "unknown_observation_location": 0,
       "observation_outside_local_radius": 0
@@ -115,17 +115,17 @@
   "activity_verification": {
     "activities": {
       "motor": {
-        "recommended_windows": 130,
+        "recommended_windows": 131,
         "evaluated_windows": 0,
         "disrupted_windows": 0,
-        "unknown_windows": 130,
+        "unknown_windows": 131,
         "disruption_rate": null
       },
       "walking": {
-        "recommended_windows": 107,
+        "recommended_windows": 108,
         "evaluated_windows": 0,
         "disrupted_windows": 0,
-        "unknown_windows": 107,
+        "unknown_windows": 108,
         "disruption_rate": null
       },
       "sport": {
@@ -136,10 +136,10 @@
         "disruption_rate": null
       },
       "drying": {
-        "recommended_windows": 65,
+        "recommended_windows": 66,
         "evaluated_windows": 0,
         "disrupted_windows": 0,
-        "unknown_windows": 65,
+        "unknown_windows": 66,
         "disruption_rate": null
       },
       "outdoor_event": {
@@ -150,10 +150,10 @@
         "disruption_rate": null
       },
       "photography": {
-        "recommended_windows": 85,
+        "recommended_windows": 86,
         "evaluated_windows": 0,
         "disrupted_windows": 0,
-        "unknown_windows": 85,
+        "unknown_windows": 86,
         "disruption_rate": null
       }
     },
