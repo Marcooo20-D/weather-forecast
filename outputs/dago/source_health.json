@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-31T11:43:49.777253+07:00",
+  "generated_at": "2026-12-31T20:52:03.792148+07:00",
   "sources": {
     "BMKG": {
       "ema_success": 0.0001,
       "ema_completeness": 0.0001,
-      "consecutive_failures": 144,
-      "last_error": "circuit_open host=api.bmkg.go.id wait=7s",
+      "consecutive_failures": 147,
+      "last_error": "circuit_open host=api.bmkg.go.id wait=16s",
       "last_run_date": "2027-01-02",
       "last_live_fetch_success": false,
       "last_served_from_cache": false
     },
     "CMA": {
-      "ema_success": 0.9453,
-      "ema_completeness": 0.9453,
+      "ema_success": 0.985,
+      "ema_completeness": 0.985,
       "consecutive_failures": 0,
       "last_error": "",
       "last_run_date": "2027-01-02",
@@ -20,8 +20,8 @@
       "last_served_from_cache": false
     },
     "ECMWF": {
-      "ema_success": 0.9453,
-      "ema_completeness": 0.9453,
+      "ema_success": 0.985,
+      "ema_completeness": 0.985,
       "consecutive_failures": 0,
       "last_error": "",
       "last_run_date": "2027-01-02",
@@ -29,8 +29,8 @@
       "last_served_from_cache": false
     },
     "GFS": {
-      "ema_success": 0.9565,
-      "ema_completeness": 0.9565,
+      "ema_success": 0.988,
+      "ema_completeness": 0.988,
       "consecutive_failures": 0,
       "last_error": "",
       "last_run_date": "2027-01-02",
@@ -38,8 +38,8 @@
       "last_served_from_cache": false
     },
     "ICON": {
-      "ema_success": 0.9453,
-      "ema_completeness": 0.9453,
+      "ema_success": 0.985,
+      "ema_completeness": 0.985,
       "consecutive_failures": 0,
       "last_error": "",
       "last_run_date": "2027-01-02",
@@ -49,15 +49,15 @@
     "KMA": {
       "ema_success": 0.0001,
       "ema_completeness": 0.0001,
-      "consecutive_failures": 621,
+      "consecutive_failures": 624,
       "last_error": "API returned timestamps but all requested weather values are null; source not counted as successful.",
       "last_run_date": "2027-01-02",
       "last_live_fetch_success": false,
       "last_served_from_cache": false
     },
     "METEOFRANCE": {
-      "ema_success": 0.9453,
-      "ema_completeness": 0.9453,
+      "ema_success": 0.985,
+      "ema_completeness": 0.985,
       "consecutive_failures": 0,
       "last_error": "",
       "last_run_date": "2027-01-02",
@@ -66,7 +66,7 @@
     },
     "METNO": {
       "ema_success": 0.9999,
-      "ema_completeness": 0.8911,
+      "ema_completeness": 0.8469,
       "consecutive_failures": 0,
       "last_error": "",
       "last_run_date": "2027-01-02",
@@ -74,8 +74,8 @@
       "last_served_from_cache": false
     },
     "UKMO": {
-      "ema_success": 0.9453,
-      "ema_completeness": 0.9453,
+      "ema_success": 0.985,
+      "ema_completeness": 0.985,
       "consecutive_failures": 0,
       "last_error": "",
       "last_run_date": "2027-01-02",
@@ -83,8 +83,8 @@
       "last_served_from_cache": false
     },
     "JMA_BACKUP": {
-      "ema_success": 0.9453,
-      "ema_completeness": 0.9453,
+      "ema_success": 0.985,
+      "ema_completeness": 0.985,
       "consecutive_failures": 0,
       "last_error": "",
       "last_run_date": "2027-01-02",
@@ -92,8 +92,8 @@
       "last_served_from_cache": false
     },
     "GEM_BACKUP": {
-      "ema_success": 0.9453,
-      "ema_completeness": 0.9453,
+      "ema_success": 0.985,
+      "ema_completeness": 0.985,
       "consecutive_failures": 0,
       "last_error": "",
       "last_run_date": "2027-01-02",
