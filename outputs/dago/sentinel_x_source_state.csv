@@ -1,12 +1,12 @@
 source_id,provider,state,success,points,ema_success,ema_completeness,consecutive_failures,http_status,duration_ms,is_cached,live_fetch_success,original_fetched_at,cache_age_hours,model_family,error
-BMKG,BMKG,QUARANTINED,False,0,0.0001,0.0001,146,,0,False,False,,0.0,BMKG,circuit_open host=api.bmkg.go.id wait=16s
-CMA,Open-Meteo / CMA GRAPES,ACTIVE,True,24,0.9769,0.9769,0,200,437,False,True,2026-12-31T20:49:12.804105+07:00,0.0,CMA,
-ECMWF,Open-Meteo / ECMWF,ACTIVE,True,24,0.9769,0.9769,0,200,158,False,True,2026-12-31T20:49:12.363696+07:00,0.0,ECMWF,
-GFS,Open-Meteo / NOAA GFS,ACTIVE,True,24,0.9816,0.9816,0,200,104,False,True,2026-12-31T20:49:13.401958+07:00,0.0,GFS,
-ICON,Open-Meteo / DWD ICON,ACTIVE,True,24,0.9769,0.9769,0,200,131,False,True,2026-12-31T20:49:13.536022+07:00,0.0,ICON,
-KMA,Open-Meteo / KMA,QUARANTINED,False,0,0.0001,0.0001,623,200,10,False,False,,0.0,KMA,API returned timestamps but all requested weather values are null; source not counted as successful.
-METEOFRANCE,Open-Meteo / Meteo-France,ACTIVE,True,24,0.9769,0.9769,0,200,77,False,True,2026-12-31T20:49:12.886076+07:00,0.0,METEOFRANCE,
-METNO,MET Norway,ACTIVE,True,24,0.9999,0.7644,0,200,853,False,True,2026-12-31T20:49:14.155662+07:00,0.0,ECMWF,
-UKMO,Open-Meteo / UK Met Office,ACTIVE,True,24,0.9769,0.9769,0,200,393,False,True,2026-12-31T20:49:13.294653+07:00,0.0,UKMO,
-JMA_BACKUP,Open-Meteo / JMA,ACTIVE,True,24,0.9769,0.9769,0,200,11,False,True,2026-12-31T20:49:14.171650+07:00,0.0,JMA,
-GEM_BACKUP,Open-Meteo / Environment Canada,ACTIVE,True,24,0.9769,0.9769,0,200,262,False,True,2026-12-31T20:49:14.436764+07:00,0.0,GEM,
+BMKG,BMKG,QUARANTINED,False,0,0.0001,0.0001,149,,0,False,False,,0.0,BMKG,circuit_open host=api.bmkg.go.id wait=18s
+CMA,Open-Meteo / CMA GRAPES,ACTIVE,True,24,0.9936,0.9936,0,200,165,False,True,2027-01-01T11:55:50.724624+07:00,0.0,CMA,
+ECMWF,Open-Meteo / ECMWF,ACTIVE,True,24,0.9936,0.9936,0,200,124,False,True,2027-01-01T11:55:50.555174+07:00,0.0,ECMWF,
+GFS,Open-Meteo / NOAA GFS,ACTIVE,True,24,0.9949,0.9949,0,200,20,False,True,2027-01-01T11:55:51.015267+07:00,0.0,GFS,
+ICON,Open-Meteo / DWD ICON,ACTIVE,True,24,0.9936,0.9936,0,200,18,False,True,2027-01-01T11:55:51.037097+07:00,0.0,ICON,
+KMA,Open-Meteo / KMA,QUARANTINED,False,0,0.0001,0.0001,626,200,17,False,False,,0.0,KMA,API returned timestamps but all requested weather values are null; source not counted as successful.
+METEOFRANCE,Open-Meteo / Meteo-France,ACTIVE,True,24,0.9936,0.9936,0,200,90,False,True,2027-01-01T11:55:50.818547+07:00,0.0,METEOFRANCE,
+METNO,MET Norway,ACTIVE,True,24,0.9999,0.8311,0,200,914,False,True,2027-01-01T11:55:51.915390+07:00,0.0,ECMWF,
+UKMO,Open-Meteo / UK Met Office,ACTIVE,True,24,0.9936,0.9936,0,200,148,False,True,2027-01-01T11:55:50.990935+07:00,0.0,UKMO,
+JMA_BACKUP,Open-Meteo / JMA,ACTIVE,True,24,0.9936,0.9936,0,200,18,False,True,2027-01-01T11:55:51.939720+07:00,0.0,JMA,
+GEM_BACKUP,Open-Meteo / Environment Canada,ACTIVE,True,24,0.9936,0.9936,0,200,277,False,True,2027-01-01T11:55:52.221139+07:00,0.0,GEM,

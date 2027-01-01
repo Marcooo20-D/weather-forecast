@@ -27,16 +27,27 @@
   "source_reports": [
     {
       "source_url": "https://data.meteostat.net/hourly/2026/96781.csv.gz",
-      "fetched_at": "2026-12-31T13:49:04.292700Z",
-      "rows_considered": 336,
+      "fetched_at": "2027-01-01T04:55:40.114641Z",
+      "rows_considered": 332,
       "measurement_rows": 0,
       "excluded_field_values_by_source": {
-        "metno_forecast": 1008
+        "metno_forecast": 996
       },
       "rain_policy": "No hourly rain is inferred without explicit accumulation boundaries",
-      "source_sha256": "21d4d26fdeef3158691d218cc72896728174a4fee09bb25364526ceb748b7577"
+      "source_sha256": "6aaba596302f7c90b04654ad5ae5b40f47f0702317d11918490cd17dc080b70f"
+    },
+    {
+      "source_url": "https://data.meteostat.net/hourly/2027/96781.csv.gz",
+      "fetched_at": "2027-01-01T04:55:40.114641Z",
+      "rows_considered": 4,
+      "measurement_rows": 0,
+      "excluded_field_values_by_source": {
+        "metno_forecast": 12
+      },
+      "rain_policy": "No hourly rain is inferred without explicit accumulation boundaries",
+      "source_sha256": "c464da4aec1c874165a8ad4367f300535629b4bb9643ef90101010c85f140f97"
     }
   ],
-  "checked_at": "2026-12-31T13:49:11.223112Z",
+  "checked_at": "2027-01-01T04:55:49.000450Z",
   "limitations": "Nearby station coverage is not an on-campus measurement; source-labelled model values are excluded"
 }

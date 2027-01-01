@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T20:53:10.285512+07:00",
+  "generated_at": "2027-01-01T12:00:44.871862+07:00",
   "location_slug": "jatinangor",
   "location_name": "Jatinangor, Sumedang",
   "matched_cases": 0,
@@ -90,7 +90,7 @@
   ],
   "probabilistic_verification": {
     "schema": "langit-probabilistic-verification-1",
-    "generated_at": "2026-12-31T20:53:10.439575+07:00",
+    "generated_at": "2027-01-01T12:00:45.112413+07:00",
     "status": "insufficient_matching_observations",
     "nominal_interval_coverage": 0.8,
     "calibration_status": "NOT_CERTIFIED",
@@ -104,8 +104,8 @@
       "wind_kmh": 5
     },
     "rejected": {
-      "not_pre_event": 3339,
-      "missing_qc_observation": 11637,
+      "not_pre_event": 3326,
+      "missing_qc_observation": 11722,
       "rain_interval_mismatch": 0,
       "unknown_observation_location": 0,
       "observation_outside_local_radius": 0
@@ -115,31 +115,31 @@
   "activity_verification": {
     "activities": {
       "motor": {
-        "recommended_windows": 134,
+        "recommended_windows": 136,
         "evaluated_windows": 0,
         "disrupted_windows": 0,
-        "unknown_windows": 134,
+        "unknown_windows": 136,
         "disruption_rate": null
       },
       "walking": {
-        "recommended_windows": 103,
+        "recommended_windows": 105,
         "evaluated_windows": 0,
         "disrupted_windows": 0,
-        "unknown_windows": 103,
+        "unknown_windows": 105,
         "disruption_rate": null
       },
       "sport": {
-        "recommended_windows": 44,
+        "recommended_windows": 45,
         "evaluated_windows": 0,
         "disrupted_windows": 0,
-        "unknown_windows": 44,
+        "unknown_windows": 45,
         "disruption_rate": null
       },
       "drying": {
-        "recommended_windows": 67,
+        "recommended_windows": 69,
         "evaluated_windows": 0,
         "disrupted_windows": 0,
-        "unknown_windows": 67,
+        "unknown_windows": 69,
         "disruption_rate": null
       },
       "outdoor_event": {
@@ -150,10 +150,10 @@
         "disruption_rate": null
       },
       "photography": {
-        "recommended_windows": 81,
+        "recommended_windows": 83,
         "evaluated_windows": 0,
         "disrupted_windows": 0,
-        "unknown_windows": 81,
+        "unknown_windows": 83,
         "disruption_rate": null
       }
     },

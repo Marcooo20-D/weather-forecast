@@ -1,6 +1,6 @@
 {
   "schema_version": "LANGIT.satellite-verification.v1",
-  "generated_at": "2026-12-31T14:00:51.472756Z",
+  "generated_at": "2027-01-01T05:10:09.650620Z",
   "location_slug": "dago",
   "reference_type": "satellite_gauge_precipitation_estimate",
   "reference_product": "NOAA CPC CMORPH ICDR ADJ",
@@ -14,40 +14,40 @@
   "automatic_station_measurement_rows": 0,
   "station_calibration_changed": false,
   "local_station_skill_status": "NOT_ESTABLISHED_BY_THIS_REPORT",
-  "archive_documents": 624,
-  "candidate_rows": 14976,
+  "archive_documents": 627,
+  "candidate_rows": 15048,
   "rejected_rows_by_reason": {
-    "missing_reference_hour": 3052,
-    "not_pre_event": 2448,
-    "probability_member_mismatch": 3756,
+    "missing_reference_hour": 3019,
+    "not_pre_event": 2474,
+    "probability_member_mismatch": 3833,
     "not_usable_native_ensemble": 24
   },
   "all_leads": {
-    "cases": 2403,
-    "unique_valid_hours": 1031,
-    "unique_dates_utc": 64,
-    "mae_mm": 0.5772154198009454,
-    "rmse_mm": 1.4219044273377897,
-    "bias_mm": -0.07391379072282453,
-    "brier_score": 0.14450666315914246,
-    "crps_mm": 0.38811588470768055,
-    "observed_event_frequency": 0.28963795255930086,
+    "cases": 2405,
+    "unique_valid_hours": 1033,
+    "unique_dates_utc": 65,
+    "mae_mm": 0.5775184977609169,
+    "rmse_mm": 1.4215951660797792,
+    "bias_mm": -0.07408400578809005,
+    "brier_score": 0.14443898610038225,
+    "crps_mm": 0.38831644823951034,
+    "observed_event_frequency": 0.29022869022869024,
     "period_start": "2026-10-23T01:00:00Z",
-    "period_end": "2026-12-29T03:00:00Z"
+    "period_end": "2026-12-31T09:00:00Z"
   },
   "by_lead": {
     "1-24h": {
-      "cases": 920,
-      "unique_valid_hours": 920,
-      "unique_dates_utc": 58,
-      "mae_mm": 0.5237060872874226,
-      "rmse_mm": 1.3145190747529831,
-      "bias_mm": -0.009610826386811025,
-      "brier_score": 0.13417025888392645,
-      "crps_mm": 0.3411025134100744,
-      "observed_event_frequency": 0.2597826086956522,
+      "cases": 922,
+      "unique_valid_hours": 922,
+      "unique_dates_utc": 59,
+      "mae_mm": 0.5246127262882453,
+      "rmse_mm": 1.3138888773022799,
+      "bias_mm": -0.010194311376654422,
+      "brier_score": 0.13401614769328887,
+      "crps_mm": 0.3417276566168488,
+      "observed_event_frequency": 0.2613882863340564,
       "period_start": "2026-10-23T01:00:00Z",
-      "period_end": "2026-12-29T03:00:00Z"
+      "period_end": "2026-12-31T09:00:00Z"
     },
     "24-48h": {
       "cases": 897,
@@ -129,9 +129,9 @@
     {
       "lower_percent": 70,
       "upper_percent": 80,
-      "cases": 210,
-      "mean_probability_pct": 74.6214421252372,
-      "reference_frequency_pct": 71.9047619047619
+      "cases": 212,
+      "mean_probability_pct": 74.6250134259425,
+      "reference_frequency_pct": 72.16981132075472
     },
     {
       "lower_percent": 80,
