@@ -1,0 +1,53 @@
+{
+  "schema_version": "LANGIT.station-source.v1",
+  "status": "no_station_measurements",
+  "location_slug": "arjawinangun",
+  "station_id": "96791",
+  "station_metadata": {
+    "id": "96791",
+    "name": {
+      "en": "Jatiwangi"
+    },
+    "country": "ID",
+    "region": "JB",
+    "identifiers": {
+      "wmo": "96791",
+      "ghcn": "IDM00096791",
+      "usaf": "967910"
+    },
+    "location": {
+      "latitude": -6.75,
+      "longitude": 108.2667,
+      "elevation": 50
+    },
+    "timezone": "Asia/Jakarta"
+  },
+  "metadata_url": "https://data.meteostat.net/stations/96791.json",
+  "rows": 0,
+  "source_reports": [
+    {
+      "source_url": "https://data.meteostat.net/hourly/2026/96791.csv.gz",
+      "fetched_at": "2027-01-02T12:56:20.552104Z",
+      "rows_considered": 300,
+      "measurement_rows": 0,
+      "excluded_field_values_by_source": {
+        "metno_forecast": 900
+      },
+      "rain_policy": "No hourly rain is inferred without explicit accumulation boundaries",
+      "source_sha256": "59c92f44c8e569e68bdc58e9dd9ba11dd3bc43ea9293381da6d5126944391052"
+    },
+    {
+      "source_url": "https://data.meteostat.net/hourly/2027/96791.csv.gz",
+      "fetched_at": "2027-01-02T12:56:20.552104Z",
+      "rows_considered": 36,
+      "measurement_rows": 0,
+      "excluded_field_values_by_source": {
+        "metno_forecast": 108
+      },
+      "rain_policy": "No hourly rain is inferred without explicit accumulation boundaries",
+      "source_sha256": "7b66508d380e027b5df0f4414486bd8362321eecffe491da1ffe90d70052e3de"
+    }
+  ],
+  "checked_at": "2027-01-02T12:56:20.552104Z",
+  "limitations": "Nearby station coverage is not an on-campus measurement; source-labelled model values are excluded"
+}

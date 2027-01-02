@@ -1,0 +1,53 @@
+{
+  "schema_version": "LANGIT.station-source.v1",
+  "status": "no_station_measurements",
+  "location_slug": "jatinangor",
+  "station_id": "96781",
+  "station_metadata": {
+    "id": "96781",
+    "name": {
+      "en": "Bandung / Husein"
+    },
+    "country": "ID",
+    "region": "JB",
+    "identifiers": {
+      "wmo": "96781",
+      "icao": "WIIB",
+      "usaf": "967810"
+    },
+    "location": {
+      "latitude": -6.9,
+      "longitude": 107.5833,
+      "elevation": 740
+    },
+    "timezone": "Asia/Jakarta"
+  },
+  "metadata_url": "https://data.meteostat.net/stations/96781.json",
+  "rows": 0,
+  "source_reports": [
+    {
+      "source_url": "https://data.meteostat.net/hourly/2026/96781.csv.gz",
+      "fetched_at": "2027-01-02T12:56:16.732556Z",
+      "rows_considered": 300,
+      "measurement_rows": 0,
+      "excluded_field_values_by_source": {
+        "metno_forecast": 900
+      },
+      "rain_policy": "No hourly rain is inferred without explicit accumulation boundaries",
+      "source_sha256": "6aaba596302f7c90b04654ad5ae5b40f47f0702317d11918490cd17dc080b70f"
+    },
+    {
+      "source_url": "https://data.meteostat.net/hourly/2027/96781.csv.gz",
+      "fetched_at": "2027-01-02T12:56:16.732556Z",
+      "rows_considered": 36,
+      "measurement_rows": 0,
+      "excluded_field_values_by_source": {
+        "metno_forecast": 108
+      },
+      "rain_policy": "No hourly rain is inferred without explicit accumulation boundaries",
+      "source_sha256": "945bf59e82164f22c8f11043354beaf32dbc40b4c94e4799fb08229e4d97b60e"
+    }
+  ],
+  "checked_at": "2027-01-02T12:56:20.376440Z",
+  "limitations": "Nearby station coverage is not an on-campus measurement; source-labelled model values are excluded"
+}
