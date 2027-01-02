@@ -1,7 +1,7 @@
 {
   "version": "LANGIT v61.1",
   "public_version": "langit-public-operational-v61.1",
-  "generated_at": "2027-01-01T21:26:58.207815+07:00",
+  "generated_at": "2027-01-02T11:30:25.131225+07:00",
   "location": "Jatinangor, Sumedang",
   "official_warning_disclaimer": "Bukan informasi resmi BMKG. Untuk cuaca ekstrem, pantau peringatan dini BMKG dan kondisi setempat.",
   "allowed_uses": [
@@ -25,8 +25,8 @@
   ],
   "calibration_policy": "Risk scores are heuristic until validated on frozen chronological observation cohorts.",
   "daily_summary": {
-    "generated_at": "2027-01-01T21:24:34.321450+07:00",
-    "issued_at": "2027-01-01T21:24:34.321450+07:00",
+    "generated_at": "2027-01-02T11:27:46.173227+07:00",
+    "issued_at": "2027-01-02T11:27:46.173227+07:00",
     "aether_version": "LANGIT v61.1",
     "location": "Jatinangor, Sumedang",
     "mission": "safety_first",
@@ -37,27 +37,24 @@
       "07:00",
       "08:00"
     ],
-    "peak_rain_probability": 86.7,
-    "peak_rain_threat_hour": "19:00",
-    "peak_rain_threat_score": 70.4,
-    "peak_heavy_rain_threat_hour": "17:00",
-    "peak_heavy_rain_threat_score": 16.6,
-    "peak_failure_risk_hour": "15:00",
-    "peak_failure_risk_score": 38.5,
-    "peak_forecast_stress_hour": "19:00",
-    "peak_forecast_stress_score": 36.6,
+    "peak_rain_probability": 85.0,
+    "peak_rain_threat_hour": "16:00",
+    "peak_rain_threat_score": 67.1,
+    "peak_heavy_rain_threat_hour": "15:00",
+    "peak_heavy_rain_threat_score": 15.9,
+    "peak_failure_risk_hour": "17:00",
+    "peak_failure_risk_score": 41.0,
+    "peak_forecast_stress_hour": "17:00",
+    "peak_forecast_stress_score": 40.8,
     "risk_window": [
       "14:00",
       "15:00",
       "16:00",
       "17:00",
       "18:00",
-      "19:00",
-      "20:00",
-      "21:00",
-      "22:00"
+      "19:00"
     ],
-    "summary_text": "Jatinangor, Sumedang: peluang hujan per jam tertinggi 86.7% sekitar 14:00. Rentang dengan risiko relatif lebih rendah: 06:00 · 07:00 · 08:00. Tetap pantau kondisi setempat.",
+    "summary_text": "Jatinangor, Sumedang: peluang hujan per jam tertinggi 85% sekitar 14:00. Rentang dengan risiko relatif lebih rendah: 06:00 · 07:00 · 08:00. Tetap pantau kondisi setempat.",
     "location_personality": {
       "personality": "unspecified_local_conditions",
       "convective_sensitivity": "unknown",
@@ -66,7 +63,7 @@
       "forecast_difficulty": "unknown",
       "notes": "Karakter lokal belum diverifikasi dengan pengamatan; skor risiko memakai aturan heuristik umum."
     },
-    "dominant_atmospheric_mode": "HUMID_CONVECTIVE_AFTERNOON",
+    "dominant_atmospheric_mode": "HEAVY_RAIN_WATCH",
     "activity_plans": [
       {
         "activity_id": "motor",
@@ -82,28 +79,28 @@
           "window_rain_upper_bound": 60
         },
         "window": {
-          "start": "2027-01-03T06:00:00+07:00",
-          "end": "2027-01-03T07:00:00+07:00",
+          "start": "2027-01-04T06:00:00+07:00",
+          "end": "2027-01-04T07:00:00+07:00",
           "hours": [
             "06:00",
             "07:00"
           ],
-          "any_rain_probability_upper_bound_pct": 22.0,
-          "max_rain_probability_pct": 22.0,
+          "any_rain_probability_upper_bound_pct": 19.5,
+          "max_rain_probability_pct": 19.5,
           "evaluation_hours": [
             "07:00"
           ],
           "limiting_gust_data_missing": false
         },
-        "issued_at": "2027-01-01T21:24:34.321450+07:00",
+        "issued_at": "2027-01-02T11:27:46.173227+07:00",
         "status": "Rentang risiko relatif lebih rendah",
         "advice": "Sesuaikan dengan kondisi setempat; batas ini belum merupakan jaminan keselamatan.",
         "priority_hour": "06:00–07:00",
         "risk_class": "watch",
         "rejection_counts": {
+          "heat_index_c_above_limit": 7,
           "rain_probability_above_limit": 8,
-          "heat_index_c_above_limit": 5,
-          "rain_p90_mm_above_limit": 5
+          "rain_p90_mm_above_limit": 3
         }
       },
       {
@@ -120,20 +117,20 @@
           "window_rain_upper_bound": 50
         },
         "window": {
-          "start": "2027-01-03T06:00:00+07:00",
-          "end": "2027-01-03T07:00:00+07:00",
+          "start": "2027-01-04T06:00:00+07:00",
+          "end": "2027-01-04T07:00:00+07:00",
           "hours": [
             "06:00",
             "07:00"
           ],
-          "any_rain_probability_upper_bound_pct": 22.0,
-          "max_rain_probability_pct": 22.0,
+          "any_rain_probability_upper_bound_pct": 19.5,
+          "max_rain_probability_pct": 19.5,
           "evaluation_hours": [
             "07:00"
           ],
           "limiting_gust_data_missing": false
         },
-        "issued_at": "2027-01-01T21:24:34.321450+07:00",
+        "issued_at": "2027-01-02T11:27:46.173227+07:00",
         "status": "Rentang risiko relatif lebih rendah",
         "advice": "Sesuaikan dengan kondisi setempat; batas ini belum merupakan jaminan keselamatan.",
         "priority_hour": "06:00–07:00",
@@ -158,15 +155,16 @@
           "window_rain_upper_bound": 60
         },
         "window": null,
-        "issued_at": "2027-01-01T21:24:34.321450+07:00",
+        "issued_at": "2027-01-02T11:27:46.173227+07:00",
         "status": "Rekomendasi belum tersedia",
         "advice": "Tidak ada rentang masa depan yang memenuhi data dan batas aktivitas.",
         "priority_hour": "—",
         "risk_class": "unavailable",
         "rejection_counts": {
-          "rain_probability_above_limit": 11,
           "heat_index_c_above_limit": 11,
-          "rain_p90_mm_above_limit": 8
+          "rain_probability_above_limit": 8,
+          "rain_p90_mm_above_limit": 8,
+          "gust_above_limit": 2
         }
       },
       {
@@ -183,7 +181,7 @@
           "window_rain_upper_bound": 40
         },
         "window": null,
-        "issued_at": "2027-01-01T21:24:34.321450+07:00",
+        "issued_at": "2027-01-02T11:27:46.173227+07:00",
         "status": "Rekomendasi belum tersedia",
         "advice": "Tidak ada rentang masa depan yang memenuhi data dan batas aktivitas.",
         "priority_hour": "—",
@@ -207,15 +205,16 @@
           "window_rain_upper_bound": 65
         },
         "window": null,
-        "issued_at": "2027-01-01T21:24:34.321450+07:00",
+        "issued_at": "2027-01-02T11:27:46.173227+07:00",
         "status": "Rekomendasi belum tersedia",
         "advice": "Tidak ada rentang masa depan yang memenuhi data dan batas aktivitas.",
         "priority_hour": "—",
         "risk_class": "unavailable",
         "rejection_counts": {
-          "rain_probability_above_limit": 11,
-          "heat_index_c_above_limit": 10,
-          "rain_p90_mm_above_limit": 8
+          "heat_index_c_above_limit": 11,
+          "rain_probability_above_limit": 8,
+          "rain_p90_mm_above_limit": 8,
+          "gust_above_limit": 2
         }
       },
       {
@@ -232,30 +231,31 @@
           "window_rain_upper_bound": 70
         },
         "window": {
-          "start": "2027-01-03T06:00:00+07:00",
-          "end": "2027-01-03T08:00:00+07:00",
+          "start": "2027-01-04T06:00:00+07:00",
+          "end": "2027-01-04T08:00:00+07:00",
           "hours": [
             "06:00",
             "07:00",
             "08:00"
           ],
-          "any_rain_probability_upper_bound_pct": 48.0,
-          "max_rain_probability_pct": 26.0,
+          "any_rain_probability_upper_bound_pct": 41.6,
+          "max_rain_probability_pct": 22.1,
           "evaluation_hours": [
             "07:00",
             "08:00"
           ],
           "limiting_gust_data_missing": false
         },
-        "issued_at": "2027-01-01T21:24:34.321450+07:00",
+        "issued_at": "2027-01-02T11:27:46.173227+07:00",
         "status": "Rentang risiko relatif lebih rendah",
         "advice": "Sesuaikan dengan kondisi setempat; batas ini belum merupakan jaminan keselamatan.",
         "priority_hour": "06:00–08:00",
         "risk_class": "watch",
         "rejection_counts": {
-          "heat_index_c_above_limit": 8,
+          "heat_index_c_above_limit": 10,
           "rain_probability_above_limit": 8,
-          "rain_p90_mm_above_limit": 8
+          "rain_p90_mm_above_limit": 8,
+          "gust_above_limit": 2
         }
       }
     ]
